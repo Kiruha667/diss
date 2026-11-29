@@ -1,0 +1,8 @@
+\section{Discussion}
+\label{sec:discussion}
+
+For a reviewer with a fixed inspection budget, model identity and trajectory length give about the same precision as the full structure model. A low-cost filter can therefore use the simpler score to prioritize patches for review. Deciding whether a patch resolves the issue still calls for running tests. Neither a closing claim that the work is done nor the agent's confidence in its patch provides a reliable substitute.
+
+Choosing among finished attempts by the same model on the same task is a different decision. Structure alone gave no measurable gain over picking a finished attempt at random. The outcomes of the agent's own checks offer some evidence for devstral-2512, although the selection gain depends on the training scheme. A trained verifier that inspects the patch uses evidence outside the scope of our result on structure.
+
+The evaluation should match the decision. Pooled AUROC describes ranking across the review queue. Within-task AUROC holds the issue fixed, and within-unit AUROC also holds the model and scaffold setting fixed. Reporting all three shows how much discrimination remains when the choice is between retries of the same task.
