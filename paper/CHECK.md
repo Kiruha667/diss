@@ -1,40 +1,45 @@
 # Проверка статьи
 
-Сгенерировано `python -m src.paper_check` --no-fix. Индекс — `paper_kit/12_numbers_index.md`; текст — `paper/sections/*.tex`.
+Сгенерировано `python -m src.paper_check`. Индекс — `paper_kit/12_numbers_index.md`; текст — `paper/sections/*.tex`.
 
 **Итог: всё сходится.**
 
-- `\numsrc`: 103; ключ есть в индексе: 103; значение совпало с записью: 103 (текст точно — 93, числа точно, слова переведены — 10); не совпало: 0; неизвестных ключей: 0.
-- Устаревших номеров строк индекса: 0 (не заменены: --no-fix).
+- `\numsrc`: 121; ключ есть в индексе: 121; значение совпало с записью: 121 (текст точно — 111, числа точно, слова переведены — 10); не совпало: 0; неизвестных ключей: 0.
+- Устаревших номеров строк индекса: 0.
 - Чисел в тексте без `\numsrc`: 0.
-- Ключей `\cite`: 7; нет в `paper/refs.bib`: 0; по `02_related_work.md` — только для диссертации: 0.
+- Ключей `\cite`: 16; нет в `paper/refs.bib`: 0; по `02_related_work.md` — только для диссертации: 0.
 - Копии `refs.bib` и `figures/`: совпадают с paper_kit/.
-- Открытых пометок [TODO]: 7.
+- Открытых пометок [TODO]: 2.
 
 Как сравнивается значение: LaTeX приводится к тексту (`$` убираются, `\,` и `~` — пробел, `\%` — %, `--` — «–», минусы одинаковы). «Текст точно» — строки совпали; «числа точно» — совпала последовательность чисел (те же числа, в том же порядке, с теми же знаками), а слова различаются: индекс на русском, статья на английском. Числа вне `\numsrc` ищутся в печатном тексте; не считаются номера разделов, рисунков и таблиц, годы, даты, идентификаторы arXiv и имена с цифрами (E15, T1, C3, Qwen3-32B, Opus 4.5).
 
 ## Открытые пометки [TODO]
 
-- `paper/sections/00_front.tex:4`: [TODO: authors, affiliations, and submission metadata]
-- `paper/sections/00_front.tex:8`: [TODO: abstract: the thesis of the kit in three or four sentences]
-- `paper/sections/00_front.tex:12`: [TODO: keywords]
-- `paper/sections/01_introduction.tex:7`: [TODO: text of the introduction]
-- `paper/sections/06_transfer.tex:8`: [TODO: text of the transfer and limitations section]
-- `paper/sections/07_related_conclusion.tex:7`: [TODO: text of the related work section]
-- `paper/sections/07_related_conclusion.tex:12`: [TODO: text of the conclusion]
+- `paper/sections/00_front.tex:2`: [TODO: authors]
+- `paper/sections/07_related_conclusion.tex:15`: [TODO: align with the conference AI policy]
 
 ## Все `\numsrc`
 
 | файл:строка | ключ | в статье | в индексе | совпадение |
 |---|---|---|---|---|
+| `paper/sections/00_front.tex:6` | `e15.ne.MS.p10` | $0.603\,[0.542;\,0.658]$ | 0.603 [0.542; 0.658] | текст точно |
+| `paper/sections/00_front.tex:6` | `e15.lift.ne` | $1.89$ | 1.89 | текст точно |
+| `paper/sections/00_front.tex:6` | `e15.diff.MS_MLEN.ne` | $+0.003\,[-0.003;\,+0.009]$ | +0.003 [−0.003; +0.009] | текст точно |
+| `paper/sections/00_front.tex:6` | `e15k.dev.s2.ff` | $0.510\,[0.459;\,0.557]$ | 0.510 [0.459; 0.557] | текст точно |
+| `paper/sections/00_front.tex:6` | `e16.all` | $0.551\,[0.520;\,0.584]$ | 0.551 [0.520; 0.584] | текст точно |
 | `paper/sections/02_data.tex:19` | `e15.ne.runs` | 7\,732 | 7 732 | текст точно |
+| `paper/sections/02_data.tex:19` | `e0.tasks` | 500 | 500 | текст точно |
 | `paper/sections/02_data.tex:19` | `e15.ne.base` | 0.319 | 0.319 | текст точно |
+| `paper/sections/02_data.tex:19` | `e0.combos` | 16 | 16 | текст точно |
+| `paper/sections/02_data.tex:19` | `e13.gen.k` | 8 | 8 связок | числа точно |
+| `paper/sections/02_data.tex:19` | `e15.empty.n` | 132 | 132 | текст точно |
+| `paper/sections/02_data.tex:19` | `e15.all.runs` | 7\,864 | 7 864 | текст точно |
 | `paper/sections/02_data.tex:22` | `kth.runs_per_task` | 10 | 10 | текст точно |
 | `paper/sections/02_data.tex:22` | `e8.qwen.runs` | 4247 | 4247 | текст точно |
 | `paper/sections/02_data.tex:22` | `e8.dev.runs` | 4978 | 4978 | текст точно |
 | `paper/sections/02_data.tex:27` | `e14.ne.runs` | 984 | 984 | текст точно |
-| `paper/sections/02_data.tex:33` | `rev.s21` | 21 | 21 | текст точно |
 | `paper/sections/02_data.tex:33` | `rev.s20` | 20 | 20 | текст точно |
+| `paper/sections/02_data.tex:33` | `rev.s21` | 21 | 21 | текст точно |
 | `paper/sections/02_data.tex:33` | `e10.o19` | 19 | 19 признаков | числа точно |
 | `paper/sections/02_data.tex:33` | `m.lr.C` | $C=1$ | C=1 | текст точно |
 | `paper/sections/02_data.tex:35` | `e0.folds` | 5 | 5 | текст точно |
@@ -45,12 +50,14 @@
 | `paper/sections/02_data.tex:46` | `e16.pairs.all` | 1\,475 | 1 475 | текст точно |
 | `paper/sections/02_data.tex:46` | `e16.pairs.new` | 595 | 595 | текст точно |
 | `paper/sections/02_data.tex:49` | `kth.temp` | 0.6 | 0.6 | текст точно |
-| `paper/sections/02_data.tex:49` | `e11b.temp` | 0 | temperature 0 | числа точно |
 | `paper/sections/02_data.tex:49` | `e16.temp` | 0 | temperature 0 | числа точно |
-| `paper/sections/02_data.tex:52` | `e15.ci` | 95\% | 95%, кластерный бутстрэп по задачам | числа точно |
-| `paper/sections/02_data.tex:52` | `e8.boot` | 1000 resamples, seed 42 | 1000 выборок, seed 42 | числа точно |
+| `paper/sections/02_data.tex:53` | `e15.ci` | 95\% | 95%, кластерный бутстрэп по задачам | числа точно |
+| `paper/sections/02_data.tex:53` | `e8.boot` | 1000 resamples, seed 42 | 1000 выборок, seed 42 | числа точно |
 | `paper/sections/03_decomposition.tex:9` | `e15.ne.runs` | $7\,732$ | 7 732 | текст точно |
 | `paper/sections/03_decomposition.tex:9` | `e15.ne.D` | $0.926\,[0.912;\,0.936]$ | 0.926 [0.912; 0.936] | текст точно |
+| `paper/sections/03_decomposition.tex:9` | `e15.diff.MS_M.within.ne` | $-0.077\,[-0.098;\,-0.057]$ | −0.077 [−0.098; −0.057] | текст точно |
+| `paper/sections/03_decomposition.tex:9` | `e15.all.runs` | $7\,864$ | 7 864 | текст точно |
+| `paper/sections/03_decomposition.tex:9` | `rev.ms_m.fe` | $-0.008\,[-0.022;\,+0.006]$ | −0.008 [−0.022; +0.006] | текст точно |
 | `paper/sections/03_decomposition.tex:20` | `e15.ne.D` | $0.926\,[0.912;\,0.936]$ | 0.926 [0.912; 0.936] | текст точно |
 | `paper/sections/03_decomposition.tex:20` | `e15.ne.D.p10` | $0.972\,[0.957;\,0.983]$ | 0.972 [0.957; 0.983] | текст точно |
 | `paper/sections/03_decomposition.tex:20` | `e15.ne.D.rec` | $0.305$ | 0.305 | текст точно |
@@ -116,17 +123,23 @@
 | `paper/sections/05_agent_words.tex:8` | `rev.g0.power` | $24\,\mathrm{pp}$ | 24 п.п. | числа точно |
 | `paper/sections/05_agent_words.tex:20` | `g0.ne.diff` | $-1.5\,\mathrm{pp}\,[-3.9;\,+0.9]$ | −1.5 п.п. [−3.9; +0.9] | числа точно |
 | `paper/sections/05_agent_words.tex:21` | `g0.ne.within` | $+3.1\,\mathrm{pp}\,[+0.9;\,+5.3]$ | +3.1 п.п. [+0.9; +5.3] | числа точно |
-| `paper/sections/05_agent_words.tex:22` | `g0.hc.strict` | $-0.157\,[-0.321;\,+0.017]$ | −0.157 [−0.321; +0.017] | текст точно |
-| `paper/sections/05_agent_words.tex:23` | `g0.hc.broad` | $-0.057\,[-0.208;\,+0.094]$ | −0.057 [−0.208; +0.094] | текст точно |
-| `paper/sections/05_agent_words.tex:26` | `e11b.c4` | $0.518\,[0.469;\,0.562]$ | 0.518 [0.469; 0.562] | текст точно |
-| `paper/sections/05_agent_words.tex:27` | `e11b.c4_c3` | $-0.054\,[-0.103;\,+0.000]$ | −0.054 [−0.103; +0.000] | текст точно |
-| `paper/sections/05_agent_words.tex:28` | `e16.all` | $0.551\,[0.520;\,0.584]$ | 0.551 [0.520; 0.584] | текст точно |
-| `paper/sections/05_agent_words.tex:29` | `e16.new` | $0.534\,[0.489;\,0.581]$ | 0.534 [0.489; 0.581] | текст точно |
-| `paper/sections/05_agent_words.tex:30` | `e16.c3_so` | $+0.005\,[-0.045;\,+0.055]$ | +0.005 [−0.045; +0.055] | текст точно |
-| `paper/sections/05_agent_words.tex:31` | `e16.c3_g0` | $+0.014\,[-0.028;\,+0.055]$ | +0.014 [−0.028; +0.055] | текст точно |
-| `paper/sections/05_agent_words.tex:36` | `e11b.pairs` | $112$ | 112 | текст точно |
-| `paper/sections/05_agent_words.tex:36` | `e16.pairs.all` | $1\,475$ | 1 475 | текст точно |
-| `paper/sections/05_agent_words.tex:36` | `e16.pairs.all` | $1\,475$ | 1 475 | текст точно |
-| `paper/sections/05_agent_words.tex:36` | `e15k.dev.pairs.ff` | $1\,493$ | 1 493 | текст точно |
-| `paper/sections/05_agent_words.tex:36` | `e16.pairs.new` | $595$ | 595 | текст точно |
-| `paper/sections/05_agent_words.tex:36` | `e16.mostly` | $95\,\mathrm{or}\,100$ | 95 или 100 | числа точно |
+| `paper/sections/05_agent_words.tex:24` | `g0.hc.strict` | $-0.157\,[-0.321;\,+0.017]$ | −0.157 [−0.321; +0.017] | текст точно |
+| `paper/sections/05_agent_words.tex:25` | `g0.hc.broad` | $-0.057\,[-0.208;\,+0.094]$ | −0.057 [−0.208; +0.094] | текст точно |
+| `paper/sections/05_agent_words.tex:28` | `e11b.c4` | $0.518\,[0.469;\,0.562]$ | 0.518 [0.469; 0.562] | текст точно |
+| `paper/sections/05_agent_words.tex:29` | `e11b.c4_c3` | $-0.054\,[-0.103;\,+0.000]$ | −0.054 [−0.103; +0.000] | текст точно |
+| `paper/sections/05_agent_words.tex:30` | `e16.all` | $0.551\,[0.520;\,0.584]$ | 0.551 [0.520; 0.584] | текст точно |
+| `paper/sections/05_agent_words.tex:31` | `e16.new` | $0.534\,[0.489;\,0.581]$ | 0.534 [0.489; 0.581] | текст точно |
+| `paper/sections/05_agent_words.tex:32` | `e16.c3_so` | $+0.005\,[-0.045;\,+0.055]$ | +0.005 [−0.045; +0.055] | текст точно |
+| `paper/sections/05_agent_words.tex:33` | `e16.c3_g0` | $+0.014\,[-0.028;\,+0.055]$ | +0.014 [−0.028; +0.055] | текст точно |
+| `paper/sections/05_agent_words.tex:38` | `e11b.pairs` | $112$ | 112 | текст точно |
+| `paper/sections/05_agent_words.tex:38` | `e16.pairs.all` | $1\,475$ | 1 475 | текст точно |
+| `paper/sections/05_agent_words.tex:38` | `e16.pairs.all` | $1\,475$ | 1 475 | текст точно |
+| `paper/sections/05_agent_words.tex:38` | `e15k.dev.pairs.ff` | $1\,493$ | 1 493 | текст точно |
+| `paper/sections/05_agent_words.tex:38` | `e16.pairs.new` | $595$ | 595 | текст точно |
+| `paper/sections/05_agent_words.tex:38` | `e16.mostly` | $95\,\mathrm{or}\,100$ | 95 или 100 | числа точно |
+| `paper/sections/06_transfer.tex:4` | `e14.ne.transfer` | $0.631\,[0.583;\,0.676]$ | 0.631 [0.583; 0.676] | текст точно |
+| `paper/sections/06_transfer.tex:4` | `e14.ne.within` | $0.615\,[0.567;\,0.662]$ | 0.615 [0.567; 0.662] | текст точно |
+| `paper/sections/06_transfer.tex:4` | `e13.ne.v1v2` | $0.613\,[0.583;\,0.644]$ | 0.613 [0.583; 0.644] | текст точно |
+| `paper/sections/06_transfer.tex:4` | `e13.ne.v2v2` | $0.645\,[0.614;\,0.673]$ | 0.645 [0.614; 0.673] | текст точно |
+| `paper/sections/06_transfer.tex:4` | `e13.ne.v2v1` | $0.598\,[0.574;\,0.623]$ | 0.598 [0.574; 0.623] | текст точно |
+| `paper/sections/06_transfer.tex:4` | `e13.ne.v1v1` | $0.665\,[0.639;\,0.689]$ | 0.665 [0.639; 0.689] | текст точно |
