@@ -5,6 +5,8 @@
 %    misc entries with URL and access date. Pages read 2026-11-13; openai.com refused automated access (HTTP 403), so
 %    its URL and release month are taken from the link on the Vals AI page.
 % BibTeX has no comments: outside an entry, any at-sign starts an entry, so comments here never contain one.
+% In the misc entries, note is short and printed; annote keeps the details of access and provenance and is not printed
+% by IEEEtran.bst.
 
 @misc{shi2026hardissue,
   title         = {{Hard Issue, Weak Model, or Bad Run? Rethinking Failure Prediction for Coding Agents}},
@@ -229,36 +231,36 @@
   author       = {{OpenAI}},
   year         = {2024},
   month        = aug,
-  howpublished = {\url{https://openai.com/index/introducing-swe-bench-verified/}},
   url          = {https://openai.com/index/introducing-swe-bench-verified/},
-  note         = {Accessed 2026-11-13 (the page refused automated access; URL and release month as linked from the Vals AI SWE-bench Verified page). Data: Hugging Face dataset princeton-nlp/SWE-bench\_Verified, revision c104f840cc67f8b6eec6f759ebc8b2693d585d4a, a human-validated subset of 500 SWE-bench test instances}
+  annote       = {Accessed 2026-11-13 (the page refused automated access; URL and release month as linked from the Vals AI SWE-bench Verified page). Data: Hugging Face dataset princeton-nlp/SWE-bench\_Verified, revision c104f840cc67f8b6eec6f759ebc8b2693d585d4a, a human-validated subset of 500 SWE-bench test instances},
+  note         = {Accessed 2026-11-13}
 }
 
 @misc{minisweagent2025,
   title        = {{mini-SWE-agent}},
   author       = {{SWE-agent}},
   year         = {2025},
-  howpublished = {\url{https://github.com/SWE-agent/mini-swe-agent}},
   url          = {https://github.com/SWE-agent/mini-swe-agent},
-  note         = {GitHub repository, MIT license. Versions in the corpus: 1.0.0, 1.9.1, 1.13.3, 1.15.0, 1.17.0, 1.17.1, 1.17.2 and 2.0.0 (releases 1.9.1 to 2.0.0 seen on the releases page; 1.0.0 not checked). Accessed 2026-11-13}
+  annote       = {GitHub repository, MIT license. Versions in the corpus: 1.0.0, 1.9.1, 1.13.3, 1.15.0, 1.17.0, 1.17.1, 1.17.2 and 2.0.0 (releases 1.9.1 to 2.0.0 seen on the releases page; 1.0.0 not checked). Accessed 2026-11-13},
+  note         = {{GitHub} repository; scaffold versions 1.0.0 to 2.0.0. Accessed 2026-11-13}
 }
 
 @misc{swebench2026bashonly,
   title        = {{SWE-bench Leaderboards: Bash Only}},
   author       = {{SWE-bench}},
   year         = {2026},
-  howpublished = {\url{https://www.swebench.com/}},
   url          = {https://www.swebench.com/},
-  note         = {Leaderboard tab ``Bash Only'' (SWE-bench Verified, mini-SWE-agent). Trajectories and evaluation logs from the public bucket s3://swe-bench-submissions/bash-only/ (not versioned), downloaded 2026-09-23/24 (16 runs) and 2026-11-08 (4 runs). Accessed 2026-11-13}
+  annote       = {Leaderboard tab ``Bash Only'' (SWE-bench Verified, mini-SWE-agent). Trajectories and evaluation logs from the public bucket s3://swe-bench-submissions/bash-only/ (not versioned), downloaded 2026-09-23/24 (16 runs) and 2026-11-08 (4 runs). Accessed 2026-11-13},
+  note         = {Leaderboard tab ``Bash Only''; trajectories and evaluation logs from the public submissions bucket. Accessed 2026-11-13}
 }
 
 @misc{assertkth2026artifacts,
   title        = {{agentic-evals-artifacts}},
   author       = {{ASSERT-KTH}},
   year         = {2026},
-  howpublished = {\url{https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts}},
   url          = {https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts},
-  note         = {Hugging Face dataset, revision 5db0c4b69382d160a313d7ceaded915398c63e13, license CC BY 4.0; trajectories and evaluation results of arXiv:2602.07150. Accessed 2026-11-13}
+  annote       = {Hugging Face dataset, revision 5db0c4b69382d160a313d7ceaded915398c63e13, license CC BY 4.0; trajectories and evaluation results of arXiv:2602.07150. Accessed 2026-11-13},
+  note         = {{Hugging Face} dataset, revision 5db0c4b. Accessed 2026-11-13}
 }
 
 @misc{swebench2025issue484,
@@ -266,16 +268,16 @@
   author       = {{wentinghome}},
   year         = {2025},
   month        = oct,
-  howpublished = {\url{https://github.com/SWE-bench/SWE-bench/issues/484}},
   url          = {https://github.com/SWE-bench/SWE-bench/issues/484},
-  note         = {GitHub issue \#484 of SWE-bench/SWE-bench, opened 2025-10-16 by user wentinghome, closed 2026-03-18; lists psf\_\_requests-1724, -1766, -1921 and -2317, whose tests call http://httpbin.org/, which ``intermittently returns 503 errors''. Accessed 2026-11-13}
+  annote       = {GitHub issue \#484 of SWE-bench/SWE-bench, opened 2025-10-16 by user wentinghome, closed 2026-03-18; lists psf\_\_requests-1724, -1766, -1921 and -2317, whose tests call http://httpbin.org/, which ``intermittently returns 503 errors''. Accessed 2026-11-13},
+  note         = {{GitHub} issue \#484. Accessed 2026-11-13}
 }
 
 @misc{valsai2026swebench,
   title        = {{SWE-bench Verified Leaderboard and Methodology}},
   author       = {{Vals AI}},
   year         = {2026},
-  howpublished = {\url{https://www.vals.ai/benchmarks/swebench}},
   url          = {https://www.vals.ai/benchmarks/swebench},
-  note         = {Updated 2026-09-01; marked as an archived benchmark (``performance on this benchmark has saturated''); top entry Claude Opus 5 (mini-SWE-agent), 97.00\%. Accessed 2026-11-13}
+  annote       = {Updated 2026-09-01; marked as an archived benchmark (``performance on this benchmark has saturated''); top entry Claude Opus 5 (mini-SWE-agent), 97.00\%. Accessed 2026-11-13},
+  note         = {Archived benchmark: ``performance on this benchmark has saturated''. Accessed 2026-11-13}
 }
