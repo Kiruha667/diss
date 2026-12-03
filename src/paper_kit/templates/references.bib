@@ -4,6 +4,10 @@
 % 2. Sources the paper rests on that are not arXiv papers (benchmark, scaffold, leaderboard, dataset, issue, Vals AI):
 %    misc entries with URL and access date. Pages read 2026-11-13; openai.com refused automated access (HTTP 403), so
 %    its URL and release month are taken from the link on the Vals AI page.
+% 3. Journal and conference papers (patch correctness assessment, methods, the NeurIPS version of SWE-agent): title,
+%    authors, venue, volume, pages, year and DOI as registered at Crossref (api.crossref.org, 2026-12-03), checked
+%    against Semantic Scholar; Crossref markup removed, the first word after a colon or question mark capitalised.
+%    Details and the abstracts: reports/REFS_SCOPUS.md.
 % BibTeX has no comments: outside an entry, any at-sign starts an entry, so comments here never contain one.
 % In the misc entries, note is short and printed; annote keeps the details of access and provenance and is not printed
 % by IEEEtran.bst.
@@ -214,14 +218,104 @@
   url           = {https://arxiv.org/abs/2310.06770}
 }
 
-@misc{yang2024sweagent,
-  title         = {{SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}},
-  author        = {John Yang and Carlos E. Jimenez and Alexander Wettig and Kilian Lieret and Shunyu Yao and Karthik Narasimhan and Ofir Press},
-  year          = {2024},
-  eprint        = {2405.15793},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2405.15793}
+% ------------------------------------------------------------------ journal and conference papers (Crossref, DOI)
+
+@inproceedings{yang2024sweagent,
+  title        = {{SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}},
+  author       = {John Yang and Carlos Jimenez and Alexander Wettig and Kilian Lieret and Shunyu Yao and Karthik Narasimhan and Ofir Press},
+  booktitle    = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  pages        = {50528--50652},
+  year         = {2024},
+  publisher    = {Neural Information Processing Systems Foundation, Inc.},
+  doi          = {10.52202/079017-1601}
+}
+
+@inproceedings{smith2015cure,
+  title        = {{Is the cure worse than the disease? Overfitting in automated program repair}},
+  author       = {Edward K. Smith and Earl T. Barr and Le Goues, Claire and Yuriy Brun},
+  booktitle    = {Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering (ESEC/FSE)},
+  pages        = {532--543},
+  year         = {2015},
+  publisher    = {ACM},
+  doi          = {10.1145/2786805.2786825}
+}
+
+@inproceedings{xiong2018patch,
+  title        = {{Identifying patch correctness in test-based program repair}},
+  author       = {Yingfei Xiong and Xinyuan Liu and Muhan Zeng and Lu Zhang and Gang Huang},
+  booktitle    = {Proceedings of the 40th International Conference on Software Engineering (ICSE)},
+  pages        = {789--799},
+  year         = {2018},
+  publisher    = {ACM},
+  doi          = {10.1145/3180155.3180182}
+}
+
+@inproceedings{wang2020apca,
+  title        = {{Automated patch correctness assessment: How far are we?}},
+  author       = {Shangwen Wang and Ming Wen and Bo Lin and Hongjun Wu and Yihao Qin and Deqing Zou and Xiaoguang Mao and Hai Jin},
+  booktitle    = {Proceedings of the 35th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages        = {968--980},
+  year         = {2020},
+  publisher    = {ACM},
+  doi          = {10.1145/3324884.3416590}
+}
+
+@inproceedings{tian2020representation,
+  title        = {{Evaluating representation learning of code changes for predicting patch correctness in program repair}},
+  author       = {Haoye Tian and Kui Liu and Abdoul Kader Kabor{\'e} and Anil Koyuncu and Li Li and Jacques Klein and Tegawend{\'e} F. Bissyand{\'e}},
+  booktitle    = {Proceedings of the 35th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages        = {981--992},
+  year         = {2020},
+  publisher    = {ACM},
+  doi          = {10.1145/3324884.3416532}
+}
+
+@article{fawcett2006roc,
+  title        = {{An introduction to ROC analysis}},
+  author       = {Tom Fawcett},
+  journal      = {Pattern Recognition Letters},
+  volume       = {27},
+  number       = {8},
+  pages        = {861--874},
+  year         = {2006},
+  publisher    = {Elsevier},
+  doi          = {10.1016/j.patrec.2005.10.010}
+}
+
+@article{efron1979bootstrap,
+  title        = {{Bootstrap Methods: Another Look at the Jackknife}},
+  author       = {B. Efron},
+  journal      = {The Annals of Statistics},
+  volume       = {7},
+  number       = {1},
+  pages        = {1--26},
+  year         = {1979},
+  publisher    = {Institute of Mathematical Statistics},
+  doi          = {10.1214/aos/1176344552}
+}
+
+@article{salton1988tfidf,
+  title        = {{Term-weighting approaches in automatic text retrieval}},
+  author       = {Gerard Salton and Christopher Buckley},
+  journal      = {Information Processing \& Management},
+  volume       = {24},
+  number       = {5},
+  pages        = {513--523},
+  year         = {1988},
+  publisher    = {Elsevier},
+  doi          = {10.1016/0306-4573(88)90021-0}
+}
+
+@article{nakagawa2013r2,
+  title        = {{A general and simple method for obtaining $R^2$ from generalized linear mixed-effects models}},
+  author       = {Shinichi Nakagawa and Holger Schielzeth},
+  journal      = {Methods in Ecology and Evolution},
+  volume       = {4},
+  number       = {2},
+  pages        = {133--142},
+  year         = {2013},
+  publisher    = {Wiley},
+  doi          = {10.1111/j.2041-210x.2012.00261.x}
 }
 
 % ------------------------------------------------------------------ not on arXiv (misc, URL, access date)

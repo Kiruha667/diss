@@ -5,7 +5,9 @@
 `references.bib`; авторы и названия статей — со страниц arXiv (API arXiv, 12.11.2026). Источники, на которых стоит
 статья, но которых нет на arXiv (SWE-bench Verified, mini-SWE-agent, лидерборд bash-only, набор KTH, issue #484,
 Vals AI), — записи `@misc` с URL и датой обращения (13.11.2026). Описания работ сверены с аннотациями arXiv
-(проверка набора, `review/PAPER_KIT_CHECK.md`, §3.2). Работы, которые в `docs/LITERATURE.md`
+(проверка набора, `review/PAPER_KIT_CHECK.md`, §3.2). Статьи журналов и конференций (оценка корректности патчей,
+методы, SWE-agent в версии NeurIPS) — с метаданными и DOI из Crossref API (03.12.2026), сверенными с Semantic Scholar;
+аннотации — из Crossref или Semantic Scholar; сверка и код методов — `reports/REFS_SCOPUS.md`. Работы, которые в `docs/LITERATURE.md`
 помечены «не прочитано» или «как прямой аналог не цитировать» (StopLoss 2610.25525, Cross-Task Behavioral
 Consistency 2608.13598, работы из ссылок Insecure Reporters), в набор не включены.
 
@@ -52,7 +54,7 @@ words and check outcomes, and a variance decomposition with an evaluation-noise 
 | OpenAI, SWE-bench Verified (`openai2024sweverified`) | подмножество тестовых задач SWE-bench, проверенных людьми | вариант бенчмарка, на котором стоит вся работа | §2 |
 | mini-SWE-agent (`minisweagent2025`) | минимальный каркас агента (только bash) проекта SWE-agent | каркас корпуса лидерборда, версии v1.x и v2.0.0 | §2 |
 | Лидерборд SWE-bench bash-only (`swebench2026bashonly`) | сравнение LLM на SWE-bench Verified с mini-SWE-agent; траектории и логи оценки в открытом бакете | источник корпуса | §2 |
-| Yang et al., SWE-agent (`yang2024sweagent`) | каркас агента с интерфейсом «агент — компьютер» | **не каркас корпуса**: mini-SWE-agent — отдельный каркас того же проекта; SWE-agent цитировать только как контекст | §2 (по желанию) |
+| Yang et al., SWE-agent, NeurIPS 2024 (`yang2024sweagent`; версия из сборника трудов, не arXiv) | каркас агента с интерфейсом «агент — компьютер» | **не каркас корпуса**: mini-SWE-agent — отдельный каркас того же проекта; SWE-agent цитировать только как проект, из которого mini-SWE-agent (одна ссылка рядом с `minisweagent2025`) | §2 |
 | Bjarnason, Silva, Monperrus, On Randomness in Agentic Evals (`bjarnason2026randomness`) | повторные прогоны на SWE-bench Verified | работа, ради которой опубликован набор повторов | §2 |
 | Набор ASSERT-KTH (`assertkth2026artifacts`) | траектории и результаты оценки этой работы; ревизия закреплена | источник повторов; метки одной настройки исключены (`03_data.md`) | §2 |
 | SWE-bench issue #484 (`swebench2025issue484`) | тесты psf/requests обращаются к внешнему httpbin.org, который временами отвечает ошибкой сервера (5xx) | шум меток psf/requests известен; у нас — количественная оценка на лидерборде (`03_data.md`, §4) | §2 или Limitations |
@@ -72,20 +74,52 @@ words and check outcomes, and a variance decomposition with an evaluation-noise 
 | Li et al., Last Step Matters (`li2026laststep`) | запрошенная уверенность в конце работы информативна в deep research | контраст: у нас запрошенная уверенность почти не различает законченные попытки | §5 |
 | Chen et al., Agent-Generated Tests (`chen2026agenttests`) | тот же лидерборд, другой набор моделей (шесть): внутри модели поведение с тестами «differs less between resolved and unresolved» | согласуется с E10 (исходы проверок ничего не добавляют между моделями) | §4 |
 
-## 3. Что цитировать в статье (16 записей; план — `11_paper_outline.md`)
+## 3. Оценка корректности патчей (APCA)
+
+Описания — строго по аннотациям; числа из аннотаций в набор не взяты. Аннотации Xiong et al., Wang et al. и Tian et
+al. — из Semantic Scholar; у Xiong et al. и Tian et al. Semantic Scholar связывает запись с препринтами arXiv
+1706.09120 и 2008.02944, поэтому текст может быть аннотацией препринта. Аннотацию Smith et al. получить не удалось: в
+Crossref и Semantic Scholar её нет, страница ACM Digital Library отвечает отказом (`HTTP 403`).
+
+| работа (ключ) | что показала | как соотносится с нами |
+|---|---|---|
+| Smith, Barr, Le Goues, Brun, ESEC/FSE 2015 (`smith2015cure`) | **аннотация не получена.** Тема известна только из названия: переобучение (overfitting) в автоматическом исправлении программ. Содержание не пересказывать, пока автор не сверит аннотацию | историческая ссылка на понятие; в статье — только в общей ссылке ниже |
+| Xiong et al., ICSE 2018 (`xiong2018patch`) | по аннотации: на практике тестовые наборы часто слишком слабы, чтобы гарантировать корректность, и методы исправления порождают много некорректных патчей. Авторы предлагают определять корректность патча эвристически, по сходству поведения тестов на исходной и исправленной программе, порождая новые тестовые входы | их сигнал — исполнение тестов на патче; у нас — траектория агента, без запуска тестов |
+| Wang et al., ASE 2020 (`wang2020apca`) | по аннотации: переобучение (патч правдоподобен, но переобучен, «plausible but overfitting») остаётся главной давней проблемой исправления программ по тестам. Большое эмпирическое сравнение статических и динамических методов оценки корректности патчей: статические признаки синтаксиса и семантики патча в целом отличают переобученные патчи от корректных, динамические методы дают высокую точность, эвристики на статических признаках — полноту, а сами методы хорошо дополняют друг друга | определение переобученного патча и обзор методов APCA; наши признаки патча (`P`, только размеры диффа, E13) — в диссертации |
+| Tian et al., ASE 2020 (`tian2020representation`) | по аннотации: оракул (например, набор тестов) несовершенен, поэтому прошедшие его патчи могут быть некорректны. Авторы изучают обученные представления изменений кода (эмбеддинги) для предсказания корректности патча; предиктор на эмбеддингах BERT с логистической регрессией, по их оценке, даёт «reasonable performance» в сравнении с динамическим методом PATCH-SIM | ближе всего по постановке (обученный классификатор корректности), но вход у них — патч, у нас — траектория агента |
+
+**Что допустимо в статье.** Одна-две фразы в §7 (Related work) или одна фраза контекста в §1:
+"Our question is related to automated patch correctness assessment (APCA) in program repair, where a patch that passes
+the available tests may still be incorrect [smith2015cure, xiong2018patch, wang2020apca, tian2020representation]. APCA
+judges the patch itself, through static features, test execution, or learned code representations; we judge the
+agent's trajectory, and hidden benchmark tests provide the label." Опора: «tests too weak to guarantee correctness»
+(Xiong et al.), «plausible but overfitting» (Wang et al.), «validated by the oracle, may actually be incorrect» (Tian et
+al.); статические признаки и исполнение тестов — Wang et al. и Xiong et al., обученные представления — Tian et al.
+
+**Не писать:** что патчи, сданные агентом, — «plausible patches» в смысле APR (агент не видит скрытых тестов, и сдача
+патча не означает прохождения тестов); что методы APCA проверялись на SWE-bench или на LLM-агентах (в аннотациях этого
+нет); числа этих работ; что наша модель — метод APCA или сравнима с ними по качеству. Smith et al. — только в общей
+ссылке, без пересказа, пока аннотация не сверена.
+
+Ссылки на методы (ROC-анализ, бутстрэп, TF-IDF, доли дисперсии на латентной шкале) — `04_methods.md`, §7.
+
+## 4. Что цитировать в статье (25 записей; план — `11_paper_outline.md`)
 
 **В статье:** `shi2026hardissue`, `esfandyaridoulabi2026disentangling`, `jimenez2024swebench`, `openai2024sweverified`,
 `minisweagent2025`, `swebench2026bashonly`, `bjarnason2026randomness`, `assertkth2026artifacts`,
 `swebench2025issue484`, `mehtiyev2026beyond`, `kaddour2026agentic`, `khullar2026selfattribution`, `huang2026insecure`,
-`chen2026agenttests`, `jain2025r2egym` (обученные верификаторы — одной ссылкой), `valsai2026swebench`.
+`chen2026agenttests`, `jain2025r2egym` (обученные верификаторы — одной ссылкой), `valsai2026swebench`;
+`yang2024sweagent` (§2, проект, из которого mini-SWE-agent); `smith2015cure`, `xiong2018patch`, `wang2020apca`,
+`tian2020representation` (APCA — §7 или §1; §3 этого файла); `fawcett2006roc`, `efron1979bootstrap`,
+`salton1988tfidf`, `nakagawa2013r2` (методы — §2 и §3, файл 04_methods.md, §7).
 
 **Только диссертация:** `shi2026earlyeval`, `wang2026failfast`, `cho2026automata`, `advani2026confident`,
-`mehta2026confident`, `li2026laststep`, `pan2025swegym`, `shum2025swerm`, `yang2024sweagent`, `shu2026resolverate`,
+`mehta2026confident`, `li2026laststep`, `pan2025swegym`, `shum2025swerm`, `shu2026resolverate`,
 `ge2026psychometrics` (E12 и У19 в статью не входят).
 
 У работ с числом авторов больше шести в списке литературы статьи — «et al.» (стиль IEEE это допускает).
 
-## 4. Чего нет в литературе
+## 5. Чего нет в литературе
 
 Не найдено (рецензия, `review/REVIEW.md`, §6): работа, которая спрашивает вероятность успеха у того же кодового
 агента в его контексте и оценивает внутри единицы; работа, которая сравнивает частоту заявлений в финальных сообщениях
