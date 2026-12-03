@@ -7,7 +7,7 @@
 - `\numsrc`: 126; ключ есть в индексе: 126; значение совпало с записью: 126 (текст точно — 116, числа точно, слова переведены — 10); не совпало: 0; неизвестных ключей: 0.
 - Устаревших номеров строк индекса: 0.
 - Чисел в тексте без `\numsrc`: 0.
-- Ключей `\cite`: 16; нет в `paper/refs.bib`: 0; по `02_related_work.md` — только для диссертации: 0.
+- Ключей `\cite`: 26; нет в `paper/refs.bib`: 0; по `02_related_work.md` — только для диссертации: 0.
 - Копии `refs.bib` и `figures/`: совпадают с paper_kit/.
 - Открытых пометок [TODO]: 3.
 
@@ -16,8 +16,8 @@
 ## Открытые пометки [TODO]
 
 - `paper/sections/00_front.tex:2`: [TODO: authors]
-- `paper/sections/07_related_conclusion.tex:15`: [TODO: repository URL, anonymized if the review is double-blind]
-- `paper/sections/07_related_conclusion.tex:19`: [TODO: align with the conference AI policy]
+- `paper/sections/07_related_conclusion.tex:17`: [TODO: repository URL, anonymized if the review is double-blind]
+- `paper/sections/07_related_conclusion.tex:21`: [TODO: AI disclosure text: final wording by the author]
 
 ## Все `\numsrc`
 
