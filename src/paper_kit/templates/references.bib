@@ -7,7 +7,8 @@
 % 3. Journal and conference papers (patch correctness assessment, methods, the NeurIPS version of SWE-agent): title,
 %    authors, venue, volume, pages, year and DOI as registered at Crossref (api.crossref.org, 2026-12-03), checked
 %    against Semantic Scholar; Crossref markup removed, the first word after a colon or question mark capitalised.
-%    Details and the abstracts: reports/REFS_SCOPUS.md.
+%    Details and the abstracts: reports/REFS_SCOPUS.md. JMLR registers no DOI: the scikit-learn paper is taken from
+%    its JMLR page (authors, volume, number, pages, year; read 2026-12-03) and cited by its URL.
 % BibTeX has no comments: outside an entry, any at-sign starts an entry, so comments here never contain one.
 % In the misc entries, note is short and printed; annote keeps the details of access and provenance and is not printed
 % by IEEEtran.bst.
@@ -316,6 +317,17 @@
   year         = {2013},
   publisher    = {Wiley},
   doi          = {10.1111/j.2041-210x.2012.00261.x}
+}
+
+@article{pedregosa2011sklearn,
+  title        = {{Scikit-learn: Machine Learning in Python}},
+  author       = {Fabian Pedregosa and Ga{\"e}l Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and {\'E}douard Duchesnay},
+  journal      = {Journal of Machine Learning Research},
+  volume       = {12},
+  number       = {85},
+  pages        = {2825--2830},
+  year         = {2011},
+  url          = {https://jmlr.org/papers/v12/pedregosa11a.html}
 }
 
 % ------------------------------------------------------------------ not on arXiv (misc, URL, access date)

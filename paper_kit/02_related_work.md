@@ -101,9 +101,10 @@ al.); статические признаки и исполнение тесто
 нет); числа этих работ; что наша модель — метод APCA или сравнима с ними по качеству. Smith et al. — только в общей
 ссылке, без пересказа, пока аннотация не сверена.
 
-Ссылки на методы (ROC-анализ, бутстрэп, TF-IDF, доли дисперсии на латентной шкале) — `04_methods.md`, §7.
+Ссылки на методы (ROC-анализ, бутстрэп, TF-IDF, доли дисперсии на латентной шкале, scikit-learn) — `04_methods.md`,
+§7.
 
-## 4. Что цитировать в статье (25 записей; план — `11_paper_outline.md`)
+## 4. Что цитировать в статье (26 записей; план — `11_paper_outline.md`)
 
 **В статье:** `shi2026hardissue`, `esfandyaridoulabi2026disentangling`, `jimenez2024swebench`, `openai2024sweverified`,
 `minisweagent2025`, `swebench2026bashonly`, `bjarnason2026randomness`, `assertkth2026artifacts`,
@@ -111,7 +112,8 @@ al.); статические признаки и исполнение тесто
 `chen2026agenttests`, `jain2025r2egym` (обученные верификаторы — одной ссылкой), `valsai2026swebench`;
 `yang2024sweagent` (§2, проект, из которого mini-SWE-agent); `smith2015cure`, `xiong2018patch`, `wang2020apca`,
 `tian2020representation` (APCA — §7 или §1; §3 этого файла); `fawcett2006roc`, `efron1979bootstrap`,
-`salton1988tfidf`, `nakagawa2013r2` (методы — §2 и §3, файл 04_methods.md, §7).
+`salton1988tfidf`, `nakagawa2013r2`, `pedregosa2011sklearn` (методы — §2 и §3, файл 04_methods.md, §7;
+scikit-learn — без DOI, по странице JMLR).
 
 **Только диссертация:** `shi2026earlyeval`, `wang2026failfast`, `cho2026automata`, `advani2026confident`,
 `mehta2026confident`, `li2026laststep`, `pan2025swegym`, `shum2025swerm`, `shu2026resolverate`,
