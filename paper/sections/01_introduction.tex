@@ -1,7 +1,7 @@
 \section{Introduction}
 \label{sec:introduction}
 
-When a coding agent submits a patch, it makes an operational claim of success: the proposed change resolves the issue. A reviewer sees the patch and the record of the agent's work. On SWE-bench Verified~\cite{jimenez2024swebench,openai2024sweverified}, hidden tests subsequently determine whether the submission resolves the task. Can the trajectory help a reviewer decide which submissions to inspect before those test outcomes are available?
+When a coding agent submits a patch, it makes an operational claim of success: the proposed change resolves the issue. A reviewer sees the patch and the record of the agent's work. A patch can pass every visible check and still be incorrect~\cite{smith2015cure,xiong2018patch}. On SWE-bench Verified~\cite{jimenez2024swebench,openai2024sweverified}, hidden tests subsequently determine whether the submission resolves the task. Can the trajectory help a reviewer decide which submissions to inspect before those test outcomes are available?
 
 The answer depends on which runs are compared. A pooled ranking can succeed by assigning higher risk to runs on difficult tasks. A within-task ranking holds the issue fixed, but runs can still come from different models. A within-unit ranking compares repeated attempts by the same model and scaffold configuration (a \emph{setting}) on the same task. Only the last comparison directly tests whether the score can distinguish a successful attempt from an unsuccessful retry under those conditions.
 
