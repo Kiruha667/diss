@@ -20,8 +20,9 @@ references.bib`, `02_related_work.md`, `04_methods.md`).
   - четыре работы по методам.
 
   Девятая — `yang2024sweagent`: ключ прежний, но запись теперь ведёт на сборник трудов NeurIPS 2024, а не на arXiv.
-- **Не добавлено:** Pedregosa et al., scikit-learn (JMLR 2011). DOI в Crossref нет (§3). Задание требует DOI, поэтому
-  записи нет; решать автору.
+- **Pedregosa et al., scikit-learn (JMLR 2011).** DOI в Crossref нет (§3), поэтому в первом проходе записи не было.
+  **Дополнение 03.12.2026:** по заданию автора запись `pedregosa2011sklearn` добавлена без DOI, с URL страницы JMLR;
+  метаданные сверены с этой страницей (§3). Всего в списке «В статье» теперь 26 записей.
 - **Аннотации:**
   - получены для Xiong et al., Wang et al. и Tian et al. (Semantic Scholar), Efron и Nakagawa, Schielzeth (Crossref);
   - не получены для Smith et al., Fawcett и Salton, Buckley: их нет ни в Crossref, ни в Semantic Scholar, а страницы
@@ -33,10 +34,14 @@ references.bib`, `02_related_work.md`, `04_methods.md`).
   - формула idf в scikit-learn сглажена.
 - **Сборка набора.** `python -m src.paper_kit.build build` и `check` проходят: 263 записи индекса из 263, чисел вне
   индекса 0. `paper/refs.bib` — копия `paper_kit/references.bib`. Тесты: 45 из 45.
-- **Статья.** `python -m src.paper_check`: 126 `\numsrc`, все совпали; 0 отсутствующих ключей `\cite`; копии совпадают;
-  `paper/CHECK.md` не изменился. Текст статьи не менялся: новые ключи в `paper/sections/` пока не цитируются.
-- **Пробная сборка.** Копию статьи собрал с `\nocite` девяти новых ключей. BibTeX: 0 ошибок, 0 предупреждений;
-  статья по-прежнему 5 страниц. Стиль IEEEtran не печатает поле `doi` (§7).
+- **Статья.** Новые ключи процитированы в тексте: девять — в коммите автора `8c2cd60`, `pedregosa2011sklearn` — в
+  `02_data.tex` («Features and models»). Первый абзац Related Work заменён по заданию автора; формулировка о Wang et al.
+  сверена с аннотацией (§4).
+  - `python -m src.paper_check`: 126 `\numsrc`, все совпали; 26 ключей `\cite`, все есть в `paper/refs.bib`; копии
+    совпадают.
+  - `python -m src.paper_build`: 5 страниц, 26 записей в списке литературы; BibTeX — 0 ошибок, 0 предупреждений;
+    ошибок LaTeX 0, Overfull 0, Underfull 7.
+  - Стиль IEEEtran не печатает поле `doi` (§7); URL у JMLR печатается.
 
 ## 2. Таблица ссылок
 
@@ -51,7 +56,7 @@ references.bib`, `02_related_work.md`, `04_methods.md`).
 | `efron1979bootstrap` | 10.1214/aos/1176344552 | The Annals of Statistics 7(1), pp. 1–26 | журнал | §2, «Uncertainty and protocol»; подпись Table I | `src/e15_consolidation.py:72-74`, `:188-197`, `:397-401`, `:640-645` |
 | `salton1988tfidf` | 10.1016/0306-4573(88)90021-0 | Information Processing & Management 24(5), pp. 513–523 | журнал | §3, тексты агента (TF-IDF) к `M+S` (`03_decomposition.tex:35`) | `src/e7_sources.py:121-124`, `:155-160`; `src/paper_population.py:152` |
 | `nakagawa2013r2` | 10.1111/j.2041-210x.2012.00261.x | Methods in Ecology and Evolution 4(2), pp. 133–142 | журнал | §2, «Applications and diagnostics»; §4 (латентная шкала) | `src/e15_consolidation.py:581-588`, `:636-638` |
-| *(не добавлено)* Pedregosa et al., scikit-learn | нет в Crossref | Journal of Machine Learning Research, 2011 | журнал | — | `LogisticRegression`: `src/e15_consolidation.py:161`, `src/e7_sources.py:169`, `src/e8_repeats.py:194-199`; `GroupKFold`: `src/e7_sources.py:111-118`, `src/e15_consolidation.py:346-348`; `StandardScaler`: `src/e15_consolidation.py:158` |
+| `pedregosa2011sklearn` | нет (JMLR не регистрирует DOI); URL https://jmlr.org/papers/v12/pedregosa11a.html | Journal of Machine Learning Research 12(85), pp. 2825–2830, 2011 | журнал | §2, «Features and models» (scikit-learn: стандартизация, логистическая регрессия, `GroupKFold`) | `LogisticRegression`: `src/e15_consolidation.py:161`, `src/e7_sources.py:169`, `src/e8_repeats.py:194-199`; `GroupKFold`: `src/e7_sources.py:111-118`, `src/e15_consolidation.py:346-348`; `StandardScaler`: `src/e15_consolidation.py:158` |
 
 Подробно, что допустимо писать о работах APCA и о методах и где именно: `paper_kit/02_related_work.md`, §3, и
 `paper_kit/04_methods.md`, §7.
@@ -71,18 +76,18 @@ references.bib`, `02_related_work.md`, `04_methods.md`).
 | Efron | The Annals of Statistics 7(1), 1979, страницы 1–26; автор «B. Efron» | нет |
 | Salton, Buckley | Information Processing & Management 24(5), 1988, страницы 513–523 | нет |
 | Nakagawa, Schielzeth | Methods in Ecology and Evolution 4(2), страницы 133–142. Онлайн — 03.12.2012, выпуск — февраль 2013 | Поле Crossref `issued` = 2012: это дата онлайн-публикации. В записи год выпуска 2013, как в задании. Разметку R² из названия Crossref заменили на `$R^2$` |
-| Pedregosa et al. | **не найдено.** Два поиска (по библиографической строке и по названию с автором) дали только книги и главы о scikit-learn | Semantic Scholar указывает DOI `10.5555/1953048.2078195`. Это внутренний идентификатор ACM Digital Library: Crossref по нему отвечает 404. Том и страницы JMLR Semantic Scholar не даёт. **Запись не добавлена** |
+| Pedregosa et al. | **не найдено.** Два поиска (по библиографической строке и по названию с автором) дали только книги и главы о scikit-learn | Semantic Scholar указывает DOI `10.5555/1953048.2078195`. Это внутренний идентификатор ACM Digital Library: Crossref по нему отвечает 404. Том и страницы JMLR Semantic Scholar не даёт. В первом проходе запись не добавлена. **Дополнение 03.12.2026** (задание автора): сверено со страницей https://jmlr.org/papers/v12/pedregosa11a.html — название, 16 авторов (у Semantic Scholar их 17; в записи — список JMLR), том 12, выпуск 85, страницы 2825–2830, 2011. Запись `pedregosa2011sklearn` добавлена без DOI, с этим URL |
 
 ## 4. Аннотации
 
 | работа | откуда | замечание |
 |---|---|---|
 | Xiong et al. | Semantic Scholar | Запись связана с arXiv 1706.09120; текст может быть аннотацией препринта |
-| Wang et al. | Semantic Scholar | — |
+| Wang et al. | Semantic Scholar | Формулировка статьи «empirical comparisons cover both static and dynamic techniques» (Related Work, дополнение 03.12.2026) опирается на фразу аннотации «we systematically investigated the effectiveness of existing automated patch correctness assessment techniques, including both static and dynamic ones»; противоречия нет |
 | Tian et al. | Semantic Scholar | Запись связана с arXiv 2008.02944; текст может быть аннотацией препринта |
 | Efron | Crossref | — |
 | Nakagawa, Schielzeth | Crossref | `π²/3` в аннотации нет (§5) |
-| Pedregosa et al. | Semantic Scholar | Работа не добавлена |
+| Pedregosa et al. | Semantic Scholar; страница JMLR | Тексты совпадают |
 | Smith et al. | **не получена** | Нет в Crossref и Semantic Scholar; ACM Digital Library — `HTTP 403`. В наборе описан только предмет работы по названию, с пометкой «сверить» |
 | Fawcett | **не получена** | Нет в Crossref и Semantic Scholar; ScienceDirect — `HTTP 403` |
 | Salton, Buckley | **не получена** | Нет в Crossref и Semantic Scholar; ScienceDirect — `HTTP 403` |
@@ -97,7 +102,7 @@ Buckley и для `π²/3` у Nakagawa, Schielzeth аннотации не хв�
 | метод | где в коде | как используется | соответствие работе | решение |
 |---|---|---|---|---|
 | TF-IDF в E7 | `src/e7_sources.py:121-124`: `TfidfVectorizer(ngram_range=(1, 2), max_features=5000)`. `src/e7_sources.py:155-160`: словари T, A и R обучаются на обучающем фолде. Популяция статьи: `src/paper_population.py:152` вызывает `e7.oof_risks` | Веса tf × idf, строки нормированы по L2. Блоки A (финальное сообщение) и R (рассуждения) добавляются к `M+S`; в статье — `03_decomposition.tex:35` | Схема Salton, Buckley: частота термина × обратная документная частота, нормировка длины. Отличие: idf в scikit-learn сглажен | добавлено (`salton1988tfidf`) |
-| `LogisticRegression` и `GroupKFold` (scikit-learn) | `src/e15_consolidation.py:158-161`: `StandardScaler` и `LogisticRegression(C=1.0, max_iter=5000)`. `src/e7_sources.py:111-118`: `GroupKFold(n_splits=5, shuffle=True, random_state=SEED)` по задаче; фолды лидерборда, их берёт E15, `src/e15_consolidation.py:217`. Фолды повторов: `src/e15_consolidation.py:346-348`. Модель повторов: `src/e8_repeats.py:194-199` | L2-регрессия без подбора; риск каждого прогона вне фолда его задачи | Используется как библиотека | **не добавлено**: у статьи о scikit-learn нет DOI в Crossref (§3) |
+| `LogisticRegression` и `GroupKFold` (scikit-learn) | `src/e15_consolidation.py:158-161`: `StandardScaler` и `LogisticRegression(C=1.0, max_iter=5000)`. `src/e7_sources.py:111-118`: `GroupKFold(n_splits=5, shuffle=True, random_state=SEED)` по задаче; фолды лидерборда, их берёт E15, `src/e15_consolidation.py:217`. Фолды повторов: `src/e15_consolidation.py:346-348`. Модель повторов: `src/e8_repeats.py:194-199` | L2-регрессия без подбора; риск каждого прогона вне фолда его задачи | Используется как библиотека | добавлено без DOI (`pedregosa2011sklearn`, дополнение 03.12.2026; §3) |
 | Кластерный бутстрэп | `src/e15_consolidation.py:188-197`: задачи с возвращением, `default_rng(42)`, 1000 повторов. `:397-401`: по единицам «настройка × задача». `:640-645`: по задачам для разложения дисперсии. `:72-74`: процентильный интервал 2.5–97.5 | Разности считаются на тех же повторных выборках | По аннотации Efron, бутстрэп оценивает выборочное распределение статистики повторной выборкой из наблюдённых данных. У нас единица такой выборки — кластер. Кластеры и процентильный интервал в аннотации не описаны; в наборе они помечены как наше применение | добавлено (`efron1979bootstrap`) |
 | Латентная шкала через `π²/3` в E15 | `src/e15_consolidation.py:581-588`, функция `latent_shares`. Дисперсия фиксированных эффектов настройки (взвешенная по числу попыток), дисперсии задачи и «задача × настройка» и `np.pi ** 2 / 3` для попытки; доля — компонента к сумме. `:636-638` — доля попытки внутри одной настройки | Доли дисперсии исхода на латентной шкале (`04_attempt_level.tex:21`) | У Nakagawa, Schielzeth `π²/3` — дисперсия уровня наблюдения на латентной шкале для логит-связи; знаменатель — сумма компонент. Это в тексте работы, не в аннотации: сверить | добавлено (`nakagawa2013r2`) |
 | AUROC (в задании не было; нужно для Fawcett) | `src/e7_sources.py:180-184`: ранговая формула, равные риски получают средний ранг. `src/e7_sources.py:192-200` и `src/e15_consolidation.py:366-380`: согласованные пары внутри задачи или единицы, равные — ½. `src/e15_consolidation.py:169-176` | Три уровня AUROC | Fawcett: AUC — вероятность, что случайный положительный пример ранжирован выше случайного отрицательного. Ограничение пар группой — наше | добавлено (`fawcett2006roc`) |
@@ -105,10 +110,12 @@ Buckley и для `π²/3` у Nakagawa, Schielzeth аннотации не хв�
 ## 6. Доля ссылок статьи, которые, вероятно, индексируются в Scopus или WoS
 
 **Индексацию проверит автор** (Scopus Sources, Web of Science Master Journal List). Ниже — оценка по типу площадки, а
-не проверка по базам. Список — 25 ключей из «В статье» (`paper_kit/02_related_work.md`, §4) после добавления.
+не проверка по базам. Список — 26 ключей из «В статье» (`paper_kit/02_related_work.md`, §4) после добавления; все 26
+процитированы в тексте статьи и стоят в её списке литературы (`paper/main.bbl`, 26 записей).
 
 | ключ | что это | вероятно в Scopus или WoS |
 |---|---|---|
+| `pedregosa2011sklearn` | Journal of Machine Learning Research (без DOI) | да |
 | `yang2024sweagent` | NeurIPS 2024, сборник трудов | да |
 | `smith2015cure` | ESEC/FSE 2015, ACM | да |
 | `xiong2018patch` | ICSE 2018, ACM | да |
@@ -122,10 +129,10 @@ Buckley и для `π²/3` у Nakagawa, Schielzeth аннотации не хв�
 | `shi2026hardissue`, `esfandyaridoulabi2026disentangling`, `bjarnason2026randomness`, `mehtiyev2026beyond`, `kaddour2026agentic`, `khullar2026selfattribution`, `huang2026insecure`, `chen2026agenttests`, `jain2025r2egym` | препринты arXiv (9) | нет, пока не вышли в журнале или сборнике трудов |
 | `openai2024sweverified`, `minisweagent2025`, `swebench2026bashonly`, `assertkth2026artifacts`, `swebench2025issue484`, `valsai2026swebench` | веб-страницы, репозиторий, набор данных, issue (6) | нет |
 
-- **После добавления:** вероятно индексируются 9 из 25 ссылок — **36%**; с ICLR — до 10 из 25 (40%).
+- **После добавления:** вероятно индексируются 10 из 26 ссылок — **38%**; с ICLR — до 11 из 26 (42%).
 - **До добавления:** 0 из 16 (с ICLR — до 1 из 16, 6%).
-- **Сейчас в тексте статьи:** цитируются 16 старых ключей. Новые ключи появятся в списке литературы, только когда их
-  процитируют в `paper/sections/`. Текст статьи по заданию не менялся.
+- **В тексте статьи:** цитируются все 26 ключей. Девять новых — с коммита автора `8c2cd60`, scikit-learn — с
+  дополнения 03.12.2026.
 
 ## 7. Что изменено и что осталось автору
 
@@ -148,16 +155,22 @@ Buckley и для `π²/3` у Nakagawa, Schielzeth аннотации не хв�
   - `src/paper_kit/templates/11_paper_outline.md`: 25 записей вместо 16; SWE-agent больше не только в диссертации.
 - Собранные `paper_kit/` и копия `paper/refs.bib`.
 
-**Не менялось:** текст статьи, `paper_kit/WRITER_PROMPT.md`, данные, `outputs/`, код расчётов.
+**Дополнение 03.12.2026 (задание автора, после коммита `8c2cd60`).**
+- `references.bib`: запись `pedregosa2011sklearn` (JMLR, без DOI, URL страницы журнала); в шапке — откуда метаданные.
+- `02_related_work.md`: ключ в списке «В статье» (26 записей). `04_methods.md`: ключ в §3; строка scikit-learn в §7.
+  `00_README.md` и `11_paper_outline.md`: 26 записей; у JMLR вместо DOI — URL.
+- `paper/sections/02_data.tex`: `\cite{pedregosa2011sklearn}` при «scikit-learn» в «Features and models».
+- `paper/sections/07_related_conclusion.tex`, первый абзац: две фразы об APCA заменены одной — формулировкой автора.
+- `paper/CHECK.md`, `paper/BUILD.md` пересобраны.
+
+**Не менялось:** `paper_kit/WRITER_PROMPT.md`, данные, `outputs/`, код расчётов. Текст статьи в первом проходе не
+менялся.
 
 **Осталось автору.**
 1. Сверить аннотацию Smith et al. (ACM Digital Library) до того, как ссылаться на неё не только в общей ссылке.
 2. Сверить с текстами работ три соответствия: AUC как вероятность верного ранжирования пары (Fawcett), схему tf × idf
    с нормировкой (Salton, Buckley) и `π²/3` на латентной шкале (Nakagawa, Schielzeth).
-3. scikit-learn: если ссылка на библиотеку нужна, её можно добавить без DOI. Задание требует DOI, поэтому записи нет.
-4. `paper_kit/WRITER_PROMPT.md`, правило 3, перечисляет только статьи arXiv и записи `@misc`. Это формулировка автора,
+3. `paper_kit/WRITER_PROMPT.md`, правило 3, перечисляет только статьи arXiv и записи `@misc`. Это формулировка автора,
    её не трогал; новые записи она не запрещает («Cite only works in references.bib»).
-5. IEEEtran.bst не печатает DOI. Если DOI нужны в списке литературы (для сопоставления ссылок в Scopus), это отдельное
+4. IEEEtran.bst не печатает DOI. Если DOI нужны в списке литературы (для сопоставления ссылок в Scopus), это отдельное
    решение о стиле.
-6. Процитировать новые ключи в тексте: формулировка для APCA — `02_related_work.md`, §3; места для методов —
-   `04_methods.md`, §7. По пробной сборке статья остаётся в пределах 5 страниц.
