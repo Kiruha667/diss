@@ -1,6 +1,6 @@
 # Сборка статьи
 
-Сгенерировано `python -m src.paper_build` 2026-12-03: `latexmk -gg -pdf` в `paper/` (полная сборка с нуля). Инструменты: pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026); latexmk John Collins, 8 November 2026. Version 4.89. PDF (`paper/main.pdf`) в git не добавляется.
+Сгенерировано `python -m src.paper_build` 2026-12-07: `latexmk -gg -pdf` в `paper/` (полная сборка с нуля). Инструменты: pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026); latexmk John Collins, 8 November 2026. Version 4.89. PDF (`paper/main.pdf`) в git не добавляется.
 
 **Итог: собрано, замечаний нет.**
 
