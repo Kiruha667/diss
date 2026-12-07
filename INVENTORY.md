@@ -81,6 +81,7 @@
 | `E12_PROTOCOL.md`, `E12_REPORT.md` | E12 | актуально |
 | `E13_PROTOCOL.md`, `E13_REPORT.md` | E13 | актуально |
 | `E14_PROTOCOL.md`, `E14_REPORT.md` | E14 | актуально |
+| `POSTHOC_WITHIN_TASK_FE.md` | проверка после результатов, без протокола (2026-12-07): (`M+S`) − `M` внутри задачи с фиксированными эффектами задачи на популяции статьи | актуально |
 | `figures/e5_reliability.png` | итерация 2 | как `E5_results.md` |
 | `figures/e9_best_of_k.png` | E9 | актуально |
 | `figures/early_curve_main.png`, `early_curve_main_nomic.png`, `early_curve_smoke_mahmoud.png` | итерация 1 | актуально как отрицательный результат |
@@ -121,6 +122,7 @@
 | `kth_deepswe_labels.py` | доказательства по меткам DeepSWE-Preview в KTH (`reports/KTH_DEEPSWE_LABELS.md`) | актуально |
 | `paper_figures.py`, `paper_kit/` | рисунки и сборка набора для статьи `paper_kit/` (шаблоны, индекс чисел, проверка) | актуально |
 | `paper_population.py` | пересчёт G0, E7, E12, E13, E14 на популяции статьи (7 732) | актуально |
+| `posthoc_within_task_fe.py` | проверка после результатов: (`M+S`) − `M` внутри задачи с фиксированными эффектами задачи на 7 732 (`reports/POSTHOC_WITHIN_TASK_FE.md`) | актуально |
 | `paper_check.py`, `paper_build.py` | статья `paper/`: проверка `\numsrc` против индекса набора, чисел без `\numsrc` и `\cite` (`paper/CHECK.md`); сборка `latexmk` и отчёт `paper/BUILD.md` | актуально |
 
 ## notebooks/
@@ -181,6 +183,7 @@
 | `e15_*` | E15 (части 2, 3 — две настройки KTH с 12.11.2026) | актуально |
 | `e16_*` | E16 | актуально |
 | `kth_deepswe_labels.json`, `e15_label_check.json` | проверка меток DeepSWE-Preview | актуально |
+| `posthoc_within_task_fe.json` | проверка после результатов: (`M+S`) − `M` внутри задачи с фиксированными эффектами задачи | актуально |
 | `kth_with_deepswe/` | прежние выходы E8, E9, E10, E15 по трём настройкам (приложения отчётов) | архив |
 
 Не в git: `outputs/features.csv` (109 МБ; есть `.gz`) и рабочие таблицы `*.xlsx` проверки G0.

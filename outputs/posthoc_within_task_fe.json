@@ -1,0 +1,132 @@
+{
+ "what": "post hoc, no protocol: (M+S) - M within task with task fixed effects (reviewer's fe_scores)",
+ "model": "LogisticRegression(C=1.0, max_iter=5000); one-hot combo, standardised S (21 columns), one-hot task in training; test scored with the M and S coefficients only",
+ "bootstrap": "over tasks, 1000 draws, default_rng(42), percentile 95% CI",
+ "check_c_vs_review": {
+  "review/results/01_leaderboard.json": [
+   -0.0076,
+   -0.0217,
+   0.0056
+  ],
+  "here": [
+   -0.0076,
+   -0.0217,
+   0.0056
+  ]
+ },
+ "folds": {
+  "P_all: E7 folds == reviewer's folds": true,
+  "P_ne: restricted E7 folds == reviewer's folds recomputed on P_ne": true,
+  "P_ne: share of runs in the same fold": 1.0
+ },
+ "variants": {
+  "a": {
+   "variant": "a",
+   "population": "P_ne 7 732",
+   "folds": "E7, restricted to P_ne",
+   "runs": 7732,
+   "tasks": 500,
+   "tasks_with_pairs": 278,
+   "pairs": 9549,
+   "unresolved_share": 0.31893429901707193,
+   "within_M_fe": [
+    0.7355744056969317,
+    0.7083559519483973,
+    0.7638904844788982
+   ],
+   "within_MS_fe": [
+    0.7082417007016442,
+    0.6793989592506837,
+    0.7352859283636725
+   ],
+   "diff_MS_M_fe": [
+    -0.027332704995287505,
+    -0.04096359667627098,
+    -0.014687250075186458
+   ],
+   "convergence_warnings": 0,
+   "seconds": 11.4
+  },
+  "b": {
+   "variant": "b",
+   "population": "P_ne 7 732",
+   "folds": "reviewer (recomputed on P_ne)",
+   "runs": 7732,
+   "tasks": 500,
+   "tasks_with_pairs": 278,
+   "pairs": 9549,
+   "unresolved_share": 0.31893429901707193,
+   "within_M_fe": [
+    0.7355744056969317,
+    0.7083559519483973,
+    0.7638904844788982
+   ],
+   "within_MS_fe": [
+    0.7082417007016442,
+    0.6793989592506837,
+    0.7352859283636725
+   ],
+   "diff_MS_M_fe": [
+    -0.027332704995287505,
+    -0.04096359667627098,
+    -0.014687250075186458
+   ],
+   "convergence_warnings": 0,
+   "seconds": 10.4
+  },
+  "c": {
+   "variant": "c",
+   "population": "P_all 7 864",
+   "folds": "reviewer",
+   "runs": 7864,
+   "tasks": 500,
+   "tasks_with_pairs": 317,
+   "pairs": 10852,
+   "unresolved_share": 0.33036622583926756,
+   "within_M_fe": [
+    0.7421673424253594,
+    0.7161218380059191,
+    0.7672549696203222
+   ],
+   "within_MS_fe": [
+    0.7345189826760045,
+    0.7090919091470299,
+    0.7601778711985467
+   ],
+   "diff_MS_M_fe": [
+    -0.0076483597493549604,
+    -0.02169659408954843,
+    0.005567979879624675
+   ],
+   "convergence_warnings": 0,
+   "seconds": 6.0
+  },
+  "d": {
+   "variant": "d",
+   "population": "P_all 7 864",
+   "folds": "E7",
+   "runs": 7864,
+   "tasks": 500,
+   "tasks_with_pairs": 317,
+   "pairs": 10852,
+   "unresolved_share": 0.33036622583926756,
+   "within_M_fe": [
+    0.7421673424253594,
+    0.7161218380059191,
+    0.7672549696203222
+   ],
+   "within_MS_fe": [
+    0.7345189826760045,
+    0.7090919091470299,
+    0.7601778711985467
+   ],
+   "diff_MS_M_fe": [
+    -0.0076483597493549604,
+    -0.02169659408954843,
+    0.005567979879624675
+   ],
+   "convergence_warnings": 0,
+   "seconds": 4.5
+  }
+ }
+}
