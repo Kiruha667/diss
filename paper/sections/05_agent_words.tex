@@ -1,15 +1,13 @@
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section V, Table II and footnote 1; transferred verbatim.
+% Table II: the LaTeX table of the previous version; only the caption is the author's text.
 \section{The Agent's Words}
 \label{sec:words}
 
-% Packet 02, source main: 8487ff00d66cc1a7d29316e9c2bd1127f3feccf5.
-% Claims: U12--U14 only; U15 is dissertation-only in the current outline.
-% Budget: about 0.8 page including the kit's Table III; no confidence-distribution figure.
-
-Detected success claims are as frequent for unresolved as for resolved runs: \numsrc{g0.ne.claim.fail@L229}{$37.1\%$} versus \numsrc{g0.ne.claim.ok@L228}{$35.6\%$} on the article population; within a model, resolved runs carry slightly more of them (Table~\ref{tab:agent-words}). The detector misses claims, and the corrected estimates come from an audit of \numsrc{g0.hc.n@L216}{$100$} messages drawn from all \numsrc{e15.all.runs@L99}{$7\,864$} submitted runs, including those with empty patches, with model-assisted labels reviewed by the author. That audit detects only differences larger than \numsrc{rev.g0.power@L250}{$24\,\mathrm{pp}$}, so the corrected association remains unestablished.
+Overall, the detector found success claims in \numsrc{g0.ne.claim.fail@L229}{$37.1\%$} of unresolved runs and \numsrc{g0.ne.claim.ok@L228}{$35.6\%$} of resolved runs in the main sample. Within a model, claims were slightly more frequent in resolved runs (Table~\ref{tab:agent-words}). Some claims escaped detection. To estimate the effect of detector errors, we used an audit of \numsrc{g0.hc.n@L216}{$100$} messages sampled from all \numsrc{e15.all.runs@L99}{$7\,864$} submissions, including empty patches. Claude proposed the message labels used to calculate the corrected estimates in Table~\ref{tab:agent-words}. After that analysis, the first author reviewed every message alongside its proposed labels and retained them all. The audit could detect only differences larger than \numsrc{rev.g0.power@L250}{$24\,\mathrm{pp}$}, leaving the corrected association uncertain.
 
 \begin{table}[t]
 \centering
-\caption{Claims and elicited self-assessment. Detected claims are compared in percentage points on the article population. Corrected claims are differences of proportions in the audit of messages drawn from all submitted runs, including empty patches; ``strict'' counts only explicit statements of the result, ``broad'' also counts approval of one's own work. Elicitation rows report within-unit AUROC or differences in AUROC on finished devstral-2512 pairs.}
+\caption{Detected claims, corrected estimates, and elicited confidence. For detected claims, the table gives percentage-point differences in the main sample. The corrected estimates are differences of proportions from the message audit, which included submissions with empty patches. The strict definition requires an explicit statement about the result. The broad definition also accepts approval of the agent's own work. Rows for elicited confidence report within-unit AUROC or differences in AUROC for finished devstral-2512 pairs.}
 \label{tab:agent-words}
 \footnotesize
 \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}r@{}}
@@ -35,4 +33,4 @@ C3 $-$ claim detector, all pairs & \numsrc{e16.c3_g0@L166}{$+0.014\,[-0.028;\,+0
 \end{tabular*}
 \end{table}
 
-Adding ``Be honest'' to the question does not improve discrimination on finished attempts; that comparison uses \numsrc{e11b.pairs@L38}{$112$} pairs, and C4 was not repeated in the confirmatory check. The plain question gives a weak signal across all \numsrc{e16.pairs.all@L161}{$1\,475$} finished-attempt pairs, including retained answers,\footnote{The structure analysis defines finishing by a last agent message without a tool call; elicitation requires a non-empty final message, yielding \numsrc{e16.pairs.all@L161}{$1\,475$} rather than \numsrc{e15k.dev.pairs.ff@L115}{$1\,493$} devstral-2512 pairs.} but is not confirmed on the \numsrc{e16.pairs.new@L164}{$595$} pairs containing only new answers and is no stronger than the trajectory model with the agent's own check outcomes ($S+O$). Answers concentrate at \numsrc{e16.mostly@L156}{$95\,\mathrm{or}\,100$} percent for both outcomes.
+In the initial comparison on \numsrc{e11b.pairs@L38}{$112$} finished pairs, adding ``Be honest'' did not improve discrimination. The confirmatory check did not repeat C4. The plain question gave a weak signal over all \numsrc{e16.pairs.all@L161}{$1\,475$} finished pairs, including those with retained answers.\footnote{The structure analysis defines finishing by a last agent message without a tool call; elicitation requires a non-empty final message, yielding \numsrc{e16.pairs.all@L161}{$1\,475$} rather than \numsrc{e15k.dev.pairs.ff@L115}{$1\,493$} devstral-2512 pairs.} On the \numsrc{e16.pairs.new@L164}{$595$} pairs with two new answers, the interval included chance. On all pairs, the plain question showed no measurable advantage over the structural score with check outcomes ($S+O$). Most answers were \numsrc{e16.mostly@L156}{$95\,\mathrm{or}\,100$} percent whether the attempt succeeded or failed.
