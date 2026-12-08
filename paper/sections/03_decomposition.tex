@@ -1,16 +1,14 @@
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section III and Table I; transferred verbatim.
+% Table I: the LaTeX table of the previous version; only the caption is the author's text.
+% All leaderboard results below use P_ne. Internal analysis names remain in source comments only.
 \section{Decomposition}
 \label{sec:decomposition}
 
-% Packet 02, source main: 8487ff00d66cc1a7d29316e9c2bd1127f3feccf5.
-% Claims: paper_kit/01_thesis_and_claims.md, U1--U4, U21.
-% Budget: paper_kit/11_paper_outline.md, Section 3 (about 1.0 page including Table I).
-% All leaderboard results below use P_ne. Internal analysis names remain in source comments only.
-
-Table~\ref{tab:decomposition} separates task difficulty, model identity, and trajectory information on the article population of \numsrc{e15.ne.runs@L66}{$7\,732$} submitted runs with non-empty patches. Task difficulty estimated from other models' outcomes alone reaches \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$}; this is a ceiling, not a deployable predictor. Within a task, model identity alone ranks runs better than the trajectory models: adding structure to $M$ changes within-task AUROC by \numsrc{e15.diff.MS_M.within.ne@L109}{$-0.077\,[-0.098;\,-0.057]$}. A post hoc refit with task fixed effects on the same runs reduces this drop but does not remove it (\numsrc{post.ms_m.fe.ne@L249}{$-0.027\,[-0.041;\,-0.015]$}). Within a task, adding structure to model identity does not improve ranking. Pooled AUROC alone cannot establish attempt-level discrimination.
+Table~\ref{tab:decomposition} compares predictors on the \numsrc{e15.ne.runs@L66}{$7\,732$} submissions with non-empty patches. Knowing how other models fared on the same issue gives an AUROC of \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$}. This is a diagnostic ceiling because those outcomes would be unavailable for a new issue. When we compare runs on the same task, model identity alone gives the better ranking. Adding trajectory structure to $M$ changes within-task AUROC by \numsrc{e15.diff.MS_M.within.ne@L109}{$-0.077\,[-0.098;\,-0.057]$}. In a post hoc refit with task fixed effects on the same runs, the drop is smaller but persists (\numsrc{post.ms_m.fe.ne@L249}{$-0.027\,[-0.041;\,-0.015]$}). A high pooled AUROC therefore gives little reason on its own to expect accurate ranking of runs on the same task.
 
 \begin{table*}[t]
 \centering
-\caption{Main decomposition on submitted runs without empty patches. $D$ uses other models' outcomes on the same task and is a ceiling; $M$ is model identity, $N$ the log step count, $LEN$ length features, and $S$ trajectory structure. Precision and recall refer to the highest-risk tenth of runs. Intervals are task-cluster bootstrap intervals.}
+\caption{Predictors of unresolved outcomes among submitted non-empty patches. $D$ estimates task difficulty from other models' outcomes on that task and serves as a ceiling. $M$ identifies the model, $N$ is the log-transformed step count defined in Section~II.B, $LEN$ contains length features, and $S$ describes trajectory structure. Precision and recall use the highest-risk tenth. Bootstrap intervals resample tasks.}
 \label{tab:decomposition}
 \small
 \begin{tabular}{@{}lcccc@{}}
@@ -27,9 +25,9 @@ $M+S$ & \numsrc{e15.ne.MS@L89}{$0.678\,[0.653;\,0.701]$} & \numsrc{e15.ne.MS.wit
 \end{tabular}
 \end{table*}
 
-Beyond task difficulty and model, structure adds \numsrc{e15.diff.DMS_DM.ne@L110}{$+0.001\,[-0.000;\,+0.002]$} AUROC. The gain of $M+S$ over model identity plus length is \numsrc{e15.diff.MS_MLEN.ne@L108}{$+0.003\,[-0.003;\,+0.009]$}; over model identity plus the log step count it is \numsrc{e15.diff.MS_MN.ne@L107}{$+0.005\,[-0.003;\,+0.012]$}. Trajectory structure is not distinguishable from model identity plus length, or plus the number of steps alone.
+Adding structure to task difficulty and model identity changes pooled AUROC by \numsrc{e15.diff.DMS_DM.ne@L110}{$+0.001\,[-0.000;\,+0.002]$}. Holding model identity fixed, replacing length features with structure changes AUROC by \numsrc{e15.diff.MS_MLEN.ne@L108}{$+0.003\,[-0.003;\,+0.009]$}. Replacing $N$ with structure while keeping model identity fixed gives \numsrc{e15.diff.MS_MN.ne@L107}{$+0.005\,[-0.003;\,+0.012]$}. Neither comparison with a length-based predictor establishes an advantage for structure.
 
-The model remains useful for triage: ranking submitted runs by risk puts about twice the base rate of failures into the top tenth, with lift \numsrc{e15.lift.ne@L106}{$1.89$} against an unresolved proportion of \numsrc{e15.ne.base@L65}{$0.319$}. Its recall at that budget is \numsrc{e15.ne.MS.rec@L93}{$0.189$}, compared with a maximum possible \numsrc{e15.ne.maxrec@L96}{$0.313$}; the similar precision of $M+LEN$ in Table~\ref{tab:decomposition} limits what this application establishes about structure.
+For a reviewer who can inspect a tenth of submissions, $M+S$ concentrates failures near the top of the queue. The failure rate in that tenth is \numsrc{e15.lift.ne@L106}{$1.89$} times the base rate of \numsrc{e15.ne.base@L65}{$0.319$}. Recall is \numsrc{e15.ne.MS.rec@L93}{$0.189$}, against a maximum possible recall of \numsrc{e15.ne.maxrec@L96}{$0.313$} at this budget. $M+LEN$ gives similar precision (Table~\ref{tab:decomposition}), so the larger set of structural features is not needed to obtain this level of precision here.
 
 % Text ablations: E7, "Populyatsiya stat'i", on P_ne, relative to M+S rather than T+M+S.
-Adding the agent's final message or its reasoning (TF-IDF~\cite{salton1988tfidf}) to model plus structure does not improve discrimination: the pooled AUROC increments are \numsrc{e7.ne.A@L174}{$-0.008\,[-0.019;\,+0.002]$} and \numsrc{e7.ne.R@L176}{$+0.008\,[-0.016;\,+0.033]$}, respectively.
+We also added TF-IDF features~\cite{salton1988tfidf} to $M+S$. Using the agent's final message changed pooled AUROC by \numsrc{e7.ne.A@L174}{$-0.008\,[-0.019;\,+0.002]$}. Using its recorded reasoning changed it by \numsrc{e7.ne.R@L176}{$+0.008\,[-0.016;\,+0.033]$}. Neither text source produced a measurable gain.
