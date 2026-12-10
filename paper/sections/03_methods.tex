@@ -1,9 +1,12 @@
-% Text: paper/source/diss1_2026-12-08.md (the author's text), Section II; transferred verbatim.
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section II and Data and Code Availability; transferred
+% verbatim. IEEE DG 2027 structure (2026-12-10): Methods is Section III; A = former II.A; B = the paragraph "Features
+% and models" of former II.B (its run-in heading is now the subsection title); C = the other paragraphs of former II.B,
+% then the text of the former unnumbered section Data and Code Availability.
 % numsrc first argument: key@Lline in paper_kit/12_numbers_index.md; kept current by python -m src.paper_check.
 % numsrc annotations are editorial provenance and are not printed.
 
-\section{Data and protocol}
-\label{sec:data-protocol}
+\section{Methods}
+\label{sec:methods}
 
 \subsection{Problem Formulation and Data}
 \label{sec:problem-data}
@@ -20,12 +23,15 @@ ASSERT-KTH~\cite{assertkth2026artifacts,bjarnason2026randomness} provides repeat
 % Evidence: paper_kit/03_data.md, Sections 3--4. Paper population: the Opus set without its one empty patch.
 For transfer we held out \numsrc{e14.ne.runs@L56}{984} submitted runs with non-empty patches from Claude Opus 4.5 (high reasoning effort) and Claude Opus 4.6. Both use the newer log format. A known source of label noise is the external service on which some \texttt{psf/requests} tests depend.
 
-\subsection{Methodology}
-\label{sec:methodology}
+\subsection{Features and Predictors}
+\label{sec:features}
 
 % Evidence: paper_kit/04_methods.md, Sections 2--3; paper_kit/13_glossary.md.
 % The same C on the repeated runs: key m.lr.C.kth (reports/E8_PROTOCOL.md); in code: code.lr.C, code.lr.C.kth.
-\emph{Features and models.} The structure block $S$ records length, the shares of steps devoted to edits, verification, and other actions, transitions between phases, repeated commands, nonzero return codes, and activity after the last edit. It has \numsrc{rev.s20@L256}{20} distinct features in \numsrc{rev.s21@L257}{21} columns because two columns coincide. We assign phases from commands and count an attempted edit even if it is rejected or fails. $M$ identifies the agent--model combination, $LEN$ contains length features, and $N$ is the natural logarithm of one plus the number of steps in the log. The \numsrc{e10.o19@L26}{19} features in $O$ record outcomes of the agent's own checks, including checks whose outcome is unknown. We standardize the inputs and fit logistic regression with scikit-learn~\cite{pedregosa2011sklearn}. \texttt{GroupKFold} keeps every run of a given task in the same fold, so no training run shares a task with the held-out runs. For repeated attempts, \emph{pooled training} fits a single predictor to both settings, and \emph{within-setting training} fits a separate predictor to each. All logistic regressions use L2 regularization with \numsrc{m.lr.C@L61}{$C = 1$} and no tuning. We use \numsrc{e0.folds@L22}{5} task-grouped folds on the leaderboard, \numsrc{m.folds.t1@L62}{5} in pooled training on repeated runs, and \numsrc{m.folds.t2@L216}{5} per setting in within-setting training.
+The structure block $S$ records length, the shares of steps devoted to edits, verification, and other actions, transitions between phases, repeated commands, nonzero return codes, and activity after the last edit. It has \numsrc{rev.s20@L256}{20} distinct features in \numsrc{rev.s21@L257}{21} columns because two columns coincide. We assign phases from commands and count an attempted edit even if it is rejected or fails. $M$ identifies the agent--model combination, $LEN$ contains length features, and $N$ is the natural logarithm of one plus the number of steps in the log. The \numsrc{e10.o19@L26}{19} features in $O$ record outcomes of the agent's own checks, including checks whose outcome is unknown. We standardize the inputs and fit logistic regression with scikit-learn~\cite{pedregosa2011sklearn}. \texttt{GroupKFold} keeps every run of a given task in the same fold, so no training run shares a task with the held-out runs. For repeated attempts, \emph{pooled training} fits a single predictor to both settings, and \emph{within-setting training} fits a separate predictor to each. All logistic regressions use L2 regularization with \numsrc{m.lr.C@L61}{$C = 1$} and no tuning. We use \numsrc{e0.folds@L22}{5} task-grouped folds on the leaderboard, \numsrc{m.folds.t1@L62}{5} in pooled training on repeated runs, and \numsrc{m.folds.t2@L216}{5} per setting in within-setting training.
+
+\subsection{Evaluation Protocol}
+\label{sec:evaluation}
 
 % Evidence: paper_kit/04_methods.md, Sections 4--5; paper_kit/05_results_decomposition.md.
 \emph{Decomposition and evaluation.} We compare $D$, $M$, $M+N$, $M+LEN$, $S$, and $M+S$. To test what structure adds when both task difficulty and model identity are available, we compare $D+M$ with $D+M+S$. $D$ is the share of runs by other models that failed on the same task. It serves as a diagnostic ceiling and requires outcomes that would be unavailable on an unseen task. Pooled AUROC compares unresolved runs with resolved runs across the sample~\cite{fawcett2006roc}. Within-task AUROC compares only pairs on the same issue, and within-unit AUROC also holds the setting fixed~\cite{esfandyaridoulabi2026disentangling}. For repeated runs we score all eligible pairs and then pairs in which both attempts finished. A flag for an unfinished attempt supplies a baseline that needs no training. Tied scores receive their expected contribution.
@@ -40,3 +46,6 @@ For transfer we held out \numsrc{e14.ne.runs@L56}{984} submitted runs with non-e
 % Evidence: paper_kit/04_methods.md, Section 6; paper_kit/06_results_run_level.md, opening paragraph.
 % Consolidation analysis: E15. C3 check: E16.
 \emph{Uncertainty and protocol.} We report \numsrc{e15.ci@L67}{95\%} bootstrap intervals for the leaderboard~\cite{efron1979bootstrap}. We draw \numsrc{e8.boot@L188}{1000 resamples with seed 42} and use the same draws for both sides of a paired comparison. We resample tasks for leaderboard and selection results, and units for within-unit metrics. In the project history, the protocol commits precede the corresponding analysis commits. That order alone cannot establish when the work took place. Most results come from a consolidation of analyses whose findings were already partly known. The C3 follow-up was confirmatory.
+
+% The former unnumbered section Data and Code Availability; its title is now the run-in heading.
+\emph{Data and code availability.} The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables. \TODO{repository URL, anonymized if the review is double-blind}

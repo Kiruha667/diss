@@ -1,4 +1,5 @@
-% Text: paper/source/diss1_2026-12-08.md (the author's text), Section I; transferred verbatim.
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section I; transferred verbatim, except the IEEE DG 2027
+% changes marked below.
 \section{Introduction}
 \label{sec:introduction}
 
@@ -6,7 +7,9 @@ A submitted patch is a claim that the agent has fixed the issue. Its final messa
 
 A score can flag failures in a review queue simply by recognizing issues that most models struggle to solve. Comparing runs on the same issue removes differences in task difficulty, but a score may still rank runs mainly by the strength of their model. We call a particular combination of model and scaffold configuration a \emph{setting}. One setting on one task defines a \emph{unit}. Comparing retries within that unit tests whether the score assigns more risk to the attempt that failed than to the one that succeeded.
 
-Shi and Assun\c{c}\~ao~\cite{shi2026hardissue} study how much of a prediction made during a run comes from the task, the model, or the run itself. EsfandyariDoulabi et al.~\cite{esfandyaridoulabi2026disentangling} show why a score that works across tasks may tell us little about retries within a unit. We score the trajectory after submission. Repeated runs from ASSERT-KTH~\cite{assertkth2026artifacts} then let us compare attempts on the same issue even after we restrict attention to those the agent finished.
+% SHORTENED (IEEE DG 2027 structure, 2026-12-10): the paragraph on Shi and Assuncao and EsfandyariDoulabi et al. in
+% one sentence (its first two sentences joined), with a reference to Related Work; ASSERT-KTH is cited in Section III-A.
+Shi and Assun\c{c}\~ao~\cite{shi2026hardissue} study how much of a prediction made during a run comes from the task, the model, or the run itself, and EsfandyariDoulabi et al.~\cite{esfandyaridoulabi2026disentangling} show why a score that works across tasks may tell us little about retries within a unit (Section~\ref{sec:related}).
 
 \emph{Research questions.} What accounts for the pooled score's ability to flag unresolved submissions? Among finished retries by the same model on the same task, how much does the log tell us about which retry succeeded? Do agents' closing statements or their estimates of passing the hidden tests distinguish outcomes? Does a structure-based score retain its accuracy on other models or log formats?
 

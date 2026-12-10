@@ -1,0 +1,13 @@
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section IX and Acknowledgment; transferred verbatim.
+% IEEE DG 2027 structure (2026-12-10): Conclusion is Section V; its last sentence (the verifier) is now the end of
+% Section IV-E; Data and Code Availability is now the end of Section III-C.
+\section{Conclusion}
+\label{sec:conclusion}
+
+On SWE-bench Verified, task difficulty, model identity, and run length account for nearly all the pooled signal, and model identity and length alone give useful precision for review triage. Trajectory structure reveals little about which finished attempt by the same model solved the same issue, with the combined interval above chance only under pooled training. Overall, we detected success claims at similar rates in resolved and unresolved runs. Asked for its probability of success, devstral-2512 weakly distinguished outcomes on all finished pairs, a result not confirmed on pairs with only new answers. The request for honesty was tested only in the initial comparison, where it did not improve discrimination. We found no measurable loss in AUROC on held-out Opus models using the same log format, but AUROC fell across formats, where the set of models also changed.
+
+\section*{Acknowledgment}
+
+The first author conceived the study, formulated the research questions, designed the experiments, and made the final decisions on data inclusion and interpretation. The first author was the sole human annotator and personally reviewed every message in the success-claim audit. The main audit used the labels proposed by Claude, which the first author subsequently reviewed and retained.
+
+The first author led the writing of the manuscript and determined how to present and interpret the findings. Claude (Anthropic) and GPT (OpenAI) helped develop experimental protocols, implement and run the analyses, and check reported values against script outputs. During writing, the first author used both tools to develop and revise draft passages. The authors take full responsibility for the final text and results. \TODO{align with the conference AI policy}

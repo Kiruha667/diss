@@ -1,7 +1,8 @@
 % Text: paper/source/diss1_2026-12-08.md (the author's text), Section IV and Fig. 1; transferred verbatim.
 % Figure: the image of the previous version (unchanged kit copy, fig2_run_level.png); only the caption is the author's
 % text. Sources: paper_kit/06_results_run_level.md; E15 for training-specific contrasts and E8 for Qwen all pairs.
-\section{Attempt Level}
+% IEEE DG 2027 structure (2026-12-10): Section IV-B (was IV).
+\subsection{Attempt-Level Discrimination}
 \label{sec:attempt}
 
 Across all pairs of retries, pooled training gives a within-unit AUROC of \numsrc{e15k.dev.s1.all@L120}{$0.581\,[0.545;\,0.618]$} for devstral-2512 and \numsrc{e8.qwen.p2@L193}{$0.530\,[0.489;\,0.571]$} for Qwen3-32B. Only the devstral-2512 interval excludes chance. In that setting, the structural score is not distinguishable from flagging unfinished attempts. The structural score's gain over that flag is \numsrc{e15k.dev.s1_nf@L128}{$+0.037\,[-0.000;\,+0.076]$} with pooled training and \numsrc{e15k.dev.s2_nf@L129}{$+0.017\,[-0.021;\,+0.057]$} with within-setting training. When we evaluate the settings together, the gain is \numsrc{e15k.both.s1_nf@L136}{$+0.033\,[+0.004;\,+0.062]$} with pooled training and \numsrc{e15k.both.s2_nf@L137}{$+0.008\,[-0.021;\,+0.036]$} with within-setting training.

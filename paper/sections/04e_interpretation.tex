@@ -1,5 +1,7 @@
-% Text: paper/source/diss1_2026-12-08.md (the author's text), Section VII; transferred verbatim.
-\section{Discussion}
+% Text: paper/source/diss1_2026-12-08.md (the author's text): Section VII, then the second paragraph of Section VI,
+% then the last sentence of Section IX; transferred verbatim.
+% IEEE DG 2027 structure (2026-12-10): Section IV-E (was VII); the one new linking sentence is marked NEW-LINK.
+\subsection{Interpretation, Limitations, and Future Work}
 \label{sec:discussion}
 
 A reviewer with time to inspect only some submissions can start with the identity of the agent model and the length of its run. At the review budget we tested, this simple score put about as many unresolved patches near the top of the queue as the score using the full set of structural features. A closing message that declares the work complete still leaves the reviewer with a patch to test. Asking devstral-2512 for a probability of success did little to settle that question.
@@ -7,3 +9,10 @@ A reviewer with time to inspect only some submissions can start with the identit
 Suppose the reviewer instead has several patches for the same issue, all from the same model. Once the choice was restricted to finished attempts, selecting by trajectory structure gave no measurable advantage over a random finished attempt. The outcomes of the agent's own checks carried some information for devstral-2512, although the gain in selection depended on how the predictor was trained. A verifier trained to read the patch can use evidence that our structural score never sees. Our results do not establish how well such a verifier would choose among retries.
 
 These two decisions call for different comparisons. Pooled AUROC measures how well a score ranks submissions across the review queue, where some issues are much harder than others. Within-task AUROC compares runs for the same issue. To evaluate a score for choosing between retries, the comparison must also hold the agent model and scaffold fixed. Reporting within-unit AUROC alongside the other measures shows how much of the ranking ability survives that restriction.
+
+% Former Section VI, second paragraph (limitations).
+Several limitations qualify these results. % NEW-LINK
+SWE-bench Verified is close to saturation for leading models~\cite{valsai2026swebench}. Our requirement for visible reasoning excluded OpenAI models. The repeated-run analysis covers two settings, and only one model supplied the elicited self-assessments. Our command rules recognize a limited set of checks and count failed edit attempts as edits. Some benchmark tests also rely on an external service~\cite{swebench2025issue484}. Because the first author could see Claude's labels during the full-sample review, that review does not provide an independent human reference for all messages. We made no adjustment for multiple comparisons, so small effects near the threshold warrant caution.
+
+% Former Section IX, last sentence (future work).
+A next step is to test whether a trained verifier that reads the patch can select a successful retry more reliably than a score based on trajectory structure alone.

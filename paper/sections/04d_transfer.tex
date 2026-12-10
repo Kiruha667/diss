@@ -1,7 +1,6 @@
-% Text: paper/source/diss1_2026-12-08.md (the author's text), Section VI; transferred verbatim.
-\section{Transfer and Limitations}
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section VI, first paragraph; transferred verbatim.
+% IEEE DG 2027 structure (2026-12-10): Section IV-D; the second paragraph of former VI (limitations) is in IV-E.
+\subsection{Transfer to New Models and Log Formats}
 \label{sec:transfer}
 
 On held-out Opus models using the same log format, we found no measurable loss in pooled AUROC. The transferred structural score reached \numsrc{e14.ne.transfer@L57}{$0.631\,[0.583;\,0.676]$}, compared with \numsrc{e14.ne.within@L58}{$0.615\,[0.567;\,0.662]$} for a score trained on the new combinations. Transfer across log formats gave lower AUROC in both directions. On newer-format runs, training on older logs gave \numsrc{e13.ne.v1v2@L45}{$0.613\,[0.583;\,0.644]$}, compared with \numsrc{e13.ne.v2v2@L46}{$0.645\,[0.614;\,0.673]$} for training on newer logs. On older-format runs, training on newer logs gave \numsrc{e13.ne.v2v1@L47}{$0.598\,[0.574;\,0.623]$}, compared with \numsrc{e13.ne.v1v1@L48}{$0.665\,[0.639;\,0.689]$} for training on older logs. The model sets differed between formats, so these comparisons cannot attribute the drop to log format alone.
-
-SWE-bench Verified is close to saturation for leading models~\cite{valsai2026swebench}. Our requirement for visible reasoning excluded OpenAI models. The repeated-run analysis covers two settings, and only one model supplied the elicited self-assessments. Our command rules recognize a limited set of checks and count failed edit attempts as edits. Some benchmark tests also rely on an external service~\cite{swebench2025issue484}. Because the first author could see Claude's labels during the full-sample review, that review does not provide an independent human reference for all messages. We made no adjustment for multiple comparisons, so small effects near the threshold warrant caution.

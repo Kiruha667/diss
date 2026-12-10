@@ -1,5 +1,5 @@
-% Text: paper/source/diss1_2026-12-08.md (the author's text), Sections VIII-IX, Data and Code Availability and
-% Acknowledgment; transferred verbatim.
+% Text: paper/source/diss1_2026-12-08.md (the author's text), Section VIII; transferred verbatim.
+% IEEE DG 2027 structure (2026-12-10): Related Work is Section II (was VIII), text unchanged.
 \section{Related Work}
 \label{sec:related}
 
@@ -8,18 +8,3 @@ In automated program repair, passing the available tests does not guarantee that
 Shi and Assun\c{c}\~ao~\cite{shi2026hardissue} reach the same decomposition on the same benchmark in concurrent work. We use the full log after submission and compare repeated attempts within a unit, separating finished from cut-off attempts. We also examine what agents say, what their own checks report, and how scores transfer across scaffold log formats. EsfandyariDoulabi et al.~\cite{esfandyaridoulabi2026disentangling} distinguish difficulty shared by all runs of a task from variation among runs within a unit. Mehtiyev and Assun\c{c}\~ao report that ``trajectory structure discriminates consistently'' across models and tasks~\cite{mehtiyev2026beyond}. We ask how much ranking ability survives when the task is fixed and, for retries, when the model is fixed as well. Our pooled comparison also finds no measurable gain from replacing length with structure when model identity is kept (Section~\ref{sec:decomposition}).
 
 Kaddour et al.~\cite{kaddour2026agentic} use a separate agent to assess a patch. Khullar et al.~\cite{khullar2026selfattribution} report that agents judge their own work less well in the original conversation than in a fresh context. We ask for a probability in the original conversation. Huang et al.~\cite{huang2026insecure} ask whether an honesty prompt leads a model to disclose a planted defect. Chen et al.~\cite{chen2026agenttests} find that differences in testing behavior between resolved and unresolved runs shrink within a model. A trained verifier can inspect the submitted patch~\cite{jain2025r2egym}. Our findings about selecting finished attempts from trajectory structure alone do not establish how such a verifier would perform.
-
-\section{Conclusion}
-\label{sec:conclusion}
-
-On SWE-bench Verified, task difficulty, model identity, and run length account for nearly all the pooled signal, and model identity and length alone give useful precision for review triage. Trajectory structure reveals little about which finished attempt by the same model solved the same issue, with the combined interval above chance only under pooled training. Overall, we detected success claims at similar rates in resolved and unresolved runs. Asked for its probability of success, devstral-2512 weakly distinguished outcomes on all finished pairs, a result not confirmed on pairs with only new answers. The request for honesty was tested only in the initial comparison, where it did not improve discrimination. We found no measurable loss in AUROC on held-out Opus models using the same log format, but AUROC fell across formats, where the set of models also changed. A next step is to test whether a trained verifier that reads the patch can select a successful retry more reliably than a score based on trajectory structure alone.
-
-\section*{Data and Code Availability}
-
-The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables. \TODO{repository URL, anonymized if the review is double-blind}
-
-\section*{Acknowledgment}
-
-The first author conceived the study, formulated the research questions, designed the experiments, and made the final decisions on data inclusion and interpretation. The first author was the sole human annotator and personally reviewed every message in the success-claim audit. The main audit used the labels proposed by Claude, which the first author subsequently reviewed and retained.
-
-The first author led the writing of the manuscript and determined how to present and interpret the findings. Claude (Anthropic) and GPT (OpenAI) helped develop experimental protocols, implement and run the analyses, and check reported values against script outputs. During writing, the first author used both tools to develop and revise draft passages. The authors take full responsibility for the final text and results. \TODO{align with the conference AI policy}

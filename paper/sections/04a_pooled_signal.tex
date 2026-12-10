@@ -1,14 +1,18 @@
 % Text: paper/source/diss1_2026-12-08.md (the author's text), Section III and Table I; transferred verbatim.
 % Table I: the LaTeX table of the previous version; only the caption is the author's text.
 % All leaderboard results below use P_ne. Internal analysis names remain in source comments only.
-\section{Decomposition}
+% IEEE DG 2027 structure (2026-12-10): Section IV-A (was III); the sentence on the AUROC of M+S added on 2026-12-10.
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Sources of the Pooled Signal}
 \label{sec:decomposition}
 
 Table~\ref{tab:decomposition} compares predictors on the \numsrc{e15.ne.runs@L66}{$7\,732$} submissions with non-empty patches. Knowing how other models fared on the same issue gives an AUROC of \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$}. This is a diagnostic ceiling because those outcomes would be unavailable for a new issue. When we compare runs on the same task, model identity alone gives the better ranking. Adding trajectory structure to $M$ changes within-task AUROC by \numsrc{e15.diff.MS_M.within.ne@L112}{$-0.077\,[-0.098;\,-0.057]$}. In a post hoc refit with task fixed effects on the same runs, the drop is smaller but persists (\numsrc{post.ms_m.fe.ne@L254}{$-0.027\,[-0.041;\,-0.015]$}). A high pooled AUROC therefore gives little reason on its own to expect accurate ranking of runs on the same task.
 
 \begin{table*}[t]
 \centering
-\caption{Predictors of unresolved outcomes among submitted non-empty patches. $D$ estimates task difficulty from other models' outcomes on that task and serves as a ceiling. $M$ identifies the model, $N$ is the log-transformed step count defined in Section~II.B, $LEN$ contains length features, and $S$ describes trajectory structure. Precision and recall use the highest-risk tenth. Bootstrap intervals resample tasks.}
+\caption{Predictors of unresolved outcomes among submitted non-empty patches. $D$ estimates task difficulty from other models' outcomes on that task and serves as a ceiling. $M$ identifies the model, $N$ is the log-transformed step count defined in Section~\ref{sec:features}, $LEN$ contains length features, and $S$ describes trajectory structure. Precision and recall use the highest-risk tenth. Bootstrap intervals resample tasks.}
 \label{tab:decomposition}
 \small
 \begin{tabular}{@{}lcccc@{}}

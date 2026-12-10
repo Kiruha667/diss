@@ -1,5 +1,5 @@
-% The paper: IEEE conference, two columns. Plan: paper_kit/11_paper_outline.md (one file in sections/ per part of the
-% plan); numbers: paper_kit/12_numbers_index.md; references: refs.bib = copy of paper_kit/references.bib; figures: copy
+% The paper: IEEE conference, two columns. Plan: paper_kit/11_paper_outline.md (its parts are the sections of the
+% version before the IEEE DG 2027 structure; the files in sections/ follow the new structure, see below); numbers: paper_kit/12_numbers_index.md; references: refs.bib = copy of paper_kit/references.bib; figures: copy
 % of paper_kit/figures/.
 %   latexmk -pdf main.tex          (in paper/)  -> main.pdf (not committed)
 %   python -m src.paper_build      (repo root)  -> latexmk + paper/BUILD.md (pages, box warnings, unresolved references)
@@ -39,15 +39,18 @@
 % IEEEtran.bst: "et al." after the first author for works with more than six authors (paper_kit/11_paper_outline.md)
 \bstctlcite{IEEEtran:BSTcontrol}
 
+% Structure of the IEEE DG 2027 papers: I Introduction, II Related Work, III Methods (A-C), IV Results and Discussion
+% (A-E), V Conclusion, Acknowledgment, References.
 \input{sections/00_front}
 \input{sections/01_introduction}
-\input{sections/02_data}
-\input{sections/03_decomposition}
-\input{sections/04_attempt_level}
-\input{sections/05_agent_words}
-\input{sections/06_transfer}
-\input{sections/06b_discussion}
-\input{sections/07_related_conclusion}
+\input{sections/02_related_work}
+\input{sections/03_methods}
+\input{sections/04a_pooled_signal}
+\input{sections/04b_attempt_level}
+\input{sections/04c_agent_words}
+\input{sections/04d_transfer}
+\input{sections/04e_interpretation}
+\input{sections/05_conclusion}
 
 \bibliographystyle{IEEEtran}
 \bibliography{IEEEtran_control,refs}
