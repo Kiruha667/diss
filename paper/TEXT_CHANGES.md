@@ -1,11 +1,11 @@
 # Текст статьи: изменения против `fefcdfd`
 
-Сгенерировано `python -m src.paper_text_transfer --against fefcdfd`. Сравнивается текст `paper/sections/*.tex` (в порядке `\input`) с `paper/` ревизии `fefcdfd` (извлечена `git archive` и собрана во временной папке ради номеров `\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\cite` → ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в `src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, 2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура. Сверка с документом автора — `paper/TEXT_TRANSFER.md` (текст до изменений по шаблону IEEE DG 2027).
+Сгенерировано `python -m src.paper_text_transfer --against fefcdfd`. Сравнивается текст `paper/sections/*.tex` (в порядке `\input`) с `paper/` ревизии `fefcdfd` (извлечена `git archive` и собрана во временной папке ради номеров `\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\cite` → ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в `src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, 2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные поля (авторы, URL репозитория, ни одного TODO). Сверка с документом автора — `paper/TEXT_TRANSFER.md` (текст до изменений по шаблону IEEE DG 2027).
 
 **Итог: всё сходится.**
 
-- Предложений и заголовков: было 268, стало 267; общих 242; перенесено в другой раздел (предложений): 196.
-- Намеренных изменений: 17 из 17; не найдено в тексте: 0; неучтённых: было 0, стало 0; ячеек таблиц изменено: 0.
+- Предложений и заголовков: было 268, стало 265; общих 239; перенесено в другой раздел (предложений): 194.
+- Намеренных изменений: 19 из 19; не найдено в тексте: 0; неучтённых: было 0, стало 0; ячеек таблиц изменено: 0.
 
 ## Перенос между разделами
 
@@ -24,13 +24,18 @@
 | VIII. Related Work | II. Related Work | 23 |
 | IX. Conclusion | V. Conclusion | 6 |
 | IX. Conclusion | IV. Results and Discussion / E. Interpretation, Limitations, and Future Work | 1 |
-| Data and Code Availability | III. Methods / C. Evaluation Protocol | 2 |
 
 ## Намеренные изменения
 
-- **п. 1, авторы: блок шаблона на двух авторов (открытые поля — TODO)**
+- **п. 1, 7, авторы: блок шаблона на двух авторов, заполнен (без ORCID)**
   было: «[TODO: authors]»
-  стало: «[TODO: 1st author: given name surname] [TODO: dept. name of organization] Astana IT University Astana, Kazakhstan [TODO: email address] ORCID: [TODO: ORCID] [TODO: 2nd author: given name surname] [TODO: dept. name of organization] Astana IT University Astana, Kazakhstan [TODO: email address] ORCID: [TODO: ORCID]»
+  стало: «Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan 263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan a.yerbolova@astanait.edu.kz»
+- **п. 7, доступность данных и кода: URL репозитория вместо TODO**
+  было: «The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables.» «[TODO: repository URL, anonymized if the review is double-blind]»
+  стало: «The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables: https://github.com/Kiruha667/agent-completion-veracity.»
+- **п. 7, благодарность: удалена пометка о политике ИИ**
+  было: «[TODO: align with the conference AI policy]»
+  стало: —
 - **п. 1, ключевые слова через точку с запятой (Keywords вместо Index Terms)**
   было: «Coding agents, trajectories, triage, self-assessment, transfer»
   стало: «coding agents; trajectories; triage; self-assessment; transfer»

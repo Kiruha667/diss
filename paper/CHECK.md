@@ -9,33 +9,20 @@
 - Чисел в тексте без `\numsrc`: 0.
 - Ключей `\cite`: 26; нет в `paper/refs.bib`: 0; по `02_related_work.md` — только для диссертации: 0.
 - Копии `refs.bib` и `figures/`: совпадают с paper_kit/.
-- Открытых пометок [TODO]: 10.
+- Открытых пометок [TODO]: 0.
 
 Как сравнивается значение: LaTeX приводится к тексту (`$` убираются, `\,` и `~` — пробел, `\%` — %, `--` — «–», минусы одинаковы). «Текст точно» — строки совпали; «числа точно» — совпала последовательность чисел (те же числа, в том же порядке, с теми же знаками), а слова различаются: индекс на русском, статья на английском. Числа вне `\numsrc` ищутся в печатном тексте; не считаются номера разделов, рисунков и таблиц, годы, даты, идентификаторы arXiv и имена с цифрами (E15, T1, C3, Qwen3-32B, Opus 4.5).
-
-## Открытые пометки [TODO]
-
-- `paper/sections/00_front.tex:8`: [TODO: 1st author: given name surname]
-- `paper/sections/00_front.tex:9`: [TODO: dept. name of organization]
-- `paper/sections/00_front.tex:12`: [TODO: email address]
-- `paper/sections/00_front.tex:13`: [TODO: ORCID]
-- `paper/sections/00_front.tex:15`: [TODO: 2nd author: given name surname]
-- `paper/sections/00_front.tex:16`: [TODO: dept. name of organization]
-- `paper/sections/00_front.tex:19`: [TODO: email address]
-- `paper/sections/00_front.tex:20`: [TODO: ORCID]
-- `paper/sections/03_methods.tex:51`: [TODO: repository URL, anonymized if the review is double-blind]
-- `paper/sections/05_conclusion.tex:13`: [TODO: align with the conference AI policy]
 
 ## Все `\numsrc`
 
 | файл:строка | ключ | в статье | в индексе | совпадение |
 |---|---|---|---|---|
-| `paper/sections/00_front.tex:24` | `e15.ne.MS.point` | 0.678 | 0.678 | текст точно |
-| `paper/sections/00_front.tex:24` | `e15.ne.MS.p10.point` | 0.603 | 0.603 | текст точно |
-| `paper/sections/00_front.tex:24` | `e15.lift.ne` | 1.89 | 1.89 | текст точно |
-| `paper/sections/00_front.tex:24` | `e15.diff.MS_MLEN.ne.point` | 0.003 | 0.003 | текст точно |
-| `paper/sections/00_front.tex:24` | `e15k.dev.s2.ff.point` | 0.510 | 0.510 | текст точно |
-| `paper/sections/00_front.tex:24` | `e16.all.point` | 0.551 | 0.551 | текст точно |
+| `paper/sections/00_front.tex:22` | `e15.ne.MS.point` | 0.678 | 0.678 | текст точно |
+| `paper/sections/00_front.tex:22` | `e15.ne.MS.p10.point` | 0.603 | 0.603 | текст точно |
+| `paper/sections/00_front.tex:22` | `e15.lift.ne` | 1.89 | 1.89 | текст точно |
+| `paper/sections/00_front.tex:22` | `e15.diff.MS_MLEN.ne.point` | 0.003 | 0.003 | текст точно |
+| `paper/sections/00_front.tex:22` | `e15k.dev.s2.ff.point` | 0.510 | 0.510 | текст точно |
+| `paper/sections/00_front.tex:22` | `e16.all.point` | 0.551 | 0.551 | текст точно |
 | `paper/sections/01_introduction.tex:24` | `e15.lift.ne` | $1.89$ | 1.89 | текст точно |
 | `paper/sections/01_introduction.tex:24` | `e15.ne.MS.p10` | $0.603\,[0.542;\,0.658]$ | 0.603 [0.542; 0.658] | текст точно |
 | `paper/sections/01_introduction.tex:24` | `e15.diff.MS_MLEN.ne` | $+0.003\,[-0.003;\,+0.009]$ | +0.003 [−0.003; +0.009] | текст точно |

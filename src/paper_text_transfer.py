@@ -384,12 +384,19 @@ def diff(a: list[str], b: list[str]) -> list[tuple[list[str], list[str]]]:
 # ---------------------------------------------------------------- against an earlier revision of the LaTeX
 # (item of the task, label, sentences before, sentences now): the changes made on purpose, text as reduced (see the
 # module docstring; headings as "§ <title>", captions as "[TABLE I] <sentence>"). Items: the IEEE DG 2027 task of
-# 2026-12-10 - 1 layout, 2 title, 3 abstract and the M+S sentence, 4 abbreviations, 5 structure.
+# 2026-12-10 - 1 layout, 2 title, 3 abstract and the M+S sentence, 4 abbreviations, 5 structure; 7 final fields
+# (authors, repository URL, no TODO left), the same day.
 CHANGES: list[tuple[str, str, list[str], list[str]]] = [
-    ("1", "авторы: блок шаблона на двух авторов (открытые поля — TODO)", ["[TODO: authors]"],
-     ["[TODO: 1st author: given name surname] [TODO: dept. name of organization] Astana IT University Astana, "
-      "Kazakhstan [TODO: email address] ORCID: [TODO: ORCID] [TODO: 2nd author: given name surname] [TODO: dept. name "
-      "of organization] Astana IT University Astana, Kazakhstan [TODO: email address] ORCID: [TODO: ORCID]"]),
+    ("1, 7", "авторы: блок шаблона на двух авторов, заполнен (без ORCID)", ["[TODO: authors]"],
+     ["Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan "
+      "263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University "
+      "Astana, Kazakhstan a.yerbolova@astanait.edu.kz"]),
+    ("7", "доступность данных и кода: URL репозитория вместо TODO",
+     ["The project repository contains the analysis code, protocols committed before the corresponding analyses, "
+      "reports, and feature tables.", "[TODO: repository URL, anonymized if the review is double-blind]"],
+     ["The project repository contains the analysis code, protocols committed before the corresponding analyses, "
+      "reports, and feature tables: https://github.com/Kiruha667/agent-completion-veracity."]),
+    ("7", "благодарность: удалена пометка о политике ИИ", ["[TODO: align with the conference AI policy]"], []),
     ("1", "ключевые слова через точку с запятой (Keywords вместо Index Terms)",
      ["Coding agents, trajectories, triage, self-assessment, transfer"],
      ["coding agents; trajectories; triage; self-assessment; transfer"]),
@@ -570,7 +577,8 @@ def against(rev: str) -> int:
            "независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». "
            "Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в "
            "`src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, "
-           "2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура. Сверка с "
+           "2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные "
+           "поля (авторы, URL репозитория, ни одного TODO). Сверка с "
            "документом автора — `paper/TEXT_TRANSFER.md` (текст до изменений по шаблону IEEE DG 2027).", "",
            f"**Итог: {'всё сходится' if errors == 0 else f'неучтённых расхождений: {errors}'}.**", "",
            f"- Предложений и заголовков: было {len(seq_old)}, стало {len(seq_now)}; общих {len(seq_old) - len(only_old)}"
