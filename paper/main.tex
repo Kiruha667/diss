@@ -5,7 +5,9 @@
 %   python -m src.paper_build      (repo root)  -> latexmk + paper/BUILD.md (pages, box warnings, unresolved references)
 %   python -m src.paper_check      (repo root)  -> paper/CHECK.md (\numsrc against the index, numbers without \numsrc,
 %                                                  \cite keys); rewrites stale index line numbers in \numsrc
-\documentclass[conference]{IEEEtran}
+% Layout: the IEEE DG 2027 template (paper/source/IEEE-DG-2027-paper-requirements.doc): A4, no page numbers (the
+% conference mode of IEEEtran prints no headers or footers), the conference header on the first page, "Keywords".
+\documentclass[conference,a4paper]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath}
 \usepackage{url}
@@ -20,6 +22,18 @@
 \newcommand{\numsrc}[2]{#2}
 % An open item of the draft, printed in brackets so that it is visible; listed in CHECK.md.
 \newcommand{\TODO}[1]{[TODO: #1]}
+
+% The conference header: first page only, top left, small type, two lines (the template's header).
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+  \def\@oddhead{\parbox[t]{\textwidth}{\raggedright\footnotesize
+    2027 IEEE 4th International Student Conference on Digital Generation\\
+    24-26 February, 2027, Astana, Kazakhstan}\hfil}%
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty}
+\makeatother
+\renewcommand{\IEEEkeywordsname}{Keywords}
 
 \begin{document}
 % IEEEtran.bst: "et al." after the first author for works with more than six authors (paper_kit/11_paper_outline.md)
