@@ -52,6 +52,10 @@
 \input{sections/04e_interpretation}
 \input{sections/05_conclusion}
 
+% Balanced columns on the last page (IEEE DG 2027): a column break before reference 16, by IEEEtran's own
+% \IEEEtriggeratref (flushend and balance are not in the local TeX Live). The number depends on the text before the
+% references: python -m src.paper_build reports the balance; adjust the number if it reports a difference.
+\IEEEtriggeratref{16}
 \bibliographystyle{IEEEtran}
 \bibliography{IEEEtran_control,refs}
 \end{document}
