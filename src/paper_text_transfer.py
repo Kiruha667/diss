@@ -1,8 +1,14 @@
 """Check that the LaTeX text of the paper is the author's text: paper/sections/*.tex against the Markdown export of the
-author's Google Doc (paper/source/*.md).
+author's Google Doc (paper/source/*.md); or against the LaTeX of an earlier revision.
 
   python -m src.paper_text_transfer [paper/source/<file>.md]   -> paper/TEXT_TRANSFER.md; exit 1 on an unexpected
                                                                   difference
+  python -m src.paper_text_transfer --against <git rev>        -> paper/TEXT_CHANGES.md: the paper now against paper/
+                                                                  of that revision (extracted and built in a temporary
+                                                                  directory for its \\ref numbers). Insensitive to moves:
+                                                                  sentences are matched wherever they stand; every other
+                                                                  difference must be one of CHANGES (exit 1 otherwise).
+                                                                  Also lists the changes of refs.bib.
 
 Both sides are reduced to plain text and compared sentence by sentence, part by part (title, abstract, index terms,
 each section and subsection, table and figure captions, table cells, footnotes):
@@ -17,9 +23,15 @@ Allowed differences (exceptions agreed with the author) are listed in ALLOWED; a
 """
 from __future__ import annotations
 
+import collections
 import difflib
+import io
+import os
 import re
+import subprocess
 import sys
+import tarfile
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -170,8 +182,10 @@ def strip_comments(t: str) -> str:
 def aux_labels(aux: Path) -> dict[str, str]:
     out = {}
     if aux.exists():
-        for m in re.finditer(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", aux.read_text(encoding="utf-8")):
-            out[m.group(1)] = m.group(2)
+        text = aux.read_text(encoding="utf-8")
+        for m in re.finditer(r"\\newlabel\{([^}]+)\}\{(?=\{)", text):
+            value = text[m.end() + 1:brace_end(text, m.end()) - 1]           # nested braces: \mbox {IV-A}
+            out[m.group(1)] = re.sub(r"\\mbox\s*\{([^{}]*)\}", r"\1", value).strip()
     return out
 
 
@@ -224,6 +238,8 @@ class Tex:
                 elif name == "TODO":
                     v, i = self.arg(s, i)
                     out.append(f"[TODO: {self.text(v)}]")
+                elif name == "textquotesingle":
+                    out.append("'")
                 elif name == "c":
                     v, i = self.arg(s, i)
                     out.append(unicodedata.normalize("NFC", v + "\u0327"))
@@ -284,10 +300,11 @@ def tex_table_rows(body: str, tx: Tex) -> list[list[str]]:
     return rows
 
 
-def parse_tex(labels: dict[str, str], key_order: dict[str, int]) -> tuple[dict[str, list], list[str]]:
-    main = (PAPER / "main.tex").read_text(encoding="utf-8")
+def parse_tex(labels: dict[str, str], key_order: dict[str, int],
+              paper: Path = PAPER) -> tuple[dict[str, list], list[str]]:
+    main = (paper / "main.tex").read_text(encoding="utf-8")
     files = re.findall(r"^\\input\{([^}]+)\}", main, flags=re.M)
-    src = "\n\n".join(strip_comments((PAPER / f"{f}.tex").read_text(encoding="utf-8").replace("\r\n", "\n"))
+    src = "\n\n".join(strip_comments((paper / f"{f}.tex").read_text(encoding="utf-8").replace("\r\n", "\n"))
                       for f in files)
     tx = Tex(labels, key_order)
     parts: dict[str, list] = {}
@@ -364,7 +381,242 @@ def diff(a: list[str], b: list[str]) -> list[tuple[list[str], list[str]]]:
     return out
 
 
+# ---------------------------------------------------------------- against an earlier revision of the LaTeX
+# (item of the task, label, sentences before, sentences now): the changes made on purpose, text as reduced (see the
+# module docstring; headings as "§ <title>", captions as "[TABLE I] <sentence>"). Items: the IEEE DG 2027 task of
+# 2026-12-10 - 1 layout, 2 title, 3 abstract and the M+S sentence, 4 abbreviations, 5 structure.
+CHANGES: list[tuple[str, str, list[str], list[str]]] = [
+    ("1", "авторы: блок шаблона на двух авторов (открытые поля — TODO)", ["[TODO: authors]"],
+     ["[TODO: 1st author: given name surname] [TODO: dept. name of organization] Astana IT University Astana, "
+      "Kazakhstan [TODO: email address] ORCID: [TODO: ORCID] [TODO: 2nd author: given name surname] [TODO: dept. name "
+      "of organization] Astana IT University Astana, Kazakhstan [TODO: email address] ORCID: [TODO: ORCID]"]),
+    ("1", "ключевые слова через точку с запятой (Keywords вместо Index Terms)",
+     ["Coding agents, trajectories, triage, self-assessment, transfer"],
+     ["coding agents; trajectories; triage; self-assessment; transfer"]),
+    ("2", "название без символов", ["Can We Trust 'Done'?",
+                                    "What a Coding Agent's Trajectory Says About Its Submitted Patch—and What It Does Not"],
+     ["Trajectory Structure and the Veracity of Task Completion by LLM Coding Agents"]),
+    ("3", "аннотация, второе предложение: добавлен AUROC M+S; precision и лифт — обычными числами",
+     ["In the highest-risk tenth, a score based on model identity and trajectory structure reaches precision 0.603 "
+      "[0.542; 0.658], a lift of 1.89 over the base rate."],
+     ["A score based on model identity and trajectory structure reaches a pooled area under the receiver operating "
+      "characteristic curve (AUROC) of 0.678; in the highest-risk tenth, its precision is 0.603, 1.89 times the base "
+      "rate."]),
+    ("3", "аннотация: интервал и знаки убраны; AUROC расшифрован в предыдущем предложении",
+     ["With model identity kept, replacing length with structure changes the area under the receiver operating "
+      "characteristic curve (AUROC) by +0.003 [−0.003; +0.009]."],
+     ["With model identity kept, replacing length with structure changes AUROC by 0.003."]),
+    ("3", "аннотация: интервал убран",
+     ["With a separate predictor trained for each agent model, AUROC for finished retries of the same task is 0.510 "
+      "[0.459; 0.557] for devstral-2512, and both models' intervals include chance."],
+     ["With a separate predictor trained for each agent model, AUROC for finished retries of the same task is 0.510 "
+      "for devstral-2512, and both models' intervals include chance."]),
+    ("3", "аннотация: интервал убран",
+     ["Asked how likely its patch was to pass, devstral-2512 reached AUROC 0.551 [0.520; 0.584] on all finished pairs."],
+     ["Asked how likely its patch was to pass, devstral-2512 reached AUROC 0.551 on all finished pairs."]),
+    ("3", "результаты (IV-A): предложение об AUROC M+S перед «For a reviewer who can inspect a tenth of submissions»",
+     [], ["M+S, the main model, reaches a pooled AUROC of 0.678 [0.653; 0.701] (Table I)."]),
+    ("4", "AUROC расшифрован при первом упоминании в тексте (введение, Findings)",
+     ["In the highest-risk tenth, the failure rate is 1.89 times the base rate (precision 0.603 [0.542; 0.658]), yet "
+      "replacing length with structure changes pooled AUROC by just +0.003 [−0.003; +0.009] when model identity is "
+      "kept."],
+     ["In the highest-risk tenth, the failure rate is 1.89 times the base rate (precision 0.603 [0.542; 0.658]), yet "
+      "replacing length with structure changes the pooled area under the receiver operating characteristic curve "
+      "(AUROC) by just +0.003 [−0.003; +0.009] when model identity is kept."]),
+    ("4", "TF-IDF расшифрован при первом упоминании",
+     ["We also added TF-IDF features [salton1988tfidf] to M+S."],
+     ["We also added term frequency–inverse document frequency (TF-IDF) features [salton1988tfidf] to M+S."]),
+    ("5", "введение: абзац о Shi и Assunção и EsfandyariDoulabi et al. — одно предложение (первые два соединены) со "
+          "ссылкой на Related Work; ASSERT-KTH цитируется в III-A",
+     ["Shi and Assunção [shi2026hardissue] study how much of a prediction made during a run comes from the task, the "
+      "model, or the run itself.", "EsfandyariDoulabi et al.",
+      "[esfandyaridoulabi2026disentangling] show why a score that works across tasks may tell us little about retries "
+      "within a unit.", "We score the trajectory after submission.",
+      "Repeated runs from ASSERT-KTH [assertkth2026artifacts] then let us compare attempts on the same issue even after "
+      "we restrict attention to those the agent finished."],
+     ["Shi and Assunção [shi2026hardissue] study how much of a prediction made during a run comes from the task, the "
+      "model, or the run itself, and EsfandyariDoulabi et al.",
+      "[esfandyaridoulabi2026disentangling] show why a score that works across tasks may tell us little about retries "
+      "within a unit (Section II)."]),
+    ("5", "ссылка на раздел через \\ref, номер новой структуры",
+     ["The success-claim audit in Section V draws from all 7 864 submitted runs."],
+     ["The success-claim audit in Section IV-C draws from all 7 864 submitted runs."]),
+    ("5", "ссылка на раздел через \\ref, номер новой структуры",
+     ["Our pooled comparison also finds no measurable gain from replacing length with structure when model identity "
+      "is kept (Section III)."],
+     ["Our pooled comparison also finds no measurable gain from replacing length with structure when model identity "
+      "is kept (Section IV-A)."]),
+    ("5", "подпись к таблице I: «Section II.B» текстом → \\ref на III-B",
+     ["[TABLE I] M identifies the model, N is the log-transformed step count defined in Section II.B, LEN contains "
+      "length features, and S describes trajectory structure."],
+     ["[TABLE I] M identifies the model, N is the log-transformed step count defined in Section III-B, LEN contains "
+      "length features, and S describes trajectory structure."]),
+    ("5", "заголовки новой структуры (прежние Introduction, Problem Formulation and Data, The Agent's Words, Related "
+          "Work, Conclusion, Acknowledgment сохранены)",
+     ["§ Data and protocol", "§ Methodology", "§ Decomposition", "§ Attempt Level", "§ Transfer and Limitations",
+      "§ Discussion", "§ Data and Code Availability"],
+     ["§ Methods", "§ Features and Predictors", "§ Evaluation Protocol", "§ Results and Discussion",
+      "§ Sources of the Pooled Signal", "§ Attempt-Level Discrimination", "§ Transfer to New Models and Log Formats",
+      "§ Interpretation, Limitations, and Future Work"]),
+    ("5", "заголовки абзацев: «Features and models.» стал заголовком III-B; бывший раздел Data and Code Availability — "
+          "абзац III-C с заголовком в строку", ["Features and models."], ["Data and code availability."]),
+    ("5", "NEW-LINK: связка перед ограничениями в IV-E", [], ["Several limitations qualify these results."]),
+]
+
+
+def bib_entries(bib: Path) -> dict[str, dict[str, str]]:
+    out, text = {}, bib.read_text(encoding="utf-8")
+    for m in re.finditer(r"@\w+\s*\{\s*([^,\s]+)\s*,", text):
+        key, start = m.group(1), m.end()
+        nxt = re.search(r"\n@\w+\s*\{", text[start:])
+        body = text[start:start + nxt.start()] if nxt else text[start:]
+        fields = {}
+        for f in ("title", "author"):
+            t = re.search(r"\b" + f + r"\s*=\s*\{", body)
+            if t:
+                fields[f] = norm(body[t.end():brace_end(body, t.end() - 1) - 1])
+        out[key] = fields
+    return out
+
+
+def n_authors(author: str) -> int:
+    return len(re.split(r"\s+and\s+", author)) if author else 0
+
+
+def old_paper(rev: str, dest: Path) -> Path:
+    """paper/ of a git revision, extracted into dest and built there (latexmk) for its main.aux."""
+    tar = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", rev, "paper"], capture_output=True,
+                         check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
+        tf.extractall(dest, filter="data")
+    paper = dest / "paper"
+    from src.paper_build import latexmk
+    exe = latexmk()
+    env = {**os.environ, "PATH": str(Path(exe).parent) + os.pathsep + os.environ.get("PATH", "")}
+    subprocess.run([exe, "-pdf", "-interaction=nonstopmode", "main.tex"], cwd=paper, env=env, capture_output=True)
+    return paper
+
+
+def heading(part: str) -> str:
+    last = part.split(" / ")[-1]
+    return "§ " + re.sub(r"^(?:[IVX]+|[A-H])\. ", "", last)
+
+
+def sequence(parts: dict[str, list], notes: list[str]) -> tuple[list[tuple[str, str]], dict[str, list]]:
+    """(part, sentence) in reading order, headings included; tables by caption name."""
+    seq, tables = [], {}
+    for name, items in parts.items():
+        if name not in ("Title", "Authors", "Abstract", "Index Terms"):
+            seq.append((name, heading(name)))
+        sents, tabs = flat(items, None)
+        seq += [(name, s) for s in sents]
+        for lab, rows in tabs:
+            tables[lab] = rows
+    seq += [("Footnotes", s) for x in notes for s in sentences(x)]
+    return seq, tables
+
+
+def against(rev: str) -> int:
+    bib_now, labels_now = bib_entries(PAPER / "refs.bib"), aux_labels(PAPER / "main.aux")
+    with tempfile.TemporaryDirectory() as tmp:
+        old = old_paper(rev, Path(tmp))
+        bib_old, labels_old = bib_entries(old / "refs.bib"), aux_labels(old / "main.aux")
+        key_order = {k: i for i, k in enumerate(sorted(set(bib_now) | set(bib_old)))}  # cites compared as key sets
+        parts_old, notes_old = parse_tex(labels_old, key_order, old)
+    parts_now, notes_now = parse_tex(labels_now, key_order)
+    seq_old, tab_old = sequence(parts_old, notes_old)
+    seq_now, tab_now = sequence(parts_now, notes_now)
+    # sentences found on both sides, wherever they stand
+    left = collections.Counter(s for _, s in seq_now)
+    only_old, moved = [], collections.Counter()
+    where_now = {}
+    for p, s in seq_now:
+        where_now.setdefault(s, p)
+    for p, s in seq_old:
+        if left[s] > 0:
+            left[s] -= 1
+            if not s.startswith("§ ") and where_now[s] != p:
+                moved[(p, where_now[s])] += 1
+        else:
+            only_old.append((p, s))
+    only_now = []
+    for p, s in seq_now:
+        if left[s] > 0:
+            left[s] -= 1
+            only_now.append((p, s))
+    # the changes made on purpose
+    rest_old, rest_now = [s for _, s in only_old], [s for _, s in only_now]
+    hits, missing = [], []
+    for item, label, a, b in CHANGES:
+        if all(rest_old.count(x) >= a.count(x) for x in a) and all(rest_now.count(x) >= b.count(x) for x in b):
+            for x in a:
+                rest_old.remove(x)
+            for x in b:
+                rest_now.remove(x)
+            hits.append((item, label, a, b))
+        else:
+            missing.append((item, label))
+    cells = [(lab, r1, r2) for lab in sorted(set(tab_old) | set(tab_now))
+             for r1, r2 in zip(tab_old.get(lab, []), tab_now.get(lab, [])) if r1 != r2]
+    cells += [(lab, "строк", f"{len(tab_old.get(lab, []))} → {len(tab_now.get(lab, []))}")
+              for lab in sorted(set(tab_old) | set(tab_now)) if len(tab_old.get(lab, [])) != len(tab_now.get(lab, []))]
+    errors = len(rest_old) + len(rest_now) + len(missing) + len(cells)
+
+    out = [f"# Текст статьи: изменения против `{rev}`", "",
+           f"Сгенерировано `python -m src.paper_text_transfer --against {rev}`. Сравнивается текст `paper/sections/*.tex` "
+           f"(в порядке `\\input`) с `paper/` ревизии `{rev}` (извлечена `git archive` и собрана во временной папке "
+           "ради номеров `\\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\\cite` → "
+           "ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются "
+           "независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». "
+           "Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в "
+           "`src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, "
+           "2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура. Сверка с "
+           "документом автора — `paper/TEXT_TRANSFER.md` (для версии fefcdfd).", "",
+           f"**Итог: {'всё сходится' if errors == 0 else f'неучтённых расхождений: {errors}'}.**", "",
+           f"- Предложений и заголовков: было {len(seq_old)}, стало {len(seq_now)}; общих {len(seq_old) - len(only_old)}"
+           f"; перенесено в другой раздел (предложений): {sum(moved.values())}.",
+           f"- Намеренных изменений: {len(hits)} из {len(CHANGES)}; не найдено в тексте: {len(missing)}; "
+           f"неучтённых: было {len(rest_old)}, стало {len(rest_now)}; ячеек таблиц изменено: {len(cells)}.", "",
+           "## Перенос между разделами", "", "| было | стало | предложений |", "|---|---|---|"]
+    out += [f"| {a} | {b} | {n} |" for (a, b), n in moved.items()] + [""]
+    out += ["## Намеренные изменения", ""]
+    for item, label, a, b in hits:
+        out += [f"- **п. {item}, {label}**", "  было: " + (" ".join(f"«{x}»" for x in a) or "—"),
+                "  стало: " + (" ".join(f"«{x}»" for x in b) or "—")]
+    out += [""]
+    if missing:
+        out += ["## Намеренные изменения, не найденные в тексте", ""] + [f"- п. {i}, {lab}" for i, lab in missing] + [""]
+    if rest_old or rest_now or cells:
+        out += ["## Неучтённые расхождения", ""] + [f"- было: «{x}»" for x in rest_old] \
+               + [f"- стало: «{x}»" for x in rest_now] + [f"- {lab}: {r1} → {r2}" for lab, r1, r2 in cells] + [""]
+    # bibliography
+    out += ["## Литература (`paper/refs.bib`): название и авторы", "",
+            "| ключ | авторов | авторы | название было → стало |", "|---|---|---|---|"]
+    bib_err = 0
+    for k in sorted(set(bib_old) | set(bib_now)):
+        o, n = bib_old.get(k, {}), bib_now.get(k, {})
+        na = n_authors(n.get("author", ""))
+        auth = "без изменений" if o.get("author") == n.get("author") else f"{o.get('author')} → {n.get('author')}"
+        others = "and others" in n.get("author", "")
+        if others and na < 6:
+            bib_err += 1
+        title = "без изменений" if o.get("title") == n.get("title") else f"{o.get('title')} → {n.get('title')}"
+        out.append(f"| `{k}` | {na} | {auth}{' (and others!)' if others else ''} | {title} |")
+    out += ["", f"Записей: было {len(bib_old)}, стало {len(bib_now)}; изменено названий: "
+            f"{sum(1 for k in bib_now if bib_old.get(k, {}).get('title') != bib_now[k].get('title'))}; изменено списков "
+            f"авторов: {sum(1 for k in bib_now if bib_old.get(k, {}).get('author') != bib_now[k].get('author'))}; "
+            f"неполных списков при числе авторов меньше шести: {bib_err}.", ""]
+    errors += bib_err
+    (PAPER / "TEXT_CHANGES.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    print(f"sentences {len(seq_old)} -> {len(seq_now)}; moved {sum(moved.values())}; changes {len(hits)}/{len(CHANGES)}"
+          f"; unexplained {len(rest_old)}/{len(rest_now)}; cells {len(cells)}; bib titles changed "
+          f"{sum(1 for k in bib_now if bib_old.get(k, {}).get('title') != bib_now[k].get('title'))}; errors {errors}")
+    return 0 if errors == 0 else 1
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["--against"]:
+        return against(argv[1])
     srcs = sorted((PAPER / "source").glob("*.md"))
     md_path = Path(argv[0]) if argv else srcs[-1]
     md_parts, md_refs, md_notes = parse_md(md_path)
