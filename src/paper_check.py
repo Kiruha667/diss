@@ -210,6 +210,7 @@ def printed_text(text: str) -> str:
 
 
 def mask_line(s: str) -> str:
+    s = re.sub(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+", " ", s)  # email addresses of the authors: 263063@astanait.edu.kz
     s = re.sub(r"\b\d{4}\.\d{4,5}(v\d+)?\b", " ", s)  # arXiv ids
     s = re.sub(r"\b\d{1,2}\.\d{1,2}\.\d{4}\b|\b\d{4}-\d{2}-\d{2}\b|\b(?:19|20)\d{2}\b", " ", s)  # dates and years
     for w in MASK_WORDS:

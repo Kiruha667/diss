@@ -1,4 +1,5 @@
 """Tests of the paper check (src/paper_check.py): \\numsrc against the numbers index, numbers without \\numsrc, \\cite."""
+import re
 from pathlib import Path
 
 import pytest
@@ -48,6 +49,12 @@ def test_compare_values():
     assert pc.compare("0.318", "0.319") is None
     assert pc.compare("+0.077", "−0.077") is None          # the sign is part of the number
     assert pc.compare("4247", "4 247") == "numbers"         # thousands separator only
+
+
+def test_mask_line_emails_and_identifiers():
+    assert not re.search(r"\d", pc.mask_line("263063@astanait.edu.kz; a.yerbolova@astanait.edu.kz"))
+    assert not re.search(r"\d", pc.mask_line("Qwen3-32B and C3"))
+    assert "42" in pc.mask_line("we drew 42 resamples")             # a plain number stays visible
 
 
 def test_check_reports_and_fixes(tmp_path):
