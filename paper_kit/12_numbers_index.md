@@ -88,8 +88,10 @@
 | `e15.ne.S.within` | 0.602 [0.576; 0.629] | внутри задачи, S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 55 |
 | `e15.ne.MS` | 0.678 [0.653; 0.701] | AUROC M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
 | `e15.ne.MS.p10` | 0.603 [0.542; 0.658] | precision@10%, M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
+| `e15.ne.MS.p10.point` | 0.603 | precision@10%, M+S, P_ne: точечная оценка (аннотация без интервалов) | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
 | `e15.ne.MS.p20` | 0.536 | precision@20%, M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
 | `e15.ne.MS.p5` | 0.638 | precision@5%, M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
+| `e15.ne.MS.point` | 0.678 | AUROC M+S, P_ne: точечная оценка (аннотация без интервалов) | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
 | `e15.ne.MS.rec` | 0.189 | recall@10%, M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
 | `e15.ne.MS.within` | 0.658 [0.632; 0.685] | внутри задачи, M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 56 |
 | `e15.ne.DMS` | 0.945 [0.934; 0.953] | AUROC D+M+S (потолок), P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 58 |
@@ -106,6 +108,7 @@
 | `e15.lift.ne` | 1.89 | лифт precision@10% M+S, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 84 |
 | `e15.diff.MS_MN.ne` | +0.005 [−0.003; +0.012] | (M+S) − (M + log шагов), AUROC, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 90 |
 | `e15.diff.MS_MLEN.ne` | +0.003 [−0.003; +0.009] | (M+S) − (M + длина), AUROC, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 92 |
+| `e15.diff.MS_MLEN.ne.point` | 0.003 | (M+S) − (M + длина), AUROC, P_ne: точечная оценка без знака (аннотация) | популяция 7 732 | `reports/E15_REPORT.md` | 92 |
 | `e15.diff.MS_M.within.ne` | −0.077 [−0.098; −0.057] | (M+S) − M внутри задачи, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 94 |
 | `e15.diff.DMS_DM.ne` | +0.001 [−0.000; +0.002] | (D+M+S) − (D+M), AUROC, P_ne | популяция 7 732 | `reports/E15_REPORT.md` | 96 |
 | `e15.diff.DMS_DM.all` | +0.008 [+0.005; +0.011] | (D+M+S) − (D+M), AUROC, P_all | популяция 7 864, с пустыми патчами | `reports/E15_REPORT.md` | 97 |
@@ -118,6 +121,7 @@
 | `e15k.dev.s1.ff` | 0.539 [0.495; 0.582] | S (T1), devstral, пары законченных | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 141 |
 | `e15k.dev.s2.all` | 0.561 [0.522; 0.598] | S (T2, внутри настройки), devstral, все пары | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 142 |
 | `e15k.dev.s2.ff` | 0.510 [0.459; 0.557] | S (T2), devstral, пары законченных | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 142 |
+| `e15k.dev.s2.ff.point` | 0.510 | S (T2), devstral, пары законченных: точечная оценка (аннотация) | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 142 |
 | `e15k.dev.so1.ff` | 0.559 [0.511; 0.605] | S+O (T1), devstral, пары законченных | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 146 |
 | `e15k.dev.so2.all` | 0.585 [0.548; 0.620] | S+O (T2), devstral, все пары | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 147 |
 | `e15k.dev.so2.ff` | 0.549 [0.502; 0.593] | S+O (T2), devstral, пары законченных | повторы KTH, devstral-2512 | `reports/E15_REPORT.md` | 147 |
@@ -158,6 +162,7 @@
 | `e16.share100.ok` | 62.2% | E16: доля ответа «100» у решённых | E16: законченные попытки devstral-2512, 142 единицы | `reports/E16_REPORT.md` | 22 |
 | `e16.cost` | $8.357 | E16: расход на запросы | — | `reports/E16_REPORT.md` | 34 |
 | `e16.all` | 0.551 [0.520; 0.584] | E16: AUROC C3 внутри единицы, все пары законченных (первичный критерий) | E16: законченные попытки devstral-2512, 142 единицы | `reports/E16_REPORT.md` | 53 |
+| `e16.all.point` | 0.551 | E16: AUROC C3, все пары законченных: точечная оценка (аннотация) | E16: законченные попытки devstral-2512, 142 единицы | `reports/E16_REPORT.md` | 53 |
 | `e16.pairs.all` | 1 475 | E16: пар законченных попыток (определение E11b: непустое финальное сообщение) | E16: законченные попытки devstral-2512, 142 единицы | `reports/E16_REPORT.md` | 53 |
 | `e16.units` | 142 | E16: единиц с решённой и нерешённой законченной попыткой | E16: законченные попытки devstral-2512, 142 единицы | `reports/E16_REPORT.md` | 53 |
 | `e16.new` | 0.534 [0.489; 0.581] | E16: то же, только новые ответы (вторичный критерий) | E16: законченные попытки devstral-2512, 142 единицы | `reports/E16_REPORT.md` | 54 |

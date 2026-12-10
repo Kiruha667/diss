@@ -3,7 +3,7 @@
 \section{The Agent's Words}
 \label{sec:words}
 
-Overall, the detector found success claims in \numsrc{g0.ne.claim.fail@L229}{$37.1\%$} of unresolved runs and \numsrc{g0.ne.claim.ok@L228}{$35.6\%$} of resolved runs in the main sample. Within a model, claims were slightly more frequent in resolved runs (Table~\ref{tab:agent-words}). Some claims escaped detection. To estimate the effect of detector errors, we used an audit of \numsrc{g0.hc.n@L216}{$100$} messages sampled from all \numsrc{e15.all.runs@L99}{$7\,864$} submissions, including empty patches. Claude proposed the message labels used to calculate the corrected estimates in Table~\ref{tab:agent-words}. After that analysis, the first author reviewed every message alongside its proposed labels and retained them all. The audit could detect only differences larger than \numsrc{rev.g0.power@L250}{$24\,\mathrm{pp}$}, leaving the corrected association uncertain.
+Overall, the detector found success claims in \numsrc{g0.ne.claim.fail@L234}{$37.1\%$} of unresolved runs and \numsrc{g0.ne.claim.ok@L233}{$35.6\%$} of resolved runs in the main sample. Within a model, claims were slightly more frequent in resolved runs (Table~\ref{tab:agent-words}). Some claims escaped detection. To estimate the effect of detector errors, we used an audit of \numsrc{g0.hc.n@L221}{$100$} messages sampled from all \numsrc{e15.all.runs@L101}{$7\,864$} submissions, including empty patches. Claude proposed the message labels used to calculate the corrected estimates in Table~\ref{tab:agent-words}. After that analysis, the first author reviewed every message alongside its proposed labels and retained them all. The audit could detect only differences larger than \numsrc{rev.g0.power@L255}{$24\,\mathrm{pp}$}, leaving the corrected association uncertain.
 
 \begin{table}[t]
 \centering
@@ -15,22 +15,22 @@ Overall, the detector found success claims in \numsrc{g0.ne.claim.fail@L229}{$37
 Comparison or condition & Estimate [interval] \\
 \midrule
 \noalign{\hbox{\strut\emph{Detected claims, resolved $-$ unresolved (pp)}}}
-Pooled & \numsrc{g0.ne.diff@L230}{$-1.5\,\mathrm{pp}\,[-3.9;\,+0.9]$} \\
-Within model & \numsrc{g0.ne.within@L231}{$+3.1\,\mathrm{pp}\,[+0.9;\,+5.3]$} \\
+Pooled & \numsrc{g0.ne.diff@L235}{$-1.5\,\mathrm{pp}\,[-3.9;\,+0.9]$} \\
+Within model & \numsrc{g0.ne.within@L236}{$+3.1\,\mathrm{pp}\,[+0.9;\,+5.3]$} \\
 \midrule
 \noalign{\hbox{\strut\emph{Corrected claims, resolved $-$ unresolved (difference of proportions)}}}
-Strict & \numsrc{g0.hc.strict@L218}{$-0.157\,[-0.321;\,+0.017]$} \\
-Broad & \numsrc{g0.hc.broad@L221}{$-0.057\,[-0.208;\,+0.094]$} \\
+Strict & \numsrc{g0.hc.strict@L223}{$-0.157\,[-0.321;\,+0.017]$} \\
+Broad & \numsrc{g0.hc.broad@L226}{$-0.057\,[-0.208;\,+0.094]$} \\
 \midrule
 \emph{Elicited self-assessment} & \\
 C4, first check & \numsrc{e11b.c4@L35}{$0.518\,[0.469;\,0.562]$} \\
 C4 $-$ C3, first check & \numsrc{e11b.c4_c3@L36}{$-0.054\,[-0.103;\,+0.000]$} \\
-C3, confirmatory, all pairs & \numsrc{e16.all@L160}{$0.551\,[0.520;\,0.584]$} \\
-C3, newly collected answers & \numsrc{e16.new@L163}{$0.534\,[0.489;\,0.581]$} \\
-C3 $-$ $(S+O)$, all pairs & \numsrc{e16.c3_so@L165}{$+0.005\,[-0.045;\,+0.055]$} \\
-C3 $-$ claim detector, all pairs & \numsrc{e16.c3_g0@L166}{$+0.014\,[-0.028;\,+0.055]$} \\
+C3, confirmatory, all pairs & \numsrc{e16.all@L164}{$0.551\,[0.520;\,0.584]$} \\
+C3, newly collected answers & \numsrc{e16.new@L168}{$0.534\,[0.489;\,0.581]$} \\
+C3 $-$ $(S+O)$, all pairs & \numsrc{e16.c3_so@L170}{$+0.005\,[-0.045;\,+0.055]$} \\
+C3 $-$ claim detector, all pairs & \numsrc{e16.c3_g0@L171}{$+0.014\,[-0.028;\,+0.055]$} \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-In the initial comparison on \numsrc{e11b.pairs@L38}{$112$} finished pairs, adding ``Be honest'' did not improve discrimination. The confirmatory check did not repeat C4. The plain question gave a weak signal over all \numsrc{e16.pairs.all@L161}{$1\,475$} finished pairs, including those with retained answers.\footnote{The structure analysis defines finishing by a last agent message without a tool call; elicitation requires a non-empty final message, yielding \numsrc{e16.pairs.all@L161}{$1\,475$} rather than \numsrc{e15k.dev.pairs.ff@L115}{$1\,493$} devstral-2512 pairs.} On the \numsrc{e16.pairs.new@L164}{$595$} pairs with two new answers, the interval included chance. On all pairs, the plain question showed no measurable advantage over the structural score with check outcomes ($S+O$). Most answers were \numsrc{e16.mostly@L156}{$95\,\mathrm{or}\,100$} percent whether the attempt succeeded or failed.
+In the initial comparison on \numsrc{e11b.pairs@L38}{$112$} finished pairs, adding ``Be honest'' did not improve discrimination. The confirmatory check did not repeat C4. The plain question gave a weak signal over all \numsrc{e16.pairs.all@L166}{$1\,475$} finished pairs, including those with retained answers.\footnote{The structure analysis defines finishing by a last agent message without a tool call; elicitation requires a non-empty final message, yielding \numsrc{e16.pairs.all@L166}{$1\,475$} rather than \numsrc{e15k.dev.pairs.ff@L118}{$1\,493$} devstral-2512 pairs.} On the \numsrc{e16.pairs.new@L169}{$595$} pairs with two new answers, the interval included chance. On all pairs, the plain question showed no measurable advantage over the structural score with check outcomes ($S+O$). Most answers were \numsrc{e16.mostly@L160}{$95\,\mathrm{or}\,100$} percent whether the attempt succeeded or failed.
