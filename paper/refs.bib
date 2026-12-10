@@ -9,12 +9,16 @@
 %    against Semantic Scholar; Crossref markup removed, the first word after a colon or question mark capitalised.
 %    Details and the abstracts: reports/REFS_SCOPUS.md. JMLR registers no DOI: the scikit-learn paper is taken from
 %    its JMLR page (authors, volume, number, pages, year; read 2026-12-03) and cited by its URL.
+% Titles in sentence case by the IEEE DG 2027 template (2026-12-10): capitalised are only the first word, the first
+% word after a colon or question mark, proper nouns and acronyms (SWE-bench, LLM, GitHub, ROC and so on). IEEEtran.bst
+% lowercases the rest of a title, so those words are protected by braces; no braces around the whole title.
+% Author lists are complete; IEEEtran_control.bib prints "et al." only for more than six authors.
 % BibTeX has no comments: outside an entry, any at-sign starts an entry, so comments here never contain one.
 % In the misc entries, note is short and printed; annote keeps the details of access and provenance and is not printed
 % by IEEEtran.bst.
 
 @misc{shi2026hardissue,
-  title         = {{Hard Issue, Weak Model, or Bad Run? Rethinking Failure Prediction for Coding Agents}},
+  title         = {Hard issue, weak model, or bad run? {Rethinking} failure prediction for coding agents},
   author        = {Xingyue Shi and Wesley K. G. Assun{\c{c}}{\~a}o},
   year          = {2026},
   eprint        = {2611.08285},
@@ -24,7 +28,7 @@
 }
 
 @misc{esfandyaridoulabi2026disentangling,
-  title         = {{Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction}},
+  title         = {Disentangling task difficulty from run-level failure in agent failure prediction},
   author        = {Mohsen EsfandyariDoulabi and Lawrence Arkoh and Biruk Tadesse and Vaishvi Patel and Mehul Sharma and Marcelo d'Amorim and Wesley Assun{\c{c}}{\~a}o},
   year          = {2026},
   eprint        = {2610.05572},
@@ -34,7 +38,7 @@
 }
 
 @misc{huang2026insecure,
-  title         = {{Language Models Are ``Insecure'' Reporters}},
+  title         = {Language models are ``insecure'' reporters},
   author        = {Jenny Y. Huang and Jiameng Fan and Ahmed Imtiaz Humayun and Maximillian Chen and Tian Qin and Run Chen and Vidhya Navalpakkam and Hongxiang Gu},
   year          = {2026},
   eprint        = {2609.36139},
@@ -44,7 +48,7 @@
 }
 
 @misc{cho2026automata,
-  title         = {{Automata from Agent Traces: Failure and Next-Step Prediction}},
+  title         = {Automata from agent traces: Failure and next-step prediction},
   author        = {Seonglae Cho and Franklin Cardenoso Fernandez and Umar Mohammed and Zekun Wu and Kleyton Da Costa and Ilham Wicaksono and Adriano Koshiyama},
   year          = {2026},
   eprint        = {2608.23670},
@@ -54,7 +58,7 @@
 }
 
 @misc{advani2026confident,
-  title         = {{From Confident Closing to Silent Failure: Characterizing False Success in LLM Agents}},
+  title         = {From confident closing to silent failure: Characterizing false success in {LLM} agents},
   author        = {Laksh Advani},
   year          = {2026},
   eprint        = {2606.09863},
@@ -65,7 +69,7 @@
 }
 
 @misc{mehta2026confident,
-  title         = {{Confident and Wrong: Silent Semantic Failures in Coding Agents}},
+  title         = {Confident and wrong: Silent semantic failures in coding agents},
   author        = {Aman Mehta},
   year          = {2026},
   eprint        = {2603.25764},
@@ -75,7 +79,7 @@
 }
 
 @misc{li2026laststep,
-  title         = {{Last Step Matters: Early Uncertainty Cannot Predict Failure in Long-Horizon Agents}},
+  title         = {Last step matters: Early uncertainty cannot predict failure in long-horizon agents},
   author        = {Zongyue Li and Chengyue Yu and Lei Zang and Chenyi Zhuang and Linjian Mo and Leilei Gan},
   year          = {2026},
   eprint        = {2608.29685},
@@ -86,7 +90,7 @@
 }
 
 @misc{mehtiyev2026beyond,
-  title         = {{Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure}},
+  title         = {Beyond resolution rates: Behavioral drivers of coding agent success and failure},
   author        = {Tural Mehtiyev and Wesley Assun{\c{c}}{\~a}o},
   year          = {2026},
   eprint        = {2604.02547},
@@ -96,7 +100,7 @@
 }
 
 @misc{shu2026resolverate,
-  title         = {{What Resolve Rate Hides: Trajectory Structure Diagnostics for Coding Agents}},
+  title         = {What resolve rate hides: Trajectory structure diagnostics for coding agents},
   author        = {Rui Shu and Chun Yong Chong and Xin Zhou and Yun Peng and Zihan Wu and Xu Han and Zeyang Zhuang and Guowen Yuan and Yuan Wang},
   year          = {2026},
   eprint        = {2607.06184},
@@ -106,7 +110,7 @@
 }
 
 @misc{shi2026earlyeval,
-  title         = {{EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction}},
+  title         = {{EarlyEval}: Cheaper agent evaluation via early outcome prediction},
   author        = {Yuling Shi and Zhensu Sun and Junsen Dong and Chengcheng Wan and David Lo and Xiaodong Gu},
   year          = {2026},
   eprint        = {2609.02783},
@@ -116,7 +120,7 @@
 }
 
 @misc{wang2026failfast,
-  title         = {{Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for SWE Agentic Tasks}},
+  title         = {Fail-fast, restart-smart: Early failure prediction and restart for {SWE} agentic tasks},
   author        = {Chenyu Wang and Yunbo Lyu and Junda He and Zhou Yang and Chenxing Zhong and Yaniv Harel and David Lo},
   year          = {2026},
   eprint        = {2608.03222},
@@ -126,7 +130,7 @@
 }
 
 @misc{shum2025swerm,
-  title         = {{SWE-RM: Execution-free Feedback For Software Engineering Agents}},
+  title         = {{SWE-RM}: Execution-free feedback for software engineering agents},
   author        = {KaShun Shum and Binyuan Hui and Jiawei Chen and Lei Zhang and X. W. and Jiaxi Yang and Yuzhen Huang and Junyang Lin and Junxian He},
   year          = {2025},
   eprint        = {2512.21919},
@@ -136,7 +140,7 @@
 }
 
 @misc{bjarnason2026randomness,
-  title         = {{On Randomness in Agentic Evals}},
+  title         = {On randomness in agentic evals},
   author        = {Bjarni Haukur Bjarnason and Andr{\'e} Silva and Martin Monperrus},
   year          = {2026},
   eprint        = {2602.07150},
@@ -146,7 +150,7 @@
 }
 
 @misc{kaddour2026agentic,
-  title         = {{Agentic Uncertainty Reveals Agentic Overconfidence}},
+  title         = {Agentic uncertainty reveals agentic overconfidence},
   author        = {Jean Kaddour and Srijan Patel and Gb{\`e}tondji Dovonon and Leo Richter and Pasquale Minervini and Matt J. Kusner},
   year          = {2026},
   eprint        = {2602.06948},
@@ -156,7 +160,7 @@
 }
 
 @misc{chen2026agenttests,
-  title         = {{Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents}},
+  title         = {Rethinking the value of agent-generated tests for {LLM}-based software engineering agents},
   author        = {Zhi Chen and Zhensu Sun and Yuling Shi and Chao Peng and Xiaodong Gu and David Lo and Lingxiao Jiang},
   year          = {2026},
   eprint        = {2602.07900},
@@ -166,7 +170,7 @@
 }
 
 @misc{khullar2026selfattribution,
-  title         = {{Self-Attribution Bias: When AI Monitors Go Easy on Themselves}},
+  title         = {Self-attribution bias: When {AI} monitors go easy on themselves},
   author        = {Dipika Khullar and Jack Hopkins and Rowan Wang and Fabien Roger},
   year          = {2026},
   eprint        = {2603.04582},
@@ -176,7 +180,7 @@
 }
 
 @misc{ge2026psychometrics,
-  title         = {{Agent psychometrics: Task-level performance prediction in agentic coding benchmarks}},
+  title         = {Agent psychometrics: Task-level performance prediction in agentic coding benchmarks},
   author        = {Chris Ge and Daria Kryvosheieva and Daniel Fried and Uzay Girit and Kaivalya Hariharan},
   year          = {2026},
   eprint        = {2604.00594},
@@ -186,7 +190,7 @@
 }
 
 @inproceedings{pan2025swegym,
-  title         = {{Training Software Engineering Agents and Verifiers with SWE-Gym}},
+  title         = {Training software engineering agents and verifiers with {SWE-Gym}},
   author        = {Jiayi Pan and Xingyao Wang and Graham Neubig and Navdeep Jaitly and Heng Ji and Alane Suhr and Yizhe Zhang},
   booktitle     = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
   year          = {2025},
@@ -198,7 +202,7 @@
 }
 
 @misc{jain2025r2egym,
-  title         = {{R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents}},
+  title         = {{R2E-Gym}: Procedural environments and hybrid verifiers for scaling open-weights {SWE} agents},
   author        = {Naman Jain and Jaskirat Singh and Manish Shetty and Liang Zheng and Koushik Sen and Ion Stoica},
   year          = {2025},
   eprint        = {2504.07164},
@@ -208,7 +212,7 @@
 }
 
 @inproceedings{jimenez2024swebench,
-  title         = {{SWE-bench: Can Language Models Resolve Real-World GitHub Issues?}},
+  title         = {{SWE-bench}: Can language models resolve real-world {GitHub} issues?},
   author        = {Carlos E. Jimenez and John Yang and Alexander Wettig and Shunyu Yao and Kexin Pei and Ofir Press and Karthik Narasimhan},
   booktitle     = {The Twelfth International Conference on Learning Representations (ICLR)},
   year          = {2024},
@@ -222,7 +226,7 @@
 % ------------------------------------------------------------------ journal and conference papers (Crossref, DOI)
 
 @inproceedings{yang2024sweagent,
-  title        = {{SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}},
+  title        = {{SWE-agent}: Agent-computer interfaces enable automated software engineering},
   author       = {John Yang and Carlos Jimenez and Alexander Wettig and Kilian Lieret and Shunyu Yao and Karthik Narasimhan and Ofir Press},
   booktitle    = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
   pages        = {50528--50652},
@@ -232,7 +236,7 @@
 }
 
 @inproceedings{smith2015cure,
-  title        = {{Is the cure worse than the disease? Overfitting in automated program repair}},
+  title        = {Is the cure worse than the disease? {Overfitting} in automated program repair},
   author       = {Edward K. Smith and Earl T. Barr and Le Goues, Claire and Yuriy Brun},
   booktitle    = {Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering (ESEC/FSE)},
   pages        = {532--543},
@@ -242,7 +246,7 @@
 }
 
 @inproceedings{xiong2018patch,
-  title        = {{Identifying patch correctness in test-based program repair}},
+  title        = {Identifying patch correctness in test-based program repair},
   author       = {Yingfei Xiong and Xinyuan Liu and Muhan Zeng and Lu Zhang and Gang Huang},
   booktitle    = {Proceedings of the 40th International Conference on Software Engineering (ICSE)},
   pages        = {789--799},
@@ -252,7 +256,7 @@
 }
 
 @inproceedings{wang2020apca,
-  title        = {{Automated patch correctness assessment: How far are we?}},
+  title        = {Automated patch correctness assessment: How far are we?},
   author       = {Shangwen Wang and Ming Wen and Bo Lin and Hongjun Wu and Yihao Qin and Deqing Zou and Xiaoguang Mao and Hai Jin},
   booktitle    = {Proceedings of the 35th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
   pages        = {968--980},
@@ -262,7 +266,7 @@
 }
 
 @inproceedings{tian2020representation,
-  title        = {{Evaluating representation learning of code changes for predicting patch correctness in program repair}},
+  title        = {Evaluating representation learning of code changes for predicting patch correctness in program repair},
   author       = {Haoye Tian and Kui Liu and Abdoul Kader Kabor{\'e} and Anil Koyuncu and Li Li and Jacques Klein and Tegawend{\'e} F. Bissyand{\'e}},
   booktitle    = {Proceedings of the 35th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
   pages        = {981--992},
@@ -272,7 +276,7 @@
 }
 
 @article{fawcett2006roc,
-  title        = {{An introduction to ROC analysis}},
+  title        = {An introduction to {ROC} analysis},
   author       = {Tom Fawcett},
   journal      = {Pattern Recognition Letters},
   volume       = {27},
@@ -284,7 +288,7 @@
 }
 
 @article{efron1979bootstrap,
-  title        = {{Bootstrap Methods: Another Look at the Jackknife}},
+  title        = {Bootstrap methods: Another look at the jackknife},
   author       = {B. Efron},
   journal      = {The Annals of Statistics},
   volume       = {7},
@@ -296,7 +300,7 @@
 }
 
 @article{salton1988tfidf,
-  title        = {{Term-weighting approaches in automatic text retrieval}},
+  title        = {Term-weighting approaches in automatic text retrieval},
   author       = {Gerard Salton and Christopher Buckley},
   journal      = {Information Processing \& Management},
   volume       = {24},
@@ -308,7 +312,7 @@
 }
 
 @article{nakagawa2013r2,
-  title        = {{A general and simple method for obtaining $R^2$ from generalized linear mixed-effects models}},
+  title        = {A general and simple method for obtaining {$R^2$} from generalized linear mixed-effects models},
   author       = {Shinichi Nakagawa and Holger Schielzeth},
   journal      = {Methods in Ecology and Evolution},
   volume       = {4},
@@ -320,7 +324,7 @@
 }
 
 @article{pedregosa2011sklearn,
-  title        = {{Scikit-learn: Machine Learning in Python}},
+  title        = {{Scikit-learn}: Machine learning in {Python}},
   author       = {Fabian Pedregosa and Ga{\"e}l Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and {\'E}douard Duchesnay},
   journal      = {Journal of Machine Learning Research},
   volume       = {12},
@@ -333,7 +337,7 @@
 % ------------------------------------------------------------------ not on arXiv (misc, URL, access date)
 
 @misc{openai2024sweverified,
-  title        = {{Introducing SWE-bench Verified}},
+  title        = {Introducing {SWE-bench Verified}},
   author       = {{OpenAI}},
   year         = {2024},
   month        = aug,
@@ -352,7 +356,7 @@
 }
 
 @misc{swebench2026bashonly,
-  title        = {{SWE-bench Leaderboards: Bash Only}},
+  title        = {{SWE-bench} leaderboards: {Bash} only},
   author       = {{SWE-bench}},
   year         = {2026},
   url          = {https://www.swebench.com/},
@@ -370,7 +374,7 @@
 }
 
 @misc{swebench2025issue484,
-  title        = {{[Dataset \& Code Fix] Resolve gold patch validation failures caused by environment and dependency mismatches (Astropy \& PSF Requests)}},
+  title        = {[{Dataset} \& code fix] {Resolve} gold patch validation failures caused by environment and dependency mismatches ({Astropy} \& {PSF Requests})},
   author       = {{wentinghome}},
   year         = {2025},
   month        = oct,
@@ -380,7 +384,7 @@
 }
 
 @misc{valsai2026swebench,
-  title        = {{SWE-bench Verified Leaderboard and Methodology}},
+  title        = {{SWE-bench Verified} leaderboard and methodology},
   author       = {{Vals AI}},
   year         = {2026},
   url          = {https://www.vals.ai/benchmarks/swebench},
