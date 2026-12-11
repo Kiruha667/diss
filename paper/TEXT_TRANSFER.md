@@ -40,6 +40,15 @@
 Записей в документе: 26; найдено по названию: 26; номер в PDF другой: 0.
 Ссылки сравниваются по ключам, не по номерам: IEEEtran нумерует литературу по первому упоминанию в тексте, поэтому номер в PDF (←) может отличаться от номера в документе.
 
+## Замены оформления (до сравнения)
+
+- **ф1: «non-empty» → «nonempty»** — предложений и ячеек: 5
+  - «The main sample contains 7 732 submitted non-empty patches on 500 tasks.»
+  - «For transfer we held out 984 submitted runs with non-empty patches from Claude Opus 4.5 (high reasoning effort) and Claude Opus 4.6.»
+  - «Table I compares predictors on the 7 732 submissions with non-empty patches.»
+  - «[TABLE I] Predictors of unresolved outcomes among submitted non-empty patches.»
+  - «The structure analysis defines finishing by a last agent message without a tool call; elicitation requires a non-empty final message, yielding 1 475 rather than 1 493 devstral-2512 pairs.»
+
 ## Части
 
 | часть | предложений в документе | предложений в LaTeX | ячеек таблиц | итог |
@@ -64,7 +73,7 @@
 
 ## Допустимые расхождения (согласованы с автором)
 
-- п. 7, авторы, Authors: документ «[TODO: authors — 1st author: given name surname, dept., Astana IT University, Astana, Kazakhstan, email, ORCID; 2nd author: the same]» → LaTeX «Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan 263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan a.yerbolova@astanait.edu.kz»
+- п. 7, авторы; ф2, один блок с общей аффилиацией, Authors: документ «[TODO: authors — 1st author: given name surname, dept., Astana IT University, Astana, Kazakhstan, email, ORCID; 2nd author: the same]» → LaTeX «Kirill Selivankin, Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan 263063@astanait.edu.kz, a.yerbolova@astanait.edu.kz»
 - п. 7, URL репозитория, III. Methods / C. Evaluation Protocol: документ «The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables. [TODO: repository URL, anonymized if the review is double-blind]» → LaTeX «The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables: https://github.com/Kiruha667/agent-completion-veracity.»
 - п. 7, пометка о политике ИИ удалена, Acknowledgment: документ «[TODO: align with the conference AI policy]» → LaTeX «—»
 

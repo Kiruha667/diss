@@ -1,6 +1,6 @@
 # Текст статьи: изменения против `fefcdfd`
 
-Сгенерировано `python -m src.paper_text_transfer --against fefcdfd`. Сравнивается текст `paper/sections/*.tex` (в порядке `\input`) с `paper/` ревизии `fefcdfd` (извлечена `git archive` и собрана во временной папке ради номеров `\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\cite` → ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в `src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, 2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные поля (авторы, URL репозитория, ни одного TODO); задача от 11.12.2026: 11.12/1 — правки автора по документу `paper/source/doc_copy_2026-12-11.md` (`refs.bib` — в таблице литературы ниже). Сверка с документом автора — `paper/TEXT_TRANSFER.md`.
+Сгенерировано `python -m src.paper_text_transfer --against fefcdfd`. Сравнивается текст `paper/sections/*.tex` (в порядке `\input`) с `paper/` ревизии `fefcdfd` (извлечена `git archive` и собрана во временной папке ради номеров `\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\cite` → ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в `src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, 2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные поля (авторы, URL репозитория, ни одного TODO); задача от 11.12.2026: 11.12/1 — правки автора по документу `paper/source/doc_copy_2026-12-11.md` (`refs.bib` — в таблице литературы ниже); задача об оформлении от 11.12.2026: ф1 — «nonempty» без дефиса (замена применяется к прежнему тексту до сравнения, см. «Замены оформления»), ф2 — один блок авторов с общей аффилиацией. Сверка с документом автора — `paper/TEXT_TRANSFER.md`.
 
 **Итог: всё сходится.**
 
@@ -25,11 +25,20 @@
 | IX. Conclusion | V. Conclusion | 6 |
 | IX. Conclusion | IV. Results and Discussion / E. Interpretation, Limitations, and Future Work | 1 |
 
+## Замены оформления (до сравнения)
+
+- **ф1: «non-empty» → «nonempty»** — предложений и ячеек: 5
+  - «The main sample contains 7 732 submitted non-empty patches on 500 tasks.»
+  - «For transfer we held out 984 submitted runs with non-empty patches from Claude Opus 4.5 (high reasoning effort) and Claude Opus 4.6.»
+  - «Table I compares predictors on the 7 732 submissions with non-empty patches.»
+  - «[TABLE I] Predictors of unresolved outcomes among submitted non-empty patches.»
+  - «The structure analysis defines finishing by a last agent message without a tool call; elicitation requires a non-empty final message, yielding 1 475 rather than 1 493 devstral-2512 pairs.»
+
 ## Намеренные изменения
 
-- **п. 1, 7, авторы: блок шаблона на двух авторов, заполнен (без ORCID)**
+- **п. 1, 7; ф2, авторы: блок шаблона, заполнен (без ORCID); один блок с общей аффилиацией**
   было: «[TODO: authors]»
-  стало: «Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan 263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan a.yerbolova@astanait.edu.kz»
+  стало: «Kirill Selivankin, Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan 263063@astanait.edu.kz, a.yerbolova@astanait.edu.kz»
 - **п. 7, доступность данных и кода: URL репозитория вместо TODO**
   было: «The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables.» «[TODO: repository URL, anonymized if the review is double-blind]»
   стало: «The project repository contains the analysis code, protocols committed before the corresponding analyses, reports, and feature tables: https://github.com/Kiruha667/agent-completion-veracity.»

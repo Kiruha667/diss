@@ -46,9 +46,9 @@ PAPER = ROOT / "paper"
 ALLOWED: list[tuple[str, str, str, str]] = [
     ("Authors", "[TODO: authors — 1st author: given name surname, dept., Astana IT University, Astana, Kazakhstan, "
                 "email, ORCID; 2nd author: the same]",
-     "Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan "
-     "263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University "
-     "Astana, Kazakhstan a.yerbolova@astanait.edu.kz", "п. 7, авторы"),
+     "Kirill Selivankin, Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University "
+     "Astana, Kazakhstan 263063@astanait.edu.kz, a.yerbolova@astanait.edu.kz",
+     "п. 7, авторы; ф2, один блок с общей аффилиацией"),
     ("III. Methods / C. Evaluation Protocol",
      "The project repository contains the analysis code, protocols committed before the corresponding analyses, "
      "reports, and feature tables. [TODO: repository URL, anonymized if the review is double-blind]",
@@ -57,7 +57,32 @@ ALLOWED: list[tuple[str, str, str, str]] = [
     ("Acknowledgment", "[TODO: align with the conference AI policy]", "", "п. 7, пометка о политике ИИ удалена"),
 ]
 
+# (item, in the document, in LaTeX): spelling set by the template (formatting task of 2026-12-11, item ф1; DG 2027
+# Common Mistakes: the prefix "non" takes no hyphen). Applied to the document, and to an earlier revision of the
+# LaTeX, before the comparison; every sentence or table cell it changes is listed in the report.
+FORMAT: list[tuple[str, str, str]] = [
+    ("ф1", "non-empty", "nonempty"),
+]
+
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+
+def fmt(s: str, used: list) -> str:
+    """s with the FORMAT spellings; (item, before, after, s) appended to used for each rule that changed s."""
+    for item, a, b in FORMAT:
+        if a in s:
+            used.append((item, a, b, s))
+            s = s.replace(a, b)
+    return s
+
+
+def fmt_report(used: list) -> list[str]:
+    out = ["## Замены оформления (до сравнения)", ""]
+    for item, a, b in FORMAT:
+        hits = [s for i, _, _, s in used if i == item]
+        out.append(f"- **{item}: «{a}» → «{b}»** — предложений и ячеек: {len(hits)}")
+        out += [f"  - «{s}»" for s in hits]
+    return out + [""]
 
 
 # ---------------------------------------------------------------- common normalisation
@@ -425,10 +450,9 @@ def diff(a: list[str], b: list[str]) -> list[tuple[list[str], list[str]]]:
 # (authors, repository URL, no TODO left), the same day. Task of 2026-12-11: 11.12/1 - the author's edits in
 # paper/source/doc_copy_2026-12-11.md.
 CHANGES: list[tuple[str, str, list[str], list[str]]] = [
-    ("1, 7", "авторы: блок шаблона на двух авторов, заполнен (без ORCID)", ["[TODO: authors]"],
-     ["Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan "
-      "263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University "
-      "Astana, Kazakhstan a.yerbolova@astanait.edu.kz"]),
+    ("1, 7; ф2", "авторы: блок шаблона, заполнен (без ORCID); один блок с общей аффилиацией", ["[TODO: authors]"],
+     ["Kirill Selivankin, Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University "
+      "Astana, Kazakhstan 263063@astanait.edu.kz, a.yerbolova@astanait.edu.kz"]),
     ("7", "доступность данных и кода: URL репозитория вместо TODO",
      ["The project repository contains the analysis code, protocols committed before the corresponding analyses, "
       "reports, and feature tables.", "[TODO: repository URL, anonymized if the review is double-blind]"],
@@ -617,6 +641,9 @@ def against(rev: str) -> int:
     parts_now, notes_now = parse_tex(labels_now, key_order)
     seq_old, tab_old = sequence(parts_old, notes_old)
     seq_now, tab_now = sequence(parts_now, notes_now)
+    fmt_used: list = []
+    seq_old = [(p, fmt(s, fmt_used)) for p, s in seq_old]
+    tab_old = {lab: [[fmt(c, fmt_used) for c in r] for r in rows] for lab, rows in tab_old.items()}
     # sentences found on both sides, wherever they stand
     left = collections.Counter(s for _, s in seq_now)
     only_old, moved = [], collections.Counter()
@@ -669,8 +696,10 @@ def against(rev: str) -> int:
            "`src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, "
            "2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные "
            "поля (авторы, URL репозитория, ни одного TODO); задача от 11.12.2026: 11.12/1 — правки автора по документу "
-           "`paper/source/doc_copy_2026-12-11.md` (`refs.bib` — в таблице литературы ниже). Сверка с документом "
-           "автора — `paper/TEXT_TRANSFER.md`.", "",
+           "`paper/source/doc_copy_2026-12-11.md` (`refs.bib` — в таблице литературы ниже); задача об оформлении от "
+           "11.12.2026: ф1 — «nonempty» без дефиса (замена применяется к прежнему тексту до сравнения, см. «Замены "
+           "оформления»), ф2 — один блок авторов с общей аффилиацией. Сверка с документом автора — "
+           "`paper/TEXT_TRANSFER.md`.", "",
            f"**Итог: {'всё сходится' if errors == 0 else f'неучтённых расхождений: {errors}'}.**", "",
            f"- Предложений и заголовков: было {len(seq_old)}, стало {len(seq_now)}; общих {len(seq_old) - len(only_old)}"
            f"; перенесено в другой раздел (предложений): {sum(moved.values())}.",
@@ -679,6 +708,7 @@ def against(rev: str) -> int:
            f"неучтённых: было {len(rest_old)}, стало {len(rest_now)}; ячеек таблиц изменено: {len(cells)}.", "",
            "## Перенос между разделами", "", "| было | стало | предложений |", "|---|---|---|"]
     out += [f"| {a} | {b} | {n} |" for (a, b), n in moved.items()] + [""]
+    out += fmt_report(fmt_used)
     out += ["## Намеренные изменения", ""]
     for item, label, a, b in hits:
         out += [f"- **п. {item}, {label}**", "  было: " + (" ".join(f"«{x}»" for x in a) or "—"),
@@ -708,7 +738,8 @@ def against(rev: str) -> int:
             f"неполных списков при числе авторов меньше шести: {bib_err}.", ""]
     errors += bib_err
     (PAPER / "TEXT_CHANGES.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
-    print(f"sentences {len(seq_old)} -> {len(seq_now)}; moved {sum(moved.values())}; changes {len(hits)}/"
+    print(f"sentences {len(seq_old)} -> {len(seq_now)}; moved {sum(moved.values())}; formatting {len(fmt_used)}; "
+          f"changes {len(hits)}/"
           f"{len(CHANGES) + len(CELL_CHANGES)}"
           f"; unexplained {len(rest_old)}/{len(rest_now)}; cells {len(cells)}; bib titles changed "
           f"{sum(1 for k in bib_now if bib_old.get(k, {}).get('title') != bib_now[k].get('title'))}; errors {errors}")
@@ -759,9 +790,11 @@ def main(argv: list[str]) -> int:
     errors += ref_err
     # parts
     names = list(dict.fromkeys(list(md_parts) + list(tex_parts)))
-    summary, details = [], []
+    summary, details, fmt_used = [], [], []
     for name in names:
         a, ta = flat(md_parts.get(name, []), num2key)
+        a = [fmt(s, fmt_used) for s in a]
+        ta = [(lab, [[fmt(c, fmt_used) for c in r] for r in rows]) for lab, rows in ta]
         b, tb = flat(tex_parts.get(name, []), None)
         if not a and not b and not ta and not tb:
             continue
@@ -799,13 +832,14 @@ def main(argv: list[str]) -> int:
                 details += [f"- {lab}, строка таблицы: документ {r1} / LaTeX {r2}"]
             details.append("")
     # footnotes
-    fa = [md_cites(x, num2key) for x in md_notes]
+    fa = [fmt(md_cites(x, num2key), fmt_used) for x in md_notes]
     fb = tex_notes
     fn_ok = [norm(x) for x in fa] == [norm(x) for x in fb]
     summary.append(f"| Сноски | {len(fa)} | {len(fb)} | — | {'совпало' if fn_ok else 'расхождения'} |")
     if not fn_ok:
         errors += 1
         details += ["### Сноски", ""] + [f"- документ: «{x}»" for x in fa] + [f"- LaTeX: «{x}»" for x in fb] + [""]
+    out += fmt_report(fmt_used)
     out += ["## Части", "", "| часть | предложений в документе | предложений в LaTeX | ячеек таблиц | итог |",
             "|---|---|---|---|---|"] + summary + [""]
     out += ["## Допустимые расхождения (согласованы с автором)", ""]
@@ -817,7 +851,7 @@ def main(argv: list[str]) -> int:
     out.insert(5, "")
     (PAPER / "TEXT_TRANSFER.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print(f"parts {len(names)}; references {len(md_refs)} (by title {len(md_refs) - ref_err}, renumbered in PDF "
-          f"{len(moved)}); allowed {len(allowed_hit)}; differences {errors}")
+          f"{len(moved)}); formatting {len(fmt_used)}; allowed {len(allowed_hit)}; differences {errors}")
     return 0 if errors == 0 else 1
 
 

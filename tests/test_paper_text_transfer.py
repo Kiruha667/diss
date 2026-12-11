@@ -1,6 +1,13 @@
 from src import paper_text_transfer as tt
 
 
+def test_fmt_records_every_changed_sentence():
+    used = []
+    assert tt.fmt("on 7 732 submissions with non-empty patches.", used) == "on 7 732 submissions with nonempty patches."
+    assert tt.fmt("nonzero return codes", used) == "nonzero return codes"
+    assert [u[:3] for u in used] == [("ф1", "non-empty", "nonempty")]
+
+
 def test_parse_md_copy_layout(tmp_path):
     """The export of the document copy of 2026-12-10: conference header above the title, '##'/'###' headings, list
     items in '> * ', a footnote as a paragraph '1 text' with its mark glued after the punctuation."""

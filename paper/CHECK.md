@@ -17,12 +17,12 @@
 
 | файл:строка | ключ | в статье | в индексе | совпадение |
 |---|---|---|---|---|
-| `paper/sections/00_front.tex:23` | `e15.ne.MS.point` | 0.678 | 0.678 | текст точно |
-| `paper/sections/00_front.tex:23` | `e15.ne.MS.p10.point` | 0.603 | 0.603 | текст точно |
-| `paper/sections/00_front.tex:23` | `e15.lift.ne` | 1.89 | 1.89 | текст точно |
-| `paper/sections/00_front.tex:23` | `e15.diff.MS_MLEN.ne.point` | 0.003 | 0.003 | текст точно |
-| `paper/sections/00_front.tex:23` | `e15k.dev.s2.ff.point` | 0.510 | 0.510 | текст точно |
-| `paper/sections/00_front.tex:23` | `e16.all.point` | 0.551 | 0.551 | текст точно |
+| `paper/sections/00_front.tex:18` | `e15.ne.MS.point` | 0.678 | 0.678 | текст точно |
+| `paper/sections/00_front.tex:18` | `e15.ne.MS.p10.point` | 0.603 | 0.603 | текст точно |
+| `paper/sections/00_front.tex:18` | `e15.lift.ne` | 1.89 | 1.89 | текст точно |
+| `paper/sections/00_front.tex:18` | `e15.diff.MS_MLEN.ne.point` | 0.003 | 0.003 | текст точно |
+| `paper/sections/00_front.tex:18` | `e15k.dev.s2.ff.point` | 0.510 | 0.510 | текст точно |
+| `paper/sections/00_front.tex:18` | `e16.all.point` | 0.551 | 0.551 | текст точно |
 | `paper/sections/01_introduction.tex:24` | `e15.lift.ne` | $1.89$ | 1.89 | текст точно |
 | `paper/sections/01_introduction.tex:24` | `e15.ne.MS.p10` | $0.603\,[0.542;\,0.658]$ | 0.603 [0.542; 0.658] | текст точно |
 | `paper/sections/01_introduction.tex:24` | `e15.diff.MS_MLEN.ne` | $+0.003\,[-0.003;\,+0.009]$ | +0.003 [−0.003; +0.009] | текст точно |
