@@ -1,11 +1,11 @@
 # Текст статьи: изменения против `fefcdfd`
 
-Сгенерировано `python -m src.paper_text_transfer --against fefcdfd`. Сравнивается текст `paper/sections/*.tex` (в порядке `\input`) с `paper/` ревизии `fefcdfd` (извлечена `git archive` и собрана во временной папке ради номеров `\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\cite` → ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в `src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, 2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные поля (авторы, URL репозитория, ни одного TODO). Сверка с документом автора — `paper/TEXT_TRANSFER.md` (текст до изменений по шаблону IEEE DG 2027).
+Сгенерировано `python -m src.paper_text_transfer --against fefcdfd`. Сравнивается текст `paper/sections/*.tex` (в порядке `\input`) с `paper/` ревизии `fefcdfd` (извлечена `git archive` и собрана во временной папке ради номеров `\ref`). Обе стороны приводятся к тексту так же, как в `paper/TEXT_TRANSFER.md`; `\cite` → ключи по алфавиту (номера литературы сменились вместе с порядком разделов). Предложения сопоставляются независимо от раздела, поэтому перенос текста расхождением не считается; заголовки — строки «§ …». Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в `src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, 2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные поля (авторы, URL репозитория, ни одного TODO); задача от 11.12.2026: 11.12/1 — правки автора по документу `paper/source/doc_copy_2026-12-11.md` (`refs.bib` — в таблице литературы ниже). Сверка с документом автора — `paper/TEXT_TRANSFER.md`.
 
 **Итог: всё сходится.**
 
-- Предложений и заголовков: было 268, стало 265; общих 239; перенесено в другой раздел (предложений): 194.
-- Намеренных изменений: 19 из 19; не найдено в тексте: 0; неучтённых: было 0, стало 0; ячеек таблиц изменено: 0.
+- Предложений и заголовков: было 268, стало 266; общих 226; перенесено в другой раздел (предложений): 184.
+- Намеренных изменений: 28 из 28; не найдено в тексте: 0; неучтённых: было 0, стало 0; ячеек таблиц изменено: 0.
 
 ## Перенос между разделами
 
@@ -14,10 +14,10 @@
 | I. Introduction | II. Related Work | 1 |
 | II. Data and protocol / A. Problem Formulation and Data | III. Methods / A. Problem Formulation and Data | 22 |
 | II. Data and protocol / B. Methodology | III. Methods / B. Features and Predictors | 10 |
-| II. Data and protocol / B. Methodology | III. Methods / C. Evaluation Protocol | 34 |
-| III. Decomposition | IV. Results and Discussion / A. Sources of the Pooled Signal | 22 |
-| IV. Attempt Level | IV. Results and Discussion / B. Attempt-Level Discrimination | 29 |
-| V. The Agent's Words | IV. Results and Discussion / C. The Agent's Words | 19 |
+| II. Data and protocol / B. Methodology | III. Methods / C. Evaluation Protocol | 33 |
+| III. Decomposition | IV. Results and Discussion / A. Sources of the Pooled Signal | 20 |
+| IV. Attempt Level | IV. Results and Discussion / B. Attempt-Level Discrimination | 23 |
+| V. The Agent's Words | IV. Results and Discussion / C. The Agent's Words | 18 |
 | VI. Transfer and Limitations | IV. Results and Discussion / D. Transfer to New Models and Log Formats | 6 |
 | VI. Transfer and Limitations | IV. Results and Discussion / E. Interpretation, Limitations, and Future Work | 7 |
 | VII. Discussion | IV. Results and Discussion / E. Interpretation, Limitations, and Future Work | 14 |
@@ -39,18 +39,18 @@
 - **п. 1, ключевые слова через точку с запятой (Keywords вместо Index Terms)**
   было: «Coding agents, trajectories, triage, self-assessment, transfer»
   стало: «coding agents; trajectories; triage; self-assessment; transfer»
-- **п. 2, название без символов**
+- **п. 2; 11.12/1, название без символов; затем название из документа автора**
   было: «Can We Trust 'Done'?» «What a Coding Agent's Trajectory Says About Its Submitted Patch—and What It Does Not»
-  стало: «Trajectory Structure and the Veracity of Task Completion by LLM Coding Agents»
+  стало: «Predicting Patch Outcomes from Coding Agent Trajectories on SWE-bench Verified»
 - **п. 3, аннотация, второе предложение: добавлен AUROC M+S; precision и лифт — обычными числами**
   было: «In the highest-risk tenth, a score based on model identity and trajectory structure reaches precision 0.603 [0.542; 0.658], a lift of 1.89 over the base rate.»
   стало: «A score based on model identity and trajectory structure reaches a pooled area under the receiver operating characteristic curve (AUROC) of 0.678; in the highest-risk tenth, its precision is 0.603, 1.89 times the base rate.»
 - **п. 3, аннотация: интервал и знаки убраны; AUROC расшифрован в предыдущем предложении**
   было: «With model identity kept, replacing length with structure changes the area under the receiver operating characteristic curve (AUROC) by +0.003 [−0.003; +0.009].»
   стало: «With model identity kept, replacing length with structure changes AUROC by 0.003.»
-- **п. 3, аннотация: интервал убран**
+- **п. 3; 11.12/1, аннотация: интервал убран; затем два предложения из документа автора (Qwen3-32B назван)**
   было: «With a separate predictor trained for each agent model, AUROC for finished retries of the same task is 0.510 [0.459; 0.557] for devstral-2512, and both models' intervals include chance.»
-  стало: «With a separate predictor trained for each agent model, AUROC for finished retries of the same task is 0.510 for devstral-2512, and both models' intervals include chance.»
+  стало: «When we trained a separate predictor for each agent model, the intervals for ranking finished retries of the same task included chance for both devstral-2512 and Qwen3-32B.» «For devstral-2512, AUROC was 0.510.»
 - **п. 3, аннотация: интервал убран**
   было: «Asked how likely its patch was to pass, devstral-2512 reached AUROC 0.551 [0.520; 0.584] on all finished pairs.»
   стало: «Asked how likely its patch was to pass, devstral-2512 reached AUROC 0.551 on all finished pairs.»
@@ -84,6 +84,33 @@
 - **п. 5, NEW-LINK: связка перед ограничениями в IV-E**
   было: —
   стало: «Several limitations qualify these results.»
+- **п. 11.12/1, III-C: D — ориентир сложности задачи, не потолок**
+  было: «It serves as a diagnostic ceiling and requires outcomes that would be unavailable on an unseen task.»
+  стало: «We use D as a reference for task difficulty.» «Computing it requires outcomes that would be unavailable on an unseen task.»
+- **п. 11.12/1, III-C: правило выбора в сравнении с законченной попыткой**
+  было: —
+  стало: «In the finished-attempt comparison, both rules choose among finished submissions whenever the subset contains one.»
+- **п. 11.12/1, IV-A: что показывает D**
+  было: «This is a diagnostic ceiling because those outcomes would be unavailable for a new issue.»
+  стало: «This comparison shows how much ranking information other models' outcomes provide about task difficulty.» «Those outcomes would be unavailable for a new issue.»
+- **п. 11.12/1, подпись к таблице I: без «serves as a ceiling»**
+  было: «[TABLE I] D estimates task difficulty from other models' outcomes on that task and serves as a ceiling.»
+  стало: «[TABLE I] D estimates task difficulty from other models' outcomes on that task.»
+- **п. 11.12/1, подпись к рис. 1 сокращена**
+  было: «[Fig. 1] Within-unit AUROC for repeated attempts in the two ASSERT-KTH settings.» «[Fig. 1] On all devstral-2512 pairs, the interval for the gain over the unfinished-attempt flag includes zero.» «[Fig. 1] Across both settings, the gain clears zero only with pooled training.» «[Fig. 1] On finished pairs, neither setting on its own rules out chance for structure alone (devstral-2512, within-setting training, 0.510 [0.459; 0.557]).» «[Fig. 1] Across both settings, AUROC is 0.534 [0.503; 0.563] with pooled training and 0.503 [0.471; 0.533] with within-setting training.» «[Fig. 1] Including the agent's check outcomes gives S+O an AUROC of 0.549 [0.502; 0.593] on finished devstral-2512 pairs under within-setting training.»
+  стало: «[Fig. 1] Within-unit AUROC for repeated attempts by devstral-2512 and Qwen3-32B on ASSERT-KTH.» «[Fig. 1] Finished pairs contain two attempts that ended with a final agent message and no tool call.» «[Fig. 1] Across both settings, structure alone gave an AUROC of 0.534 [0.503; 0.563] on finished pairs with pooled training and 0.503 [0.471; 0.533] with within-setting training.»
+- **п. 11.12/1, IV-C: что могла обнаружить проверка**
+  было: «The audit could detect only differences larger than 24 pp, leaving the corrected association uncertain.»
+  стало: «The audit could detect only large differences, above about 24 pp, and both corrected intervals included zero.»
+- **п. 11.12/1, благодарность: аннотирование и метки**
+  было: «The first author was the sole human annotator and personally reviewed every message in the success-claim audit.» «The main audit used the labels proposed by Claude, which the first author subsequently reviewed and retained.»
+  стало: «The first author carried out all human annotation for the success-claim audit.» «Section IV-C describes the labels used for the corrected estimates in Table II.»
+- **п. 11.12/1, благодарность: перечень разделов**
+  было: «During writing, the first author used both tools to develop and revise draft passages.»
+  стало: «The first author used both tools to draft and revise passages in the Abstract, Introduction, Related Work, Methods, Results and Discussion, and Conclusion.»
+- **п. 11.12/1, таблица I: подпись строки D**
+  было: «TABLE I: D (ceiling) | 0.926 [0.912; 0.936] | — | 0.972 [0.957; 0.983] | 0.305»
+  стало: «TABLE I: D (task difficulty) | 0.926 [0.912; 0.936] | — | 0.972 [0.957; 0.983] | 0.305»
 
 ## Литература (`paper/refs.bib`): название и авторы
 
@@ -98,7 +125,7 @@
 | `esfandyaridoulabi2026disentangling` | 7 | без изменений | {Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction} → Disentangling task difficulty from run-level failure in agent failure prediction |
 | `fawcett2006roc` | 1 | без изменений | {An introduction to ROC analysis} → An introduction to {ROC} analysis |
 | `ge2026psychometrics` | 5 | без изменений | {Agent psychometrics: Task-level performance prediction in agentic coding benchmarks} → Agent psychometrics: Task-level performance prediction in agentic coding benchmarks |
-| `huang2026insecure` | 8 | без изменений | {Language Models Are ``Insecure'' Reporters} → Language models are ``insecure'' reporters |
+| `huang2026insecure` | 8 | без изменений | {Language Models Are ``Insecure'' Reporters} → Language models are `insecure' reporters |
 | `jain2025r2egym` | 6 | без изменений | {R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents} → {R2E-Gym}: Procedural environments and hybrid verifiers for scaling open-weights {SWE} agents |
 | `jimenez2024swebench` | 7 | без изменений | {SWE-bench: Can Language Models Resolve Real-World GitHub Issues?} → {SWE-bench}: Can language models resolve real-world {GitHub} issues? |
 | `kaddour2026agentic` | 6 | без изменений | {Agentic Uncertainty Reveals Agentic Overconfidence} → Agentic uncertainty reveals agentic overconfidence |

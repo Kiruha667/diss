@@ -2,24 +2,26 @@
 % Table I: the LaTeX table of the previous version; only the caption is the author's text.
 % All leaderboard results below use P_ne. Internal analysis names remain in source comments only.
 % IEEE DG 2027 structure (2026-12-10): Section IV-A (was III); the sentence on the AUROC of M+S added on 2026-12-10.
+% D as a reference for task difficulty (text, Table I caption and row): the author's edits in
+% paper/source/doc_copy_2026-12-11.md.
 \section{Results and Discussion}
 \label{sec:results}
 
 \subsection{Sources of the Pooled Signal}
 \label{sec:decomposition}
 
-Table~\ref{tab:decomposition} compares predictors on the \numsrc{e15.ne.runs@L66}{$7\,732$} submissions with non-empty patches. Knowing how other models fared on the same issue gives an AUROC of \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$}. This is a diagnostic ceiling because those outcomes would be unavailable for a new issue. When we compare runs on the same task, model identity alone gives the better ranking. Adding trajectory structure to $M$ changes within-task AUROC by \numsrc{e15.diff.MS_M.within.ne@L112}{$-0.077\,[-0.098;\,-0.057]$}. In a post hoc refit with task fixed effects on the same runs, the drop is smaller but persists (\numsrc{post.ms_m.fe.ne@L254}{$-0.027\,[-0.041;\,-0.015]$}). A high pooled AUROC therefore gives little reason on its own to expect accurate ranking of runs on the same task.
+Table~\ref{tab:decomposition} compares predictors on the \numsrc{e15.ne.runs@L66}{$7\,732$} submissions with non-empty patches. Knowing how other models fared on the same issue gives an AUROC of \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$}. This comparison shows how much ranking information other models' outcomes provide about task difficulty. Those outcomes would be unavailable for a new issue. When we compare runs on the same task, model identity alone gives the better ranking. Adding trajectory structure to $M$ changes within-task AUROC by \numsrc{e15.diff.MS_M.within.ne@L112}{$-0.077\,[-0.098;\,-0.057]$}. In a post hoc refit with task fixed effects on the same runs, the drop is smaller but persists (\numsrc{post.ms_m.fe.ne@L254}{$-0.027\,[-0.041;\,-0.015]$}). A high pooled AUROC therefore gives little reason on its own to expect accurate ranking of runs on the same task.
 
 \begin{table*}[t]
 \centering
-\caption{Predictors of unresolved outcomes among submitted non-empty patches. $D$ estimates task difficulty from other models' outcomes on that task and serves as a ceiling. $M$ identifies the model, $N$ is the log-transformed step count defined in Section~\ref{sec:features}, $LEN$ contains length features, and $S$ describes trajectory structure. Precision and recall use the highest-risk tenth. Bootstrap intervals resample tasks.}
+\caption{Predictors of unresolved outcomes among submitted non-empty patches. $D$ estimates task difficulty from other models' outcomes on that task. $M$ identifies the model, $N$ is the log-transformed step count defined in Section~\ref{sec:features}, $LEN$ contains length features, and $S$ describes trajectory structure. Precision and recall use the highest-risk tenth. Bootstrap intervals resample tasks.}
 \label{tab:decomposition}
 \small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Predictor & Pooled AUROC & Within-task AUROC & precision@10\% & recall@10\% \\
 \midrule
-$D$ (ceiling) & \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$} & --- & \numsrc{e15.ne.D.p10@L69}{$0.972\,[0.957;\,0.983]$} & \numsrc{e15.ne.D.rec@L70}{$0.305$} \\
+$D$ (task difficulty) & \numsrc{e15.ne.D@L68}{$0.926\,[0.912;\,0.936]$} & --- & \numsrc{e15.ne.D.p10@L69}{$0.972\,[0.957;\,0.983]$} & \numsrc{e15.ne.D.rec@L70}{$0.305$} \\
 $M$ & \numsrc{e15.ne.M@L71}{$0.584\,[0.572;\,0.599]$} & \numsrc{e15.ne.M.within@L74}{$0.734\,[0.707;\,0.763]$} & \numsrc{e15.ne.M.p10@L72}{$0.445\,[0.410;\,0.488]$} & \numsrc{e15.ne.M.rec@L73}{$0.140$} \\
 $M+N$ & \numsrc{e15.ne.MN@L75}{$0.673\,[0.649;\,0.698]$} & \numsrc{e15.ne.MN.within@L78}{$0.661\,[0.636;\,0.687]$} & \numsrc{e15.ne.MN.p10@L76}{$0.578\,[0.522;\,0.633]$} & \numsrc{e15.ne.MN.rec@L77}{$0.181$} \\
 $M+LEN$ & \numsrc{e15.ne.MLEN@L79}{$0.675\,[0.652;\,0.697]$} & \numsrc{e15.ne.MLEN.within@L84}{$0.667\,[0.641;\,0.693]$} & \numsrc{e15.ne.MLEN.p10@L80}{$0.605\,[0.545;\,0.659]$} & \numsrc{e15.ne.MLEN.rec@L83}{$0.190$} \\

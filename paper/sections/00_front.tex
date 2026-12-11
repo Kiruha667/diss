@@ -3,7 +3,8 @@
 % *.point; the intervals are in the text); the second sentence (AUROC of M+S) added on 2026-12-10.
 % numsrc first argument: key@Lline in paper_kit/12_numbers_index.md; kept current by python -m src.paper_check.
 % Title: the conference template allows no symbols in the title (IEEE DG 2027).
-\title{Trajectory Structure and the Veracity of Task Completion by LLM Coding Agents}
+% Title and the fifth and sixth sentences of the abstract: the author's edits in paper/source/doc_copy_2026-12-11.md.
+\title{Predicting Patch Outcomes from Coding Agent Trajectories on SWE-bench Verified}
 % Authors: the block of the IEEE DG 2027 template, two authors (given by the first author, 2026-12-10; no ORCID).
 \author{\IEEEauthorblockN{Kirill Selivankin}
 \IEEEauthorblockA{\textit{School of Artificial Intelligence and Data Science}\\
@@ -19,7 +20,7 @@ a.yerbolova@astanait.edu.kz}}
 \maketitle
 
 \begin{abstract}
-On SWE-bench Verified, task difficulty, model identity, and trajectory length account for nearly all the pooled signal in submitted runs. A score based on model identity and trajectory structure reaches a pooled area under the receiver operating characteristic curve (AUROC) of \numsrc{e15.ne.MS.point@L94}{0.678}; in the highest-risk tenth, its precision is \numsrc{e15.ne.MS.p10.point@L91}{0.603}, \numsrc{e15.lift.ne@L108}{1.89} times the base rate. With model identity kept, replacing length with structure changes AUROC by \numsrc{e15.diff.MS_MLEN.ne.point@L111}{0.003}. With a separate predictor trained for each agent model, AUROC for finished retries of the same task is \numsrc{e15k.dev.s2.ff.point@L124}{0.510} for devstral-2512, and both models\textquotesingle{} intervals include chance. Pooled over both models, the interval excludes chance only under pooled training. Overall, we detected success claims about as often in unresolved runs as in resolved ones. Asked how likely its patch was to pass, devstral-2512 reached AUROC \numsrc{e16.all.point@L165}{0.551} on all finished pairs. Pairs with only new answers did not confirm that result. When transferred to newer models using the same log format, the structure model showed no measurable loss in AUROC. The log helps a reviewer prioritize patches but reveals little about which finished retry solved a given issue.
+On SWE-bench Verified, task difficulty, model identity, and trajectory length account for nearly all the pooled signal in submitted runs. A score based on model identity and trajectory structure reaches a pooled area under the receiver operating characteristic curve (AUROC) of \numsrc{e15.ne.MS.point@L94}{0.678}; in the highest-risk tenth, its precision is \numsrc{e15.ne.MS.p10.point@L91}{0.603}, \numsrc{e15.lift.ne@L108}{1.89} times the base rate. With model identity kept, replacing length with structure changes AUROC by \numsrc{e15.diff.MS_MLEN.ne.point@L111}{0.003}. When we trained a separate predictor for each agent model, the intervals for ranking finished retries of the same task included chance for both devstral-2512 and Qwen3-32B. For devstral-2512, AUROC was \numsrc{e15k.dev.s2.ff.point@L124}{0.510}. Pooled over both models, the interval excludes chance only under pooled training. Overall, we detected success claims about as often in unresolved runs as in resolved ones. Asked how likely its patch was to pass, devstral-2512 reached AUROC \numsrc{e16.all.point@L165}{0.551} on all finished pairs. Pairs with only new answers did not confirm that result. When transferred to newer models using the same log format, the structure model showed no measurable loss in AUROC. The log helps a reviewer prioritize patches but reveals little about which finished retry solved a given issue.
 \end{abstract}
 
 \begin{IEEEkeywords}

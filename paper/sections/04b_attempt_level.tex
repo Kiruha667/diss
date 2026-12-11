@@ -2,6 +2,7 @@
 % Figure: the image of the previous version (unchanged kit copy, fig2_run_level.png); only the caption is the author's
 % text. Sources: paper_kit/06_results_run_level.md; E15 for training-specific contrasts and E8 for Qwen all pairs.
 % IEEE DG 2027 structure (2026-12-10): Section IV-B (was IV).
+% Fig. 1 caption shortened: the author's edit in paper/source/doc_copy_2026-12-11.md.
 \subsection{Attempt-Level Discrimination}
 \label{sec:attempt}
 
@@ -10,7 +11,7 @@ Across all pairs of retries, pooled training gives a within-unit AUROC of \numsr
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_run_level}
-\caption{Within-unit AUROC for repeated attempts in the two ASSERT-KTH settings. On all devstral-2512 pairs, the interval for the gain over the unfinished-attempt flag includes zero. Across both settings, the gain clears zero only with pooled training. On finished pairs, neither setting on its own rules out chance for structure alone (devstral-2512, within-setting training, \numsrc{e15k.dev.s2.ff@L123}{$0.510\,[0.459;\,0.557]$}). Across both settings, AUROC is \numsrc{e15k.both.s1.ff@L132}{$0.534\,[0.503;\,0.563]$} with pooled training and \numsrc{e15k.both.s2.ff@L134}{$0.503\,[0.471;\,0.533]$} with within-setting training. Including the agent's check outcomes gives $S+O$ an AUROC of \numsrc{e15k.dev.so2.ff@L127}{$0.549\,[0.502;\,0.593]$} on finished devstral-2512 pairs under within-setting training. Intervals resample units and do not adjust for multiple comparisons.}
+\caption{Within-unit AUROC for repeated attempts by devstral-2512 and Qwen3-32B on ASSERT-KTH. Finished pairs contain two attempts that ended with a final agent message and no tool call. Across both settings, structure alone gave an AUROC of \numsrc{e15k.both.s1.ff@L132}{$0.534\,[0.503;\,0.563]$} on finished pairs with pooled training and \numsrc{e15k.both.s2.ff@L134}{$0.503\,[0.471;\,0.533]$} with within-setting training. Intervals resample units and do not adjust for multiple comparisons.}
 \label{fig:run-level}
 \end{figure*}
 

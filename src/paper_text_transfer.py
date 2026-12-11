@@ -40,7 +40,22 @@ from src.paper_check import brace_end
 
 PAPER = ROOT / "paper"
 # (part, text in the document, text in LaTeX, label): differences agreed with the author. Text as reduced (see above).
-ALLOWED: list[tuple[str, str, str, str]] = []
+# Item 7 of the IEEE DG 2027 task (2026-12-10, final fields): the author block, the repository URL and no TODO are set
+# in LaTeX; the author's copy of the document of 2026-12-10 still has the placeholders. Formatting (the conference
+# header above the title) is not compared at all.
+ALLOWED: list[tuple[str, str, str, str]] = [
+    ("Authors", "[TODO: authors — 1st author: given name surname, dept., Astana IT University, Astana, Kazakhstan, "
+                "email, ORCID; 2nd author: the same]",
+     "Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan "
+     "263063@astanait.edu.kz Assel Yerbolova School of Artificial Intelligence and Data Science Astana IT University "
+     "Astana, Kazakhstan a.yerbolova@astanait.edu.kz", "п. 7, авторы"),
+    ("III. Methods / C. Evaluation Protocol",
+     "The project repository contains the analysis code, protocols committed before the corresponding analyses, "
+     "reports, and feature tables. [TODO: repository URL, anonymized if the review is double-blind]",
+     "The project repository contains the analysis code, protocols committed before the corresponding analyses, "
+     "reports, and feature tables: https://github.com/Kiruha667/agent-completion-veracity.", "п. 7, URL репозитория"),
+    ("Acknowledgment", "[TODO: align with the conference AI policy]", "", "п. 7, пометка о политике ИИ удалена"),
+]
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 
@@ -90,13 +105,26 @@ def md_unescape(s: str) -> str:
 
 
 def parse_md(path: Path) -> tuple[dict[str, list], dict[int, str], list[str]]:
-    """part -> list of ('par', text) / ('caption', label, text) / ('table', label, rows); reference titles; footnotes."""
-    lines = path.read_text(encoding="utf-8").splitlines()
+    """part -> list of ('par', text) / ('caption', label, text) / ('table', label, rows); reference titles; footnotes.
+    Two export layouts of Google Docs: sections as '# **I. ...**' and subsections as '## *A. ...*' (diss1), or the
+    title as '# **...**', sections as '## **I. ...**', subsections as '### **A. ...**', list items as '> * ', a
+    footnote as a paragraph '1 text' with the mark '1' glued after the punctuation in the text (the copy of
+    2026-12-10). Lines above the title (the conference header, set in main.tex) are layout and are skipped."""
+    lines = [re.sub(r"^>\s?", "", ln) for ln in path.read_text(encoding="utf-8").splitlines()]
+    # footnotes of the second layout: '1 The structure analysis ...' (outside the references and tables)
+    in_refs, plain_notes = False, {}
+    for ln in lines:
+        if re.match(r"^#+\s+\*\*References\*\*", ln):
+            in_refs = True
+        m = re.match(r"^(\d{1,2}) (\S.*)$", ln.rstrip())
+        if m and not in_refs:
+            plain_notes[m.group(1)] = m.group(2)
     parts: dict[str, list] = {}
     refs: dict[int, str] = {}
     notes: list[str] = []
     cur, sub = "Title", None
     table_label, rows = None, []
+    seen_title = False
 
     def add(item):
         parts.setdefault(cur if sub is None else f"{cur} / {sub}", []).append(item)
@@ -124,18 +152,25 @@ def parse_md(path: Path) -> tuple[dict[str, list], dict[int, str], list[str]]:
         if m:
             notes.append(md_unescape(m.group(2)))
             continue
+        m = re.match(r"^(\d{1,2}) (\S.*)$", line)
+        if m and cur != "References" and m.group(1) in plain_notes:
+            notes.append(md_unescape(m.group(2)))
+            continue
         h1 = re.match(r"^#\s+\*\*(.+?)\*\*\s*$", line)
-        h2 = re.match(r"^##\s+\*(.+?)\*\s*$", line)
-        if h1:
-            title = norm(md_unescape(h1.group(1)))
-            if cur == "Title" and "Title" not in parts:
+        hsec = re.match(r"^##\s+\*\*(.+?)\*\*\s*$", line)
+        hsub = re.match(r"^###\s+\*\*(.+?)\*\*\s*$", line) or re.match(r"^##\s+\*(?!\*)(.+?)\*\s*$", line)
+        if not seen_title and not h1:
+            continue                                                # the conference header above the title
+        if h1 or hsec:
+            title = norm(md_unescape((h1 or hsec).group(1)))
+            if not seen_title:
                 parts["Title"] = [("par", title)]
-                cur = "Front"
+                cur, seen_title = "Front", True
                 continue
             cur, sub = title, None
             continue
-        if h2:
-            sub = norm(md_unescape(h2.group(1)))
+        if hsub:
+            sub = norm(md_unescape(hsub.group(1)))
             continue
         if cur == "References":
             r = re.match(r"^\\\[(\d+)\\\]\s*(.*)$", line)
@@ -144,20 +179,22 @@ def parse_md(path: Path) -> tuple[dict[str, list], dict[int, str], list[str]]:
                 refs[int(r.group(1))] = t.group(1) if t else r.group(2)
             continue
         text = md_unescape(re.sub(r"\[\^\d+\]", "", line))          # footnote marks: notes are a part of their own
+        for mark in plain_notes:                                    # second layout: '... answers.1 On the 595 ...'
+            text = re.sub(r"(?<=[.,;:)])" + mark + r"(?=\s|$)", "", text)
         cap = re.match(r"^(TABLE [IVX]+|Fig\. \d+)\.\s*(.*)$", text)
         if cap:
             table_label = cap.group(1)
             add(("caption", cap.group(1), cap.group(2)))
             continue
         ab = re.match(r"^Abstract—(.*)$", text)
-        it = re.match(r"^Index Terms—(.*)$", text)
+        it = re.match(r"^(?:Index Terms|Keywords)—(.*)$", text)
         if ab:
             parts.setdefault("Abstract", []).append(("par", ab.group(1)))
             continue
         if it:
             parts.setdefault("Index Terms", []).append(("par", it.group(1)))
             continue
-        if text.startswith("[TODO: authors]"):
+        if text.startswith("[TODO: authors"):
             parts.setdefault("Authors", []).append(("par", text))
             continue
         if re.match(r"^\* ", line):
@@ -385,7 +422,8 @@ def diff(a: list[str], b: list[str]) -> list[tuple[list[str], list[str]]]:
 # (item of the task, label, sentences before, sentences now): the changes made on purpose, text as reduced (see the
 # module docstring; headings as "§ <title>", captions as "[TABLE I] <sentence>"). Items: the IEEE DG 2027 task of
 # 2026-12-10 - 1 layout, 2 title, 3 abstract and the M+S sentence, 4 abbreviations, 5 structure; 7 final fields
-# (authors, repository URL, no TODO left), the same day.
+# (authors, repository URL, no TODO left), the same day. Task of 2026-12-11: 11.12/1 - the author's edits in
+# paper/source/doc_copy_2026-12-11.md.
 CHANGES: list[tuple[str, str, list[str], list[str]]] = [
     ("1, 7", "авторы: блок шаблона на двух авторов, заполнен (без ORCID)", ["[TODO: authors]"],
      ["Kirill Selivankin School of Artificial Intelligence and Data Science Astana IT University Astana, Kazakhstan "
@@ -400,9 +438,9 @@ CHANGES: list[tuple[str, str, list[str], list[str]]] = [
     ("1", "ключевые слова через точку с запятой (Keywords вместо Index Terms)",
      ["Coding agents, trajectories, triage, self-assessment, transfer"],
      ["coding agents; trajectories; triage; self-assessment; transfer"]),
-    ("2", "название без символов", ["Can We Trust 'Done'?",
-                                    "What a Coding Agent's Trajectory Says About Its Submitted Patch—and What It Does Not"],
-     ["Trajectory Structure and the Veracity of Task Completion by LLM Coding Agents"]),
+    ("2; 11.12/1", "название без символов; затем название из документа автора",
+     ["Can We Trust 'Done'?", "What a Coding Agent's Trajectory Says About Its Submitted Patch—and What It Does Not"],
+     ["Predicting Patch Outcomes from Coding Agent Trajectories on SWE-bench Verified"]),
     ("3", "аннотация, второе предложение: добавлен AUROC M+S; precision и лифт — обычными числами",
      ["In the highest-risk tenth, a score based on model identity and trajectory structure reaches precision 0.603 "
       "[0.542; 0.658], a lift of 1.89 over the base rate."],
@@ -413,11 +451,11 @@ CHANGES: list[tuple[str, str, list[str], list[str]]] = [
      ["With model identity kept, replacing length with structure changes the area under the receiver operating "
       "characteristic curve (AUROC) by +0.003 [−0.003; +0.009]."],
      ["With model identity kept, replacing length with structure changes AUROC by 0.003."]),
-    ("3", "аннотация: интервал убран",
+    ("3; 11.12/1", "аннотация: интервал убран; затем два предложения из документа автора (Qwen3-32B назван)",
      ["With a separate predictor trained for each agent model, AUROC for finished retries of the same task is 0.510 "
       "[0.459; 0.557] for devstral-2512, and both models' intervals include chance."],
-     ["With a separate predictor trained for each agent model, AUROC for finished retries of the same task is 0.510 "
-      "for devstral-2512, and both models' intervals include chance."]),
+     ["When we trained a separate predictor for each agent model, the intervals for ranking finished retries of the "
+      "same task included chance for both devstral-2512 and Qwen3-32B.", "For devstral-2512, AUROC was 0.510."]),
     ("3", "аннотация: интервал убран",
      ["Asked how likely its patch was to pass, devstral-2512 reached AUROC 0.551 [0.520; 0.584] on all finished pairs."],
      ["Asked how likely its patch was to pass, devstral-2512 reached AUROC 0.551 on all finished pairs."]),
@@ -468,6 +506,52 @@ CHANGES: list[tuple[str, str, list[str], list[str]]] = [
     ("5", "заголовки абзацев: «Features and models.» стал заголовком III-B; бывший раздел Data and Code Availability — "
           "абзац III-C с заголовком в строку", ["Features and models."], ["Data and code availability."]),
     ("5", "NEW-LINK: связка перед ограничениями в IV-E", [], ["Several limitations qualify these results."]),
+    ("11.12/1", "III-C: D — ориентир сложности задачи, не потолок",
+     ["It serves as a diagnostic ceiling and requires outcomes that would be unavailable on an unseen task."],
+     ["We use D as a reference for task difficulty.",
+      "Computing it requires outcomes that would be unavailable on an unseen task."]),
+    ("11.12/1", "III-C: правило выбора в сравнении с законченной попыткой", [],
+     ["In the finished-attempt comparison, both rules choose among finished submissions whenever the subset contains "
+      "one."]),
+    ("11.12/1", "IV-A: что показывает D",
+     ["This is a diagnostic ceiling because those outcomes would be unavailable for a new issue."],
+     ["This comparison shows how much ranking information other models' outcomes provide about task difficulty.",
+      "Those outcomes would be unavailable for a new issue."]),
+    ("11.12/1", "подпись к таблице I: без «serves as a ceiling»",
+     ["[TABLE I] D estimates task difficulty from other models' outcomes on that task and serves as a ceiling."],
+     ["[TABLE I] D estimates task difficulty from other models' outcomes on that task."]),
+    ("11.12/1", "подпись к рис. 1 сокращена",
+     ["[Fig. 1] Within-unit AUROC for repeated attempts in the two ASSERT-KTH settings.",
+      "[Fig. 1] On all devstral-2512 pairs, the interval for the gain over the unfinished-attempt flag includes zero.",
+      "[Fig. 1] Across both settings, the gain clears zero only with pooled training.",
+      "[Fig. 1] On finished pairs, neither setting on its own rules out chance for structure alone (devstral-2512, "
+      "within-setting training, 0.510 [0.459; 0.557]).",
+      "[Fig. 1] Across both settings, AUROC is 0.534 [0.503; 0.563] with pooled training and 0.503 [0.471; 0.533] "
+      "with within-setting training.",
+      "[Fig. 1] Including the agent's check outcomes gives S+O an AUROC of 0.549 [0.502; 0.593] on finished "
+      "devstral-2512 pairs under within-setting training."],
+     ["[Fig. 1] Within-unit AUROC for repeated attempts by devstral-2512 and Qwen3-32B on ASSERT-KTH.",
+      "[Fig. 1] Finished pairs contain two attempts that ended with a final agent message and no tool call.",
+      "[Fig. 1] Across both settings, structure alone gave an AUROC of 0.534 [0.503; 0.563] on finished pairs with "
+      "pooled training and 0.503 [0.471; 0.533] with within-setting training."]),
+    ("11.12/1", "IV-C: что могла обнаружить проверка",
+     ["The audit could detect only differences larger than 24 pp, leaving the corrected association uncertain."],
+     ["The audit could detect only large differences, above about 24 pp, and both corrected intervals included zero."]),
+    ("11.12/1", "благодарность: аннотирование и метки",
+     ["The first author was the sole human annotator and personally reviewed every message in the success-claim audit.",
+      "The main audit used the labels proposed by Claude, which the first author subsequently reviewed and retained."],
+     ["The first author carried out all human annotation for the success-claim audit.",
+      "Section IV-C describes the labels used for the corrected estimates in Table II."]),
+    ("11.12/1", "благодарность: перечень разделов",
+     ["During writing, the first author used both tools to develop and revise draft passages."],
+     ["The first author used both tools to draft and revise passages in the Abstract, Introduction, Related Work, "
+      "Methods, Results and Discussion, and Conclusion."]),
+]
+# (item, label, table, row before, row now): changed table cells, made on purpose.
+CELL_CHANGES: list[tuple[str, str, str, list[str], list[str]]] = [
+    ("11.12/1", "таблица I: подпись строки D", "TABLE I",
+     ["D (ceiling)", "0.926 [0.912; 0.936]", "—", "0.972 [0.957; 0.983]", "0.305"],
+     ["D (task difficulty)", "0.926 [0.912; 0.936]", "—", "0.972 [0.957; 0.983]", "0.305"]),
 ]
 
 
@@ -565,6 +649,12 @@ def against(rev: str) -> int:
             missing.append((item, label))
     cells = [(lab, r1, r2) for lab in sorted(set(tab_old) | set(tab_now))
              for r1, r2 in zip(tab_old.get(lab, []), tab_now.get(lab, [])) if r1 != r2]
+    for item, label, lab, r1, r2 in CELL_CHANGES:
+        if (lab, r1, r2) in cells:
+            cells.remove((lab, r1, r2))
+            hits.append((item, label, [f"{lab}: {' | '.join(r1)}"], [f"{lab}: {' | '.join(r2)}"]))
+        else:
+            missing.append((item, label))
     cells += [(lab, "строк", f"{len(tab_old.get(lab, []))} → {len(tab_now.get(lab, []))}")
               for lab in sorted(set(tab_old) | set(tab_now)) if len(tab_old.get(lab, [])) != len(tab_now.get(lab, []))]
     errors = len(rest_old) + len(rest_now) + len(missing) + len(cells)
@@ -578,12 +668,14 @@ def against(rev: str) -> int:
            "Каждое оставшееся расхождение должно быть одним из намеренных изменений (`CHANGES` в "
            "`src/paper_text_transfer.py`) с номером пункта задачи IEEE DG 2027 от 10.12.2026: 1 — оформление, "
            "2 — название, 3 — аннотация и предложение об AUROC `M+S`, 4 — сокращения, 5 — структура; 7 — финальные "
-           "поля (авторы, URL репозитория, ни одного TODO). Сверка с "
-           "документом автора — `paper/TEXT_TRANSFER.md` (текст до изменений по шаблону IEEE DG 2027).", "",
+           "поля (авторы, URL репозитория, ни одного TODO); задача от 11.12.2026: 11.12/1 — правки автора по документу "
+           "`paper/source/doc_copy_2026-12-11.md` (`refs.bib` — в таблице литературы ниже). Сверка с документом "
+           "автора — `paper/TEXT_TRANSFER.md`.", "",
            f"**Итог: {'всё сходится' if errors == 0 else f'неучтённых расхождений: {errors}'}.**", "",
            f"- Предложений и заголовков: было {len(seq_old)}, стало {len(seq_now)}; общих {len(seq_old) - len(only_old)}"
            f"; перенесено в другой раздел (предложений): {sum(moved.values())}.",
-           f"- Намеренных изменений: {len(hits)} из {len(CHANGES)}; не найдено в тексте: {len(missing)}; "
+           f"- Намеренных изменений: {len(hits)} из {len(CHANGES) + len(CELL_CHANGES)}; не найдено в тексте: "
+           f"{len(missing)}; "
            f"неучтённых: было {len(rest_old)}, стало {len(rest_now)}; ячеек таблиц изменено: {len(cells)}.", "",
            "## Перенос между разделами", "", "| было | стало | предложений |", "|---|---|---|"]
     out += [f"| {a} | {b} | {n} |" for (a, b), n in moved.items()] + [""]
@@ -616,7 +708,8 @@ def against(rev: str) -> int:
             f"неполных списков при числе авторов меньше шести: {bib_err}.", ""]
     errors += bib_err
     (PAPER / "TEXT_CHANGES.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
-    print(f"sentences {len(seq_old)} -> {len(seq_now)}; moved {sum(moved.values())}; changes {len(hits)}/{len(CHANGES)}"
+    print(f"sentences {len(seq_old)} -> {len(seq_now)}; moved {sum(moved.values())}; changes {len(hits)}/"
+          f"{len(CHANGES) + len(CELL_CHANGES)}"
           f"; unexplained {len(rest_old)}/{len(rest_now)}; cells {len(cells)}; bib titles changed "
           f"{sum(1 for k in bib_now if bib_old.get(k, {}).get('title') != bib_now[k].get('title'))}; errors {errors}")
     return 0 if errors == 0 else 1
@@ -720,7 +813,7 @@ def main(argv: list[str]) -> int:
              for name, x, y, lab in allowed_hit] or ["- нет"]) + [""]
     out += ["## Прочие расхождения", ""] + (details or ["- нет", ""])
     out.insert(4, f"**Итог: {'текст совпадает' if errors == 0 else f'расхождений: {errors}'}"
-                  f"{f'; допустимых (A, B): {len(allowed_hit)}' if allowed_hit else ''}.**")
+                  f"{f'; допустимых: {len(allowed_hit)}' if allowed_hit else ''}.**")
     out.insert(5, "")
     (PAPER / "TEXT_TRANSFER.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print(f"parts {len(names)}; references {len(md_refs)} (by title {len(md_refs) - ref_err}, renumbered in PDF "
