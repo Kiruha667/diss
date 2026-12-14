@@ -57,6 +57,13 @@ def test_mask_line_emails_and_identifiers():
     assert "42" in pc.mask_line("we drew 42 resamples")             # a plain number stays visible
 
 
+def test_display_math_constants_only():
+    tex = ("Inline $\\tfrac{1}{2}$ counts.\n\\begin{equation}\nA=\\tfrac{1}{2}[a=b]+(1-y)^{-1},\\ \\pi^2/3,\\ "
+           "\\mathcal{N}(0,\\sigma^2),\\ q=0.10,\\ k=5\n\\end{equation}\n% \\begin{equation} 7 \\end{equation}\n")
+    got = [n for _, _, n, _ in pc.bare_numbers(tex, "x.tex")]
+    assert got == ["1", "2", "0.10", "5"]          # inline math is prose; 0.10 and 5 are numbers in a formula too
+
+
 def test_check_reports_and_fixes(tmp_path):
     root = make_tree(tmp_path)
     rep = pc.check(root, fix=True)

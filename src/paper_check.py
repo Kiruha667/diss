@@ -13,6 +13,9 @@ What is checked, in paper/sections/*.tex:
 2. numbers in the printed text outside \\numsrc: comments, \\numsrc, the arguments of \\cite, \\ref, \\label, \\url,
    \\includegraphics, \\begin/\\end (and tabular column specs), optional arguments, section numbers, years, arXiv ids,
    dates and identifiers with digits (E15, T1, C3, Qwen3-32B, Opus 4.5) are masked; every number left is an error.
+   In display formulas (equation, align, gather, multline) the numerals 0, 1, 2 and 3 standing alone are constants of
+   the mathematics (1/2, 1 - y, pi^2/3, N(0, s^2)) and are masked too; any other number there is an error like in
+   the prose, and inline $...$ math is prose.
 3. every \\cite key is in paper/refs.bib; keys that paper_kit/02_related_work.md assigns to the dissertation only are
    warnings.
 4. paper/refs.bib and paper/figures/ are copies of paper_kit/references.bib and paper_kit/figures/.
@@ -222,10 +225,25 @@ def mask_line(s: str) -> str:
     return s
 
 
+DISPLAY_MATH = re.compile(r"\\begin\{(equation|align|gather|multline)(\*?)\}(.*?)\\end\{\1\2\}", flags=re.S)
+MATH_CONSTANT = re.compile(r"(?<![\w.])[0-3](?![\w.])")
+
+
+def mask_math_constants(printed: str, text: str) -> str:
+    """printed with the standalone numerals 0-3 of display formulas blanked (offsets of text and printed agree)."""
+    chars = list(printed)
+    for m in DISPLAY_MATH.finditer(text):
+        if comment_start(text, m.start()) is not None:
+            continue
+        for c in MATH_CONSTANT.finditer(printed, m.start(3), m.end(3)):
+            chars[c.start()] = " "
+    return "".join(chars)
+
+
 def bare_numbers(text: str, file: str) -> list[tuple[str, int, str, str]]:
     out = []
     src_lines = text.splitlines()
-    for i, line in enumerate(printed_text(text).splitlines(), 1):
+    for i, line in enumerate(mask_math_constants(printed_text(text), text).splitlines(), 1):
         for m in NUM.finditer(mask_line(line).replace("−", "-")):
             out.append((file, i, m.group(0).strip(), src_lines[i - 1].strip()[:120]))
     return out

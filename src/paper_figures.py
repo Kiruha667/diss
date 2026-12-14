@@ -1,7 +1,8 @@
 """Figures of the paper kit (paper_kit/10_figures_tables.md) from outputs/ only; no model fitting, no API calls.
 
-  python -m src.paper_figures  -> paper_kit/figures/fig1_triage.{pdf,png}, fig2_run_level.{pdf,png},
-                                   fig3_variance.{pdf,png}, fig4_self_assessment.{pdf,png}
+  python -m src.paper_figures  -> paper_kit/figures/fig0_pipeline.png (the scheme of the method, no data),
+                                   fig1_triage.{pdf,png}, fig2_run_level.{pdf,png}, fig3_variance.{pdf,png},
+                                   fig4_self_assessment.{pdf,png}
 
 Colors: the reference categorical palette of the dataviz method (slots 1-4, light mode, fixed order); ceilings and
 bases carry hatching and direct labels, so no figure depends on color alone (print, grayscale).
@@ -135,8 +136,44 @@ def fig4_self_assessment() -> None:
     _save(fig, "fig4_self_assessment")
 
 
+def fig0_pipeline() -> None:
+    """Scheme of the method (no data): log -> phases from commands -> feature blocks -> logistic regression -> risk ->
+    pooled, within-task and within-unit evaluation. Two rows, read left to right, then right to left."""
+    from matplotlib.patches import FancyBboxPatch
+
+    bw, bh, gx, gy = 1.06, 0.56, 0.16, 0.18
+    w, h = 3 * bw + 2 * gx, 2 * bh + gy
+    fig = plt.figure(figsize=(w, h))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, w)
+    ax.set_ylim(0, h)
+    ax.axis("off")
+    boxes = [(0, 1, "Trajectory log\nof a submitted run"), (1, 1, "Phase of each step\nfrom its command"),
+             (2, 1, "Blocks: structure S,\ncheck outcomes O;\nalso model M,\nlength LEN, steps N"),
+             (2, 0, "Logistic regression\n(task-grouped folds)"), (1, 0, "Risk that the issue\nstays unresolved"),
+             (0, 0, "Evaluation: pooled,\nwithin-task,\nwithin-unit")]
+    centers = []
+    for col, row, text in boxes:
+        x0, y0 = col * (bw + gx), row * (bh + gy)
+        ax.add_patch(FancyBboxPatch((x0 + 0.02, y0 + 0.02), bw - 0.04, bh - 0.04,
+                                    boxstyle="round,pad=0,rounding_size=0.05", fc="white", ec=INK2, lw=0.7))
+        ax.text(x0 + bw / 2, y0 + bh / 2, text, ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.15)
+        centers.append((x0, y0))
+    arrow = dict(arrowstyle="-|>", color=INK2, lw=0.8, mutation_scale=7, shrinkA=0, shrinkB=0)
+    for (xa, ya), (xb, yb) in zip(centers, centers[1:]):
+        if ya == yb and xb > xa:      # left to right
+            ax.annotate("", (xb + 0.02, yb + bh / 2), (xa + bw - 0.02, ya + bh / 2), arrowprops=arrow)
+        elif ya == yb:                # right to left
+            ax.annotate("", (xb + bw - 0.02, yb + bh / 2), (xa + 0.02, ya + bh / 2), arrowprops=arrow)
+        else:                         # down
+            ax.annotate("", (xb + bw / 2, yb + bh - 0.02), (xa + bw / 2, ya + 0.02), arrowprops=arrow)
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / "fig0_pipeline.png", facecolor="white")  # PNG at 300 dpi only: the paper includes the PNG
+    plt.close(fig)
+
+
 def main() -> None:
-    for f in (fig1_triage, fig2_run_level, fig3_variance, fig4_self_assessment):
+    for f in (fig0_pipeline, fig1_triage, fig2_run_level, fig3_variance, fig4_self_assessment):
         f()
         print("ok", f.__name__)
 

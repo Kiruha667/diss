@@ -4,7 +4,7 @@
 
 **Итог: всё сходится.**
 
-- `\numsrc`: 125; ключ есть в индексе: 125; значение совпало с записью: 125 (текст точно — 115, числа точно, слова переведены — 10); не совпало: 0; неизвестных ключей: 0.
+- `\numsrc`: 124; ключ есть в индексе: 124; значение совпало с записью: 124 (текст точно — 114, числа точно, слова переведены — 10); не совпало: 0; неизвестных ключей: 0.
 - Устаревших номеров строк индекса: 0.
 - Чисел в тексте без `\numsrc`: 0.
 - Ключей `\cite`: 26; нет в `paper/refs.bib`: 0; по `02_related_work.md` — только для диссертации: 0.
@@ -23,11 +23,6 @@
 | `paper/sections/00_front.tex:18` | `e15.diff.MS_MLEN.ne.point` | 0.003 | 0.003 | текст точно |
 | `paper/sections/00_front.tex:18` | `e15k.dev.s2.ff.point` | 0.510 | 0.510 | текст точно |
 | `paper/sections/00_front.tex:18` | `e16.all.point` | 0.551 | 0.551 | текст точно |
-| `paper/sections/01_introduction.tex:24` | `e15.lift.ne` | $1.89$ | 1.89 | текст точно |
-| `paper/sections/01_introduction.tex:24` | `e15.ne.MS.p10` | $0.603\,[0.542;\,0.658]$ | 0.603 [0.542; 0.658] | текст точно |
-| `paper/sections/01_introduction.tex:24` | `e15.diff.MS_MLEN.ne` | $+0.003\,[-0.003;\,+0.009]$ | +0.003 [−0.003; +0.009] | текст точно |
-| `paper/sections/01_introduction.tex:24` | `e15k.dev.s2.ff` | $0.510\,[0.459;\,0.557]$ | 0.510 [0.459; 0.557] | текст точно |
-| `paper/sections/01_introduction.tex:24` | `e16.all` | $0.551\,[0.520;\,0.584]$ | 0.551 [0.520; 0.584] | текст точно |
 | `paper/sections/03_methods.tex:18` | `e15.ne.runs` | 7\,732 | 7 732 | текст точно |
 | `paper/sections/03_methods.tex:18` | `e0.tasks` | 500 | 500 | текст точно |
 | `paper/sections/03_methods.tex:18` | `e15.ne.base` | 0.319 | 0.319 | текст точно |
@@ -39,21 +34,25 @@
 | `paper/sections/03_methods.tex:21` | `e8.qwen.runs` | 4247 | 4247 | текст точно |
 | `paper/sections/03_methods.tex:21` | `e8.dev.runs` | 4978 | 4978 | текст точно |
 | `paper/sections/03_methods.tex:24` | `e14.ne.runs` | 984 | 984 | текст точно |
-| `paper/sections/03_methods.tex:31` | `rev.s20` | 20 | 20 | текст точно |
-| `paper/sections/03_methods.tex:31` | `rev.s21` | 21 | 21 | текст точно |
-| `paper/sections/03_methods.tex:31` | `e10.o19` | 19 | 19 признаков | числа точно |
-| `paper/sections/03_methods.tex:31` | `m.lr.C` | $C = 1$ | C=1 | текст точно |
-| `paper/sections/03_methods.tex:31` | `e0.folds` | 5 | 5 | текст точно |
-| `paper/sections/03_methods.tex:31` | `m.folds.t1` | 5 | 5 | текст точно |
-| `paper/sections/03_methods.tex:31` | `m.folds.t2` | 5 | n_splits=5 | числа точно |
-| `paper/sections/03_methods.tex:42` | `e15k.k` | $k = 5$ | k = 5 | текст точно |
-| `paper/sections/03_methods.tex:42` | `e9.nsub` | 200 | 200 | текст точно |
-| `paper/sections/03_methods.tex:46` | `e16.pairs.all` | 1\,475 | 1 475 | текст точно |
-| `paper/sections/03_methods.tex:46` | `e16.pairs.new` | 595 | 595 | текст точно |
-| `paper/sections/03_methods.tex:46` | `kth.temp` | 0.6 | 0.6 | текст точно |
-| `paper/sections/03_methods.tex:46` | `e16.temp` | 0 | temperature 0 | числа точно |
-| `paper/sections/03_methods.tex:50` | `e15.ci` | 95\% | 95%, кластерный бутстрэп по задачам | числа точно |
-| `paper/sections/03_methods.tex:50` | `e8.boot` | 1000 resamples with seed 42 | 1000 выборок, seed 42 | числа точно |
+| `paper/sections/03_methods.tex:48` | `kth.runs_per_task` | 10 | 10 | текст точно |
+| `paper/sections/03_methods.tex:48` | `e8.dev.runs` | 4978 | 4978 | текст точно |
+| `paper/sections/03_methods.tex:49` | `e8.qwen.runs` | 4247 | 4247 | текст точно |
+| `paper/sections/03_methods.tex:51` | `e14.ne.runs` | 984 | 984 | текст точно |
+| `paper/sections/03_methods.tex:61` | `rev.s20` | 20 | 20 | текст точно |
+| `paper/sections/03_methods.tex:61` | `rev.s21` | 21 | 21 | текст точно |
+| `paper/sections/03_methods.tex:61` | `e10.o19` | 19 | 19 признаков | числа точно |
+| `paper/sections/03_methods.tex:73` | `m.lr.C` | $C = 1$ | C=1 | текст точно |
+| `paper/sections/03_methods.tex:73` | `e0.folds` | 5 | 5 | текст точно |
+| `paper/sections/03_methods.tex:73` | `m.folds.t1` | 5 | 5 | текст точно |
+| `paper/sections/03_methods.tex:73` | `m.folds.t2` | 5 | n_splits=5 | числа точно |
+| `paper/sections/03_methods.tex:118` | `e15k.k` | $k = 5$ | k = 5 | текст точно |
+| `paper/sections/03_methods.tex:118` | `e9.nsub` | 200 | 200 | текст точно |
+| `paper/sections/03_methods.tex:142` | `e16.pairs.all` | 1\,475 | 1 475 | текст точно |
+| `paper/sections/03_methods.tex:142` | `e16.pairs.new` | 595 | 595 | текст точно |
+| `paper/sections/03_methods.tex:142` | `kth.temp` | 0.6 | 0.6 | текст точно |
+| `paper/sections/03_methods.tex:142` | `e16.temp` | 0 | temperature 0 | числа точно |
+| `paper/sections/03_methods.tex:146` | `e15.ci` | 95\% | 95%, кластерный бутстрэп по задачам | числа точно |
+| `paper/sections/03_methods.tex:146` | `e8.boot` | 1000 resamples with seed 42 | 1000 выборок, seed 42 | числа точно |
 | `paper/sections/04a_pooled_signal.tex:13` | `e15.ne.runs` | $7\,732$ | 7 732 | текст точно |
 | `paper/sections/04a_pooled_signal.tex:13` | `e15.ne.D` | $0.926\,[0.912;\,0.936]$ | 0.926 [0.912; 0.936] | текст точно |
 | `paper/sections/04a_pooled_signal.tex:13` | `e15.diff.MS_M.within.ne` | $-0.077\,[-0.098;\,-0.057]$ | −0.077 [−0.098; −0.057] | текст точно |
