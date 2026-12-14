@@ -12,7 +12,7 @@
 \label{sec:problem-data}
 
 % Evidence: paper_kit/04_methods.md, Section 1; paper_kit/02_related_work.md, Section 1.
-For task $x$ and agent--model combination $m$, let $\tau$ denote the complete log of the run that produced a submitted patch. At submission we estimate the risk that the issue remains unresolved. The hidden benchmark tests supply the outcome label. The predictor sees neither those tests nor the reference patch and has access to the full trajectory, unlike a predictor that uses only a prefix of the run~\cite{shi2026hardissue}.
+For task $x$ and agent--model combination $m$, let $\tau$ denote the complete log of the run that produced a submitted patch. At submission we estimate the risk that the issue remains unresolved. The hidden benchmark tests supply the outcome label. The predictor sees neither those tests nor the reference patch and has access to the full trajectory, unlike a predictor that uses only a prefix of the run~\cite{shi2026hardissue}. Fig.~\ref{fig:pipeline} summarizes the pipeline, and Table~\ref{tab:combos} lists the combinations, settings, and held-out models.
 
 % Evidence: paper_kit/03_data.md, Section 1. Primary population P_ne.
 We use SWE-bench Verified~\cite{jimenez2024swebench,openai2024sweverified} runs from the SWE-bench bash-only leaderboard~\cite{swebench2026bashonly}. They were collected with mini-SWE-agent~\cite{minisweagent2025}, a scaffold in the SWE-agent project~\cite{yang2024sweagent}. The main sample contains \numsrc{e15.ne.runs@L66}{7\,732} submitted nonempty patches on \numsrc{e0.tasks@L18}{500} tasks. The unresolved proportion is \numsrc{e15.ne.base@L65}{0.319}. The \numsrc{e0.combos@L16}{16} agent--model combinations split evenly between scaffold generations (\numsrc{e13.gen.k@L42}{8} each). The two generations, v1.x and v2.0.0, record runs in different formats. We exclude runs without a submission. We also exclude \numsrc{e15.empty.n@L105}{132} submitted empty patches, all unresolved, from the main sample. The success-claim audit in Section~\ref{sec:words} draws from all \numsrc{e15.all.runs@L101}{7\,864} submitted runs.
@@ -21,7 +21,7 @@ We use SWE-bench Verified~\cite{jimenez2024swebench,openai2024sweverified} runs 
 ASSERT-KTH~\cite{assertkth2026artifacts,bjarnason2026randomness} provides repeated runs of nano-agent. Each \emph{setting} pairs that scaffold with one model and was run \numsrc{kth.runs_per_task@L186}{10} times per task. Qwen3-32B contributes \numsrc{e8.qwen.runs@L197}{4247} labeled attempts and devstral-2512 contributes \numsrc{e8.dev.runs@L196}{4978}. A unit comprises the attempts from one setting on one task. We classify an attempt as \emph{finished} if its last message comes from the agent and contains no tool call. All other endings count as \emph{cut-off}. We excluded DeepSWE-Preview because its outcome files named a different scaffold, assigned labels to missing patches, and gave conflicting labels to identical patches.
 
 % Evidence: paper_kit/03_data.md, Sections 3--4. Paper population: the Opus set without its one empty patch.
-For transfer we held out \numsrc{e14.ne.runs@L56}{984} submitted runs with nonempty patches from Claude Opus 4.5 (high reasoning effort) and Claude Opus 4.6. Both use the newer log format. A known source of label noise is the external service on which some \texttt{psf/requests} tests depend. Table~\ref{tab:combos} lists the combinations, settings, and held-out models.
+For transfer we held out \numsrc{e14.ne.runs@L56}{984} submitted runs with nonempty patches from Claude Opus 4.5 (high reasoning effort) and Claude Opus 4.6. Both use the newer log format. A known source of label noise is the external service on which some \texttt{psf/requests} tests depend.
 
 % Task of 2026-12-14 (methods-formal), item A2. Leaderboard names as in data/demo/runs.parquet (model; agent version
 % with a "v" prefix). Counts per combination of submitted nonempty patches are in no report (reports/E13_REPORT.md,
@@ -58,19 +58,7 @@ devstral-small-2512 (v1.17.2) & minimax-m2.5@high \\
 
 % Evidence: paper_kit/04_methods.md, Sections 2--3; paper_kit/13_glossary.md.
 % The same C on the repeated runs: key m.lr.C.kth (reports/E8_PROTOCOL.md); in code: code.lr.C, code.lr.C.kth.
-The structure block $S$ records length, the shares of steps devoted to edits, verification, and other actions, transitions between phases, repeated commands, nonzero return codes, and activity after the last edit. It has \numsrc{rev.s20@L256}{20} distinct features in \numsrc{rev.s21@L257}{21} columns because two columns coincide. We assign phases from commands and count an attempted edit even if it is rejected or fails. $M$ identifies the agent--model combination, $LEN$ contains length features, and $N$ is the natural logarithm of one plus the number of steps in the log. The \numsrc{e10.o19@L26}{19} features in $O$ record outcomes of the agent's own checks, including checks whose outcome is unknown. We standardize the inputs and fit logistic regression with scikit-learn~\cite{pedregosa2011sklearn}. For a log $\tau$ the predicted risk and the fitted coefficients are
-% Task of 2026-12-14 (methods-formal), item A1 (1): src/e15_consolidation.py:158 and :161 (StandardScaler fitted on
-% the training fold, LogisticRegression(C=1.0)); src/e7_sources.py:164-169; src/e8_repeats.py:194-199
-% (make_pipeline(StandardScaler(), LogisticRegression(C=1.0))); y = 1 - resolved, src/e15_consolidation.py:115.
-\begin{equation}
-\begin{aligned}
-\hat r(\tau)&=\sigma\bigl(w^\top z(\tau)+b\bigr),\qquad \sigma(u)=(1+e^{-u})^{-1},\\
-(\hat w,\hat b)&=\arg\min_{w,b}\ \tfrac{1}{2}\,w^\top w-C\sum\nolimits_{i\in\mathcal{T}}\ell_i,\\
-\ell_i&=y_i\log\hat r(\tau_i)+(1-y_i)\log\bigl(1-\hat r(\tau_i)\bigr),
-\end{aligned}
-\label{eq:lr}
-\end{equation}
-where $z(\tau)$ is the feature vector of $\tau$ standardized with the mean and standard deviation of the training fold $\mathcal{T}$, $y_i$ marks an unresolved outcome of run $i$, and the intercept $b$ is not penalized. \texttt{GroupKFold} keeps every run of a given task in the same fold, so no training run shares a task with the held-out runs. For repeated attempts, \emph{pooled training} fits a single predictor to both settings, and \emph{within-setting training} fits a separate predictor to each. All logistic regressions use L2 regularization with \numsrc{m.lr.C@L61}{$C = 1$} and no tuning. We use \numsrc{e0.folds@L22}{5} task-grouped folds on the leaderboard, \numsrc{m.folds.t1@L62}{5} in pooled training on repeated runs, and \numsrc{m.folds.t2@L216}{5} per setting in within-setting training. Fig.~\ref{fig:pipeline} summarizes the pipeline.
+$M$ identifies the agent--model combination, and $LEN$ holds four length features, including the numbers of steps and edits. The structure block $S$ contains $LEN$ and adds the shares of steps devoted to edits, verification, and other actions, transitions between phases, repeated commands, nonzero return codes, and activity after the last edit. It has \numsrc{rev.s20@L256}{20} distinct features in \numsrc{rev.s21@L257}{21} columns because two columns coincide. We assign phases from commands and count an attempted edit even if it is rejected or fails. $N$ is the natural logarithm of one plus the number of steps in the log. The \numsrc{e10.o19@L26}{19} features in $O$ record outcomes of the agent's own checks, including checks whose outcome is unknown. We fit logistic regression with scikit-learn~\cite{pedregosa2011sklearn}: the risk of log $\tau$ is $\hat r(\tau)=\sigma(w^\top z(\tau)+b)$, where $z(\tau)$ holds the features standardized on the training fold, $y_i$ marks an unresolved run $i$, and the coefficients $w$ carry an L2 penalty with \numsrc{m.lr.C@L61}{$C = 1$}, without tuning; the intercept $b$ is not penalized. \texttt{GroupKFold} keeps every run of a given task in the same fold, so no training run shares a task with the held-out runs. For repeated attempts, \emph{pooled training} fits a single predictor to both settings, and \emph{within-setting training} fits a separate predictor to each. We use \numsrc{e0.folds@L22}{5} task-grouped folds on the leaderboard, \numsrc{m.folds.t1@L62}{5} in pooled training on repeated runs, and \numsrc{m.folds.t2@L216}{5} per setting in within-setting training.
 
 % Task of 2026-12-14 (methods-formal), item A3: scheme of the method, src/paper_figures.py (fig0_pipeline), PNG at
 % 300 dpi.
@@ -94,7 +82,7 @@ where $z(\tau)$ is the feature vector of $\tau$ standardized with the mean and s
 D(x,m)=\frac{1}{|R|}\sum_{i\in R}y_i,
 \label{eq:d}
 \end{equation}
-where $R=\{i: x_i=x,\ b(m_i)\neq b(m)\}$ and $b(m)$ is the model of $m$ without the suffix @high, so the runs of that model in both scaffold generations are left out together with the run itself. We use $D$ as a reference for task difficulty. Computing it requires outcomes that would be unavailable on an unseen task. We measure ranking by the area under the receiver operating characteristic curve (AUROC). Pooled AUROC compares unresolved runs with resolved runs across the sample~\cite{fawcett2006roc}. Within-task AUROC compares only pairs on the same issue, and within-unit AUROC also holds the setting fixed~\cite{esfandyaridoulabi2026disentangling}. For a set $\mathcal{P}$ of pairs $(i,j)$ in which run $i$ is unresolved and run $j$ resolved,
+where $R=\{i: x_i=x,\ b(m_i)\neq b(m)\}$ and $b(m)$ is the model of $m$ without the suffix @high, so the runs of that model in both scaffold generations are left out together with the run itself. We use $D$ as a reference for task difficulty; combined with other predictors, it is clipped away from zero and one and converted to log-odds. Computing it requires outcomes that would be unavailable on an unseen task. We measure ranking by the area under the receiver operating characteristic curve (AUROC). Pooled AUROC compares unresolved runs with resolved runs across the sample~\cite{fawcett2006roc}. Within-task AUROC compares only pairs on the same issue, and within-unit AUROC also holds the setting fixed~\cite{esfandyaridoulabi2026disentangling}. For a set $\mathcal{P}$ of pairs $(i,j)$ in which run $i$ is unresolved and run $j$ resolved,
 % Item A1 (3): src/e7_sources.py:180-184 (pooled, by ranks with ties averaged) and :192-200 (pairs per task, ties 1/2);
 % within-task = sum of concordant pairs / sum of pairs over tasks, src/e15_consolidation.py:174; within-unit, the
 % same over units (setting x task), src/e15_consolidation.py:366-380 and :401.
@@ -105,17 +93,7 @@ A(\mathcal{P})=\frac{1}{|\mathcal{P}|}\sum_{(i,j)\in\mathcal{P}}\Bigl([\hat r_i>
 where $[\cdot]$ is one if the condition holds and zero otherwise. Pooled AUROC uses all such pairs, within-task AUROC those with $x_i=x_j$, and within-unit AUROC those with $x_i=x_j$ and $m_i=m_j$, where $m$ is the setting for repeated runs. The pairs of all tasks or units form one pool, so each contributes in proportion to its number of pairs. For repeated runs we score all eligible pairs and then pairs in which both attempts finished. A flag for an unfinished attempt supplies a baseline that needs no training. Tied scores receive their expected contribution.
 
 % Evidence: paper_kit/04_methods.md, Section 5; paper_kit/06_results_run_level.md, Section 3.
-\emph{Applications and diagnostics.} At a fixed review budget, precision measures the fraction of flagged submissions that failed, and recall measures the fraction of all failures flagged. With $n$ runs, budget $K=\lceil qn\rceil$, and $v$ the $K$-th highest risk,
-% Item A1 (4): src/e15_consolidation.py:79-93 (top_k_hits, prec_at, recall_at; ties at the cut-off in random order,
-% in expectation), q = 0.10 at :179 and FRACS at :56.
-\begin{equation}
-\begin{aligned}
-h&=\sum\nolimits_{i:\hat r_i>v}y_i+(K-n_{>v})\,\bar y_{=v},\\
-\mathrm{P}@q&=h/K,\qquad \mathrm{R}@q=h\big/\sum\nolimits_i y_i,
-\end{aligned}
-\label{eq:prec}
-\end{equation}
-where $n_{>v}$ counts runs with risk above $v$ and $\bar y_{=v}$ is the unresolved share among runs tied at $v$. We report precision@10\% and recall@10\%, with $q$ a tenth. For best-of-$k$ selection we use \numsrc{e15k.k@L138}{$k = 5$} and draw \numsrc{e9.nsub@L217}{200} random subsets per task. We pick the lowest-risk attempt in each subset and report the change in the share of resolved picks, in percentage points (pp), relative to a random submitted attempt or a random finished attempt. For units $u\in U$ with subsets $\mathcal{S}_u$, the change against a random submitted attempt is
+\emph{Applications and diagnostics.} At a fixed review budget, precision measures the fraction of flagged submissions that failed, and recall measures the fraction of all failures flagged. For a budget of $K=\lceil qn\rceil$ of $n$ runs, $\mathrm{P}@q=h/K$ and $\mathrm{R}@q=h/\sum_i y_i$, where $h$ counts unresolved runs among the $K$ highest-risk ones and ties at the cut-off count in expectation. We report precision@10\% and recall@10\%, with $q$ a tenth. For best-of-$k$ selection we use \numsrc{e15k.k@L138}{$k = 5$} and draw \numsrc{e9.nsub@L217}{200} random subsets per task. We pick the lowest-risk attempt in each subset and report the change in the share of resolved picks, in percentage points (pp), relative to a random submitted attempt or a random finished attempt. For units $u\in U$ with subsets $\mathcal{S}_u$, the change against a random submitted attempt is
 % Item A1 (4), best-of-k: subsets src/e9_best_of_k.py:133-138 (first k of random permutations of the 10 attempts,
 % N_SUB = 200 at :37); rules src/e15_consolidation.py:433-453 (lowest risk among submitted, ties averaged; no
 % submitted attempt -> both rules give the subset mean); mean over units and difference x 100, :475-494.
@@ -123,19 +101,18 @@ where $n_{>v}$ counts runs with risk above $v$ and $\bar y_{=v}$ is the unresolv
 \Delta=\frac{1}{|U|}\sum_{u\in U}\frac{1}{|\mathcal{S}_u|}\sum_{S\in\mathcal{S}_u}\Bigl(\bar s\bigl(\arg\min_{i\in S^{+}}\hat r_i\bigr)-\bar s(S^{+})\Bigr),
 \label{eq:gain}
 \end{equation}
-where $s_i$ marks a resolved attempt, $S^{+}$ holds the submitted attempts of $S$, and $\bar s$ averages $s$ over a set, over tied minima in the first term. A subset without submitted attempts contributes zero. In the finished-attempt comparison, both rules choose among finished submissions whenever the subset contains one. A mixed logistic model separates latent outcome variance into setting, task, task--setting, and attempt components~\cite{nakagawa2013r2}. For attempt $\ell$ of setting $m$ on task $x$,
+where $s_i$ marks a resolved attempt, $S^{+}$ holds the submitted attempts of $S$, and $\bar s$ averages $s$ over a set, over tied minima in the first term. A subset without submitted attempts contributes zero, and we report $\Delta$ multiplied by one hundred. In the finished-attempt comparison, both rules choose among finished submissions whenever the subset contains one. A mixed logistic model separates latent outcome variance into setting, task, task--setting, and attempt components~\cite{nakagawa2013r2}. For attempt $\ell$ of setting $m$ on task $x$,
 % Item A1 (5): src/e15_consolidation.py:545-554 (likelihood, nested Gauss-Hermite quadrature), :557-565 (maximum
 % likelihood, L-BFGS-B), :581-588 (latent shares: weights = attempts per setting, pi^2/3 for the attempt), :568-578 and
 % :638 (one setting: mu + u_x; attempt share).
 \begin{equation}
 \begin{gathered}
 \operatorname{logit}\Pr(y_{xm\ell}=1)=\mu_m+a_x+c_{xm},\\
-a_x\sim\mathcal{N}(0,\sigma_a^2),\quad c_{xm}\sim\mathcal{N}(0,\sigma_c^2),\\
-V=V_\mu+\sigma_a^2+\sigma_c^2+\pi^2/3,\quad V_\mu=\sum\nolimits_m w_m(\mu_m-\bar\mu)^2,
+V=V_\mu+\sigma_a^2+\sigma_c^2+\pi^2/3,
 \end{gathered}
 \label{eq:glmm}
 \end{equation}
-where $w_m$ is the share of attempts from setting $m$, $\bar\mu=\sum_m w_m\mu_m$, and the last term of $V$ is the variance of the standard logistic distribution, the attempt component. A component's share is its variance divided by $V$. We fit the model by maximum likelihood with Gauss--Hermite quadrature over $a_x$ and $c_{xm}$. Fitted to one setting, the model has a single task effect, and the attempt share is the logistic variance over its sum with the variance of that effect. We also estimate variance shares on the observed scale. Disagreements between labels for byte-identical patches give an estimate of evaluation noise and the corresponding within-unit AUROC ceiling.
+where $a_x$ and $c_{xm}$ are zero-mean normal task and task--setting effects, $V$ is the latent variance, $V_\mu$ is the variance of $\mu_m$ weighted by each setting's share of attempts, and the last term, the variance of the standard logistic distribution, is the attempt component. A component's share is its variance divided by $V$. We fit the model by maximum likelihood with Gauss--Hermite quadrature over $a_x$ and $c_{xm}$. Fitted to one setting, the model has a single task effect, and the attempt share is the logistic variance over its sum with the variance of that effect. We also estimate variance shares on the observed scale. Disagreements between labels for byte-identical patches give an estimate of evaluation noise and the corresponding within-unit AUROC ceiling.
 
 % Evidence: paper_kit/07_results_agent_words.md, Sections 1--2 and 4. First check: E11b. Confirmatory check of C3: E16.
 % Temperatures: collection of the KTH runs (kth.temp); questions of E11b and E16 (e11b.temp, e16.temp).

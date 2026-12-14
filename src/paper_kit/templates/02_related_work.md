@@ -104,19 +104,19 @@ al.); статические признаки и исполнение тесто
 Ссылки на методы (ROC-анализ, бутстрэп, TF-IDF, доли дисперсии на латентной шкале, scikit-learn) — `04_methods.md`,
 §7.
 
-## 4. Что цитировать в статье (26 записей; план — `11_paper_outline.md`)
+## 4. Что цитировать в статье (28 записей; план — `11_paper_outline.md`)
 
 **В статье:** `shi2026hardissue`, `esfandyaridoulabi2026disentangling`, `jimenez2024swebench`, `openai2024sweverified`,
 `minisweagent2025`, `swebench2026bashonly`, `bjarnason2026randomness`, `assertkth2026artifacts`,
 `swebench2025issue484`, `mehtiyev2026beyond`, `kaddour2026agentic`, `khullar2026selfattribution`, `huang2026insecure`,
-`chen2026agenttests`, `jain2025r2egym` (обученные верификаторы — одной ссылкой), `valsai2026swebench`;
+`chen2026agenttests`, `shu2026resolverate`, `pan2025swegym`, `jain2025r2egym` (обученные верификаторы — одной ссылкой; `shu`, `pan` добавлены 14.12.2026 при расширении Related Work), `valsai2026swebench`;
 `yang2024sweagent` (§2, проект, из которого mini-SWE-agent); `smith2015cure`, `xiong2018patch`, `wang2020apca`,
 `tian2020representation` (APCA — §7 или §1; §3 этого файла); `fawcett2006roc`, `efron1979bootstrap`,
 `salton1988tfidf`, `nakagawa2013r2`, `pedregosa2011sklearn` (методы — §2 и §3, файл 04_methods.md, §7;
 scikit-learn — без DOI, по странице JMLR).
 
 **Только диссертация:** `shi2026earlyeval`, `wang2026failfast`, `cho2026automata`, `advani2026confident`,
-`mehta2026confident`, `li2026laststep`, `pan2025swegym`, `shum2025swerm`, `shu2026resolverate`,
+`mehta2026confident`, `li2026laststep`, `shum2025swerm`,
 `ge2026psychometrics` (E12 и У19 в статью не входят).
 
 У работ с числом авторов больше шести в списке литературы статьи — «et al.» (стиль IEEE это допускает).

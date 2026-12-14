@@ -137,36 +137,28 @@ def fig4_self_assessment() -> None:
 
 
 def fig0_pipeline() -> None:
-    """Scheme of the method (no data): log -> phases from commands -> feature blocks -> logistic regression -> risk ->
-    pooled, within-task and within-unit evaluation. Two rows, read left to right, then right to left."""
+    """Scheme of the method (no data), one row read left to right: log -> phases from commands -> feature blocks ->
+    logistic regression -> risk -> pooled, within-task and within-unit evaluation."""
     from matplotlib.patches import FancyBboxPatch
 
-    bw, bh, gx, gy = 1.06, 0.56, 0.16, 0.18
-    w, h = 3 * bw + 2 * gx, 2 * bh + gy
+    n, bw, bh, gx = 6, 0.52, 0.62, 0.08
+    w, h = n * bw + (n - 1) * gx, bh
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_xlim(0, w)
     ax.set_ylim(0, h)
     ax.axis("off")
-    boxes = [(0, 1, "Trajectory log\nof a submitted run"), (1, 1, "Phase of each step\nfrom its command"),
-             (2, 1, "Blocks: structure S,\ncheck outcomes O;\nalso model M,\nlength LEN, steps N"),
-             (2, 0, "Logistic regression\n(task-grouped folds)"), (1, 0, "Risk that the issue\nstays unresolved"),
-             (0, 0, "Evaluation: pooled,\nwithin-task,\nwithin-unit")]
-    centers = []
-    for col, row, text in boxes:
-        x0, y0 = col * (bw + gx), row * (bh + gy)
-        ax.add_patch(FancyBboxPatch((x0 + 0.02, y0 + 0.02), bw - 0.04, bh - 0.04,
-                                    boxstyle="round,pad=0,rounding_size=0.05", fc="white", ec=INK2, lw=0.7))
-        ax.text(x0 + bw / 2, y0 + bh / 2, text, ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.15)
-        centers.append((x0, y0))
-    arrow = dict(arrowstyle="-|>", color=INK2, lw=0.8, mutation_scale=7, shrinkA=0, shrinkB=0)
-    for (xa, ya), (xb, yb) in zip(centers, centers[1:]):
-        if ya == yb and xb > xa:      # left to right
-            ax.annotate("", (xb + 0.02, yb + bh / 2), (xa + bw - 0.02, ya + bh / 2), arrowprops=arrow)
-        elif ya == yb:                # right to left
-            ax.annotate("", (xb + bw - 0.02, yb + bh / 2), (xa + 0.02, ya + bh / 2), arrowprops=arrow)
-        else:                         # down
-            ax.annotate("", (xb + bw / 2, yb + bh - 0.02), (xa + bw / 2, ya + 0.02), arrowprops=arrow)
+    texts = ["Trajectory\nlog of a\nsubmitted\nrun", "Phase of\neach step\nfrom its\ncommand",
+             "Feature\nblocks\nS, O, M,\nLEN, N", "Logistic\nregression,\nfolds split\nby task",
+             "Risk that\nthe issue\nstays\nunresolved", "Evaluation:\npooled,\nwithin-task,\nwithin-unit"]
+    arrow = dict(arrowstyle="-|>", color=INK2, lw=0.7, mutation_scale=6, shrinkA=0, shrinkB=0)
+    for k, text in enumerate(texts):
+        x0 = k * (bw + gx)
+        ax.add_patch(FancyBboxPatch((x0 + 0.01, 0.01), bw - 0.02, bh - 0.02,
+                                    boxstyle="round,pad=0,rounding_size=0.04", fc="white", ec=INK2, lw=0.6))
+        ax.text(x0 + bw / 2, bh / 2, text, ha="center", va="center", fontsize=5.6, color=INK, linespacing=1.1)
+        if k:
+            ax.annotate("", (x0 + 0.01, bh / 2), (x0 - gx - 0.01, bh / 2), arrowprops=arrow)
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "fig0_pipeline.png", facecolor="white")  # PNG at 300 dpi only: the paper includes the PNG
     plt.close(fig)
